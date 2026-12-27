@@ -14,7 +14,6 @@ Checks, against the live single-source model:
 """
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 
@@ -22,15 +21,25 @@ import openpyxl
 from docx import Document
 from pptx import Presentation
 
-from . import config, deckops, facts
+from . import config, deckops, facts, readmedoc
 from . import xlsxbuild
 
 REQUIRED_DOCX_PHRASES = [
     "Executive Summary", "Scope of improvement", "Strategy to achieve the goals",
     "Loophole identification register", "Conflict identification register",
-    "Logic, architecture and code debugging log", "Leverage points",
-    "Holistic variable propagation", "Restatement bridge", "Risks and sensitivities",
-    "Budget assumptions", "Five-year scorecard", "Appendix A", "Appendix B",
+    "Leverage points", "Holistic variable propagation", "Restatement bridge",
+    "Risks and sensitivities", "Budget assumptions", "Five-year scorecard",
+    "Appendix A", "Appendix B",
+]
+EXCLUDED_DOCX_PHRASE = "logic, architecture and code debugging log"
+FORBIDDEN_DOCX_PATTERNS = [
+    r"\bblil_drivers\.json\b", r"\bblil_pipeline\b", r"\bpipeline\.py\b",
+    r"\bpy\s+-X\b", r"\b\w+\.py\b", r"\bregenerat\w*", r"\bverifier\b",
+    r"\brenderer\w*", r"\bfacts layer\b", r"\bworkbook\w*", r"\bdeck\b",
+    r"\bdocx\b", r"\bpptx\b", r"\bjson\b", r"\bcli\b", r"\bdebug\w*",
+    r"\barchitecture\b", r"\bdriver\w*", r"\bsingle[- ]source\b",
+    r"\bsingle source of truth\b", r"\blive model\b", r"\bintegrity check\w*",
+    r"\bhard-coded\b", r"\btoken\w*", r"\beditable\b",
 ]
 
 REQUIRED_DECK_PHRASES = [
@@ -233,6 +242,21 @@ def verify(verbose=True, drivers=None, overrides=None):
         f"{len(docx['headings'])} H1 headings, {docx['tables']} tables"
         + ("" if not missing_phr else "; missing: " + ", ".join(missing_phr)))
 
+    # ---- debug log and developer/application instructions kept out of the Board plan
+    leak = EXCLUDED_DOCX_PHRASE in docx["text"].lower()
+    add("DOCX excludes developer debug log section", not leak,
+        "not present in the action plan" if not leak
+        else "found removed debug-log heading in DOCX")
+    instruction_hits = sorted({
+        hit.group(0)
+        for pat in FORBIDDEN_DOCX_PATTERNS
+        for hit in re.finditer(pat, docx["text"], re.IGNORECASE)
+    })
+    add("DOCX excludes developer/application instructions", not instruction_hits,
+        "no developer or application instructions in the action plan"
+        if not instruction_hits
+        else "found: " + ", ".join(instruction_hits[:8]))
+
     # ---- PPTX structure
     defects = deckops.scan_defects(prs=pptx["prs"])
     add("Deck defect scan (duplicates, page boxes, stale labels)", not defects,
@@ -342,6 +366,26 @@ def verify(verbose=True, drivers=None, overrides=None):
         miss_md = [t for t in tokens if t not in md_text]
         add("Economy analysis carries live headline tokens", not miss_md,
             f"all {len(tokens)} tokens present" if not miss_md else "missing " + ", ".join(miss_md))
+
+    # ---- developer README carries the live debug log
+    if not Path(config.README).exists():
+        add("Developer README and debugging log", False, "README.MD is missing")
+    else:
+        readme_text = Path(config.README).read_text(encoding="utf-8")
+        expected = readmedoc.render(m, a)
+        required = ["## Developer instructions", "## Logic, architecture and code debugging log",
+                    "### Defects found in the legacy model and builders",
+                    "### Architecture and change control", "### Variable propagation map",
+                    "### Automated integrity checks", "### Cross-file verification tokens"]
+        missing_readme = [p for p in required if p not in readme_text]
+        in_sync = readme_text == expected
+        ok = not missing_readme and in_sync
+        detail = "README.MD matches the live model"
+        if missing_readme:
+            detail = "missing sections: " + ", ".join(missing_readme)
+        elif not in_sync:
+            detail = "README.MD is stale; run pipeline.py regenerate"
+        add("Developer README and debugging log", ok, detail)
 
     return _finish(results, verbose)
 

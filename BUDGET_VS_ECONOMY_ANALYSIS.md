@@ -47,7 +47,7 @@ Against the economy, the budget's spread (2.00 pts) covers opex but not interest
 | 5-year Bangladesh Sanchayapatra | 11.28 | 11.28 | 11.28 | Retail alternative to term deposits |
 | 20-year T-bond cut-off yield | - | 10.35 | 8.87 | 10 Jun-26 and 2 Sep-26 auctions |
 
-*Source: Bangladesh Bank, Monthly Economic Trends, October 2026 (data to August 2026); ADB, Asian Development Outlook, September 2026; BBS provisional GDP; Legal Intelligence Platform (bd_economy_section - Bangladesh Bank / BBS / MoF / IMF).*
+*Source: Bangladesh Bank, Monthly Economic Trends, October 2026 (data to August 2026); ADB, Asian Development Outlook, September 2026; BBS provisional GDP; IMF, Ministry of Finance and Bangladesh Bank data compiled through the Legal Intelligence Platform.*
 
 ---
 
@@ -127,7 +127,7 @@ Against the economy, the budget's spread (2.00 pts) covers opex but not interest
 
 ## 6. Sensitivity / stress — one-at-a-time model shocks
 
-| Rank | Lever (one-at-a-time shock) | Group | Δ cumulative NPAT | Δ FY2031 equity | Δ cumulative gap | Δ min cover |
+| Rank | Lever (one-at-a-time sensitivity) | Group | Δ cumulative NPAT | Δ FY2031 equity | Δ cumulative gap | Δ min cover |
 |---|---|---|---|---|---|---|
 | 1 | Cost of funds +100 bp | Pricing | −418.3 | −418.3 | +397.4 | – |
 | 2 | Cost of funds -100 bp (all funding) | Pricing | +418.3 | +418.3 | −397.4 | – |
@@ -148,7 +148,7 @@ Against the economy, the budget's spread (2.00 pts) covers opex but not interest
 
 | Scenario | Definition | Cum NPAT | FY2031 equity | Cum funding gap | FY2031 NPL ratio | Min cover |
 |---|---|---|---|---|---|---|
-| Base plan | Drivers as approved. | 80.8 | (3,211.9) | 1,371.5 | 11.6% | 0.908x |
+| Base plan | Assumptions as approved. | 80.8 | (3,211.9) | 1,371.5 | 11.6% | 0.908x |
 | Downside | Recovery -15%, encashments +10%, deposits -10%, new NPL formation 3%, cost of funds +50bp, opex +8%. | (310.8) | (3,603.5) | 2,529.4 | 16.1% | 0.874x |
 | Upside | Recovery +10%, deposits +10%, encashments -5%, new NPL formation 1.5%, cost of funds -100bp, yield +50bp, opex -5%. | 734.3 | (2,558.4) | 325.5 | 8.6% | 0.932x |
 

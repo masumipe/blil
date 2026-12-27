@@ -11,9 +11,8 @@ from __future__ import annotations
 from pathlib import Path
 
 from docx import Document
-from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
@@ -357,25 +356,31 @@ def build(drivers=None, overrides=None, out_path=None):
     kv_block(doc, facts.meta_rows(m))
     para(doc, "", after=2)
     callout(doc, facts.units_note(m))
-    para(doc, "Board paper \u2014 analysis, strategy, loopholes, conflicts, code debug log, leverage points and "
-              "holistic single-source propagation. Prepared for the Board Recovery & Resolution Committee (BRRC).",
+    para(doc, "Board paper \u2014 analysis, strategy, loophole and conflict registers, leverage points and the "
+              "flow of assumptions through the financial statements. Prepared for the Board Recovery & "
+              "Resolution Committee (BRRC).",
          italic=True, size=9.5, color=MUTED)
 
     # ------------------------------------------------- 1 Executive summary
     h1(doc, "1. Executive Summary \u2014 the recovery carries the P&L", page_break=True)
     h2(doc, "1.1 Five-year headline")
     add_table(doc, facts.headline_table(m), widths=[1.65, 0.85, 0.85, 3.65])
-    h2(doc, "1.2 What the model says")
+    h2(doc, "1.2 Key conclusions")
     bullets(doc, facts.exec_bullets(m))
     callout(doc, facts.exec_recommendation(m), bold=True, color=NAVY)
-    h2(doc, "1.3 Scope of improvement and assurance at a glance")
+    h2(doc, "1.3 Basis of preparation and assurance at a glance")
     bullets(doc, [
-        f"This revision is regenerated end to end from a single drivers file and articulated model; "
-        f"{len(a['checks'])} integrity checks pass and all three outputs (plan, deck, workbook) are rebuilt in one command.",
-        "New sections cover the scope of improvement, strategy, loophole register, conflict register, logic/architecture/code "
-        "debug log, leverage points, the zero-cost gap restatement bridge and holistic variable propagation.",
-        f"The largest disclosed loophole is the unpriced funding gap: pricing Tk {facts.fm0(m['cum_gap'])}m at the plan's "
-        f"own funding curve adds Tk {facts.fm(m['_cf']['hidden_interest'], 1)}m of interest and restates cumulative NPAT to "
+        "This plan is prepared from one integrated five-year financial model. Every table, statement and narrative "
+        "figure in this paper, the Board presentation and the supporting schedules derives from the same approved "
+        "assumptions; no figure is maintained separately.",
+        "The plan includes new sections on the scope of improvement, strategy, the loophole and conflict registers, "
+        "leverage points, the zero-cost gap restatement bridge and the flow of assumptions through the financial "
+        "statements.",
+        f"Assurance: {len(a['checks'])} internal consistency and reconciliation checks are satisfied, covering "
+        "balance-sheet articulation, the base reconciliation, loan, NPL and provision roll-forwards, cash-flow "
+        "continuity and agreement across statements. The largest disclosed loophole is the unpriced funding gap: "
+        f"pricing Tk {facts.fm0(m['cum_gap'])}m at the plan's own funding curve adds Tk "
+        f"{facts.fm(m['_cf']['hidden_interest'], 1)}m of interest and restates cumulative NPAT to "
         f"{facts.fm(m['_cf']['priced_cum_npat'], 1)}m.",
     ])
 
@@ -408,14 +413,15 @@ def build(drivers=None, overrides=None, out_path=None):
     bullets(doc, facts.market_readacross(m))
 
     # ------------------------------------------------ 4 Scope of improvement
-    h1(doc, "4. Scope of improvement \u2014 what changed and why")
-    para(doc, "This revision is a controlled rebuild rather than a cosmetic refresh. The table records each weakness in "
-              "the prior drafts, the structural improvement implemented, and the computed evidence that it works. "
-              "The improvements cover model integrity, economic honesty, document quality and assurance.")
+    h1(doc, "4. Scope of improvement \u2014 basis of preparation and assurance")
+    para(doc, "This revision is a substantive revision rather than a presentational exercise. The table records each weakness "
+              "identified in prior drafts, the structural improvement made, and the evidence that it addresses the "
+              "weakness. The improvements cover financial-model integrity, economic transparency, document quality "
+              "and assurance.")
     add_table(doc, facts.scope_improvement_table(m), widths=[0.95, 1.75, 1.95, 2.35], font_size=7.8)
     callout(doc, "Boundary of the scope: standalone (non-consolidated) BLIL only; subsidiary BLI Capital is excluded from "
-                 "write-offs and shown as memo. Historical PFIMS data is retained un-rescaled and never mixed with the "
-                 "30-Sep-2026 budget base inside one table.")
+                 "write-offs and shown as memo only. Historical PFIMS data is retained un-rescaled and never combined "
+                 "with the 30-Sep-2026 budget base within a single table.")
 
     # ------------------------------------------------ 5 Strategy
     h1(doc, "5. Strategy to achieve the goals")
@@ -423,7 +429,7 @@ def build(drivers=None, overrides=None, out_path=None):
     add_table(doc, facts.strategy_pillars(m), widths=[1.1, 1.55, 2.15, 1.05, 1.15], font_size=8.0)
     h2(doc, "5.2 Theory of change and execution sequence")
     bullets(doc, facts.strategy_theory(m))
-    h2(doc, "5.3 Five-year KPI targets (computed from the model drivers)")
+    h2(doc, "5.3 Five-year KPI targets")
     add_table(doc, facts.kpi_table(m), widths=[2.15, 0.75, 0.75, 0.75, 0.75, 0.75, 1.1], font_size=7.8)
 
     # ------------------------------------------------ 6 Section 1 NPL
@@ -472,8 +478,9 @@ def build(drivers=None, overrides=None, out_path=None):
 
     # ------------------------------------------------ 11 Section 6 Disbursement
     h1(doc, f"11. Section 6 \u00b7 Loan disbursement budget \u2014 Tk {facts.fm0(m['cum_disb'])}m staged programme")
-    para(doc, "Fresh disbursement is allocated across four segments from one mix driver and is stage-gated on funding "
-              "availability. Each segment schedule below is computed from that mix; the narrative uses the same arrays.")
+    para(doc, "Fresh disbursement is allocated across four segments according to a single approved allocation mix and "
+              "is stage-gated on funding availability. The segment schedules below and the accompanying narrative are "
+              "derived from the same allocation.")
     add_table(doc, facts.disb_summary_table(m), widths=[2.2, 0.96, 0.96, 0.96, 0.96, 0.96])
     seg_titles = {
         "Corporate": "11.1 Corporate lending (6a) \u2014 15% of fresh disbursement",
@@ -517,9 +524,10 @@ def build(drivers=None, overrides=None, out_path=None):
 
     # ------------------------------------------------ 15 Restatement bridge
     h1(doc, "15. Restatement bridge \u2014 zero-cost gap convention versus priced funding gap")
-    para(doc, "The approved convention carries the funding gap as a zero-interest financing liability. That keeps continuity "
-              "with the approved plan numbers but understates interest cost. The priced variant solves interest on the new "
-              "funding balance iteratively at the plan's own funding curve and shows the full effect.")
+    para(doc, "The approved convention carries the funding gap as a zero-interest financing liability. That preserves "
+              "continuity with the approved plan figures but understates interest cost. The priced variant computes "
+              "interest on the new funding balance, including the interest-on-interest effect, at the plan's own "
+              "funding curve and shows the full effect.")
     add_table(doc, facts.restatement_table(m), widths=[1.95, 1.65, 1.65, 1.0])
     bullets(doc, facts.restatement_bullets(m))
     h2(doc, "15.1 Priced-variant yearly funding gap and NPAT (BDT million)")
@@ -542,19 +550,19 @@ def build(drivers=None, overrides=None, out_path=None):
     # ------------------------------------------------ 16 Risks
     h1(doc, "16. Risks and sensitivities \u2014 what could break the plan")
     add_table(doc, facts.risk_table(m), widths=[1.25, 3.05, 2.7], font_size=8.0)
-    h2(doc, "16.1 Scenarios (full model re-run under each case)")
+    h2(doc, "16.1 Scenarios (full financial-model impact under each case)")
     add_table(doc, facts.scenario_table(m), widths=[0.75, 2.1, 0.72, 0.78, 0.78, 0.72, 0.65], font_size=7.5)
     bullets(doc, facts.scenario_bullets(m))
 
     # ------------------------------------------------ 17 Loopholes
     h1(doc, "17. Loophole identification register")
     para(doc, "A loophole is a place where the plan's arithmetic or assumptions create an appearance of strength that "
-              "would not survive Board, auditor or regulator challenge. Each loophole is quantified from the live model "
-              "and paired with a closure control.")
+              "would not survive Board, auditor or regulatory challenge. Each loophole is quantified from the approved "
+              "financial model and paired with a closure control.")
     add_table(doc, facts.loophole_table(m), widths=[0.4, 0.95, 1.8, 2.0, 1.85], font_size=7.5)
     callout(doc, "Board focus: the two loopholes that change the decision are the unpriced funding gap (L02) and the "
                  "dependence of reported profit on non-cash provision release (L01). Both are tested in the restatement "
-                 "bridge and in the integrity checks.")
+                 "bridge and in the internal reconciliation controls.")
 
     # ------------------------------------------------ 18 Conflicts
     h1(doc, "18. Conflict identification register")
@@ -563,73 +571,62 @@ def build(drivers=None, overrides=None, out_path=None):
     h2(doc, "18.2 Open conflicts requiring a Board decision")
     add_table(doc, facts.open_conflict_table(m), widths=[0.45, 1.25, 3.0, 2.3], font_size=7.8)
 
-    # ------------------------------------------------ 19 Debug log
-    h1(doc, "19. Logic, architecture and code debugging log")
-    h2(doc, "19.1 Defects found in the legacy model and builders")
-    add_table(doc, facts.debug_table(m), widths=[0.3, 1.05, 2.55, 3.1], font_size=7.8)
-    h2(doc, "19.2 Architecture and change control")
-    for t in facts.architecture_text(m):
-        para(doc, t)
-    h2(doc, "19.3 Automated integrity checks")
-    add_table(doc, facts.integrity_table(m), widths=[0.35, 1.4, 0.45, 4.8], font_size=7.5)
-
-    # ------------------------------------------------ 20 Leverage
-    h1(doc, "20. Leverage points \u2014 what moves the five-year outcome most")
-    para(doc, "Each row is a one-at-a-time shock to the live drivers, re-run through the full articulated model. "
-              "Deltas are against the approved-plan baseline; ranking is by absolute effect on cumulative NPAT. "
-              "Leverage is shown for NPAT, FY2031 equity, funding gap and minimum provision cover.")
+    # ------------------------------------------------ 19 Leverage
+    h1(doc, "19. Leverage points \u2014 what moves the five-year outcome most")
+    para(doc, "Each row is a one-at-a-time sensitivity to a single plan assumption, re-run through the full financial "
+              "model. Deltas are measured against the approved-plan baseline; ranking is by absolute effect on "
+              "cumulative NPAT. Leverage is shown for NPAT, FY2031 equity, funding gap and minimum provision cover.")
     add_table(doc, facts.leverage_table(m), widths=[0.35, 1.85, 0.8, 0.95, 0.95, 0.95, 0.85], font_size=7.5)
     bullets(doc, facts.leverage_bullets(m))
     callout(doc, "Implication for the Board: cost of funds and disbursement scale dominate. Funding cost is the largest "
                  "controllable profit lever; disbursement scale is the largest funding-gap lever and the pre-agreed fallback "
                  "if the funding gate is missed.")
 
-    # ------------------------------------------------ 21 Propagation
-    h1(doc, "21. Holistic variable propagation \u2014 single source of truth")
-    para(doc, "Every change starts in one place: blil_drivers.json. The model, analytics, facts layer, plan, deck and "
-              "workbook are regenerated in one command. The table maps each driver path to the calculations it feeds "
-              "and to every output that updates when the driver changes.")
+    # ------------------------------------------------ 20 Propagation
+    h1(doc, "20. Holistic variable propagation \u2014 how assumptions flow through the plan")
+    para(doc, "Every assumption in this plan is applied consistently across the financial statements and supporting "
+              "schedules. The table maps each principal assumption to the calculations it drives and to the sections "
+              "of this paper that are affected when the assumption changes.")
     add_table(doc, facts.propagation_table(m), widths=[1.5, 2.35, 3.15], font_size=7.8)
-    h2(doc, "21.1 Required model tokens verified across plan, deck and workbook")
-    para(doc, "The verifier requires these computed tokens to appear in both the DOCX and the PPTX and matches the "
-              "workbook key cells to the same model values: " + ", ".join(facts.verification_tokens(m)) + ".")
-    h2(doc, "21.2 How to change a driver")
+    h2(doc, "20.1 Change control and assurance")
     bullets(doc, [
-        "Edit blil_drivers.json directly, or run: py -X utf8 pipeline.py regenerate --set disbursement.total=800,1500,1700,2000,2300",
-        "Run: py -X utf8 pipeline.py regenerate \u2014 rebuilds DOCX, PPTX and both workbooks and runs the cross-file verifier.",
-        "Run: py -X utf8 pipeline.py verify \u2014 re-checks deck defects, integrity checks, cross-file tokens, workbook key cells and stale-token guards.",
-        "The BRRC minutes record the driver change; the regenerated pack is the only version tabled.",
+        "Any change to an approved assumption is approved by the BRRC and recorded in the minutes before the revised "
+        "plan is tabled.",
+        "The revised action plan, Board presentation and supporting schedules are issued together from the same "
+        "approved assumption set; superseded versions are withdrawn.",
+        "The CFO / FP&A function is responsible for refreshing the plan and confirming that all statements, schedules "
+        "and narrative remain consistent before each Board meeting.",
     ])
 
-    # ------------------------------------------------ 22 Assumptions
-    h1(doc, "22. Budget assumptions \u2014 basis of preparation")
+    # ------------------------------------------------ 21 Assumptions
+    h1(doc, "21. Budget assumptions \u2014 basis of preparation")
     add_table(doc, facts.assumptions_table(m), widths=[1.3, 2.75, 2.95], font_size=7.8)
 
-    # ------------------------------------------------ 23 Scorecard
-    h1(doc, "23. Five-year scorecard and trends")
+    # ------------------------------------------------ 22 Scorecard
+    h1(doc, "22. Five-year scorecard and trends")
     add_table(doc, facts.scorecard_table(m), widths=[1.9, 0.77, 0.77, 0.77, 0.77, 0.77, 0.85], font_size=7.8)
     bullets(doc, facts.scorecard_bullets(m))
 
-    # ------------------------------------------------ 24 Governance
-    h1(doc, "24. Governance, dashboard and next 30 days")
-    h2(doc, "24.1 Board Recovery & Resolution Committee (BRRC)")
+    # ------------------------------------------------ 23 Governance
+    h1(doc, "23. Governance, dashboard and next 30 days")
+    h2(doc, "23.1 Board Recovery & Resolution Committee (BRRC)")
     bullets(doc, [
         "Constitute a Board Recovery & Resolution Committee with written terms of reference, monthly meetings chaired by "
         "a director, and authority over settlements, asset sales and exception approvals.",
         "The BRRC receives the monthly dashboard: recovery pipeline versus plan, case milestones, deposit collection "
         "versus encashment, disbursement versus funding gate, and the 13-week rolling cash forecast.",
         "Quarterly progress reports go to the Board and to Bangladesh Bank against the scorecard, with variance explanations.",
-        "The BRRC owns blil_drivers.json and approves every driver change before regeneration of the Board pack.",
+        "The BRRC owns the approved assumption set and approves every change to it before the revised plan is issued.",
     ])
-    h2(doc, "24.2 Immediate actions")
+    h2(doc, "23.2 Immediate actions")
     add_table(doc, facts.governance_actions(m), widths=[0.3, 3.55, 1.55, 1.6], font_size=8.0)
-    h2(doc, "24.3 Decision gates")
+    h2(doc, "23.3 Decision gates")
     add_table(doc, facts.gates_table(m), widths=[0.45, 1.15, 2.75, 2.65], font_size=7.8)
-    h2(doc, "24.4 Next 30 days")
+    h2(doc, "23.4 Next 30 days")
     bullets(doc, facts.next_30_days(m))
 
-    # ------------------------------------------------ 25 Resolutions
-    h1(doc, "25. Resolutions requested from the Board")
+    # ------------------------------------------------ 24 Resolutions
+    h1(doc, "24. Resolutions requested from the Board")
     para(doc, "The Board is requested to resolve:")
     bullets(doc, facts.resolutions(m), numbered=True)
 

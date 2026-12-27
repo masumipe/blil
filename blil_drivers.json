@@ -300,7 +300,7 @@
     }
   ],
   "market": {
-    "sources": "Bangladesh Bank, Monthly Economic Trends, October 2026 (data to August 2026); ADB, Asian Development Outlook, September 2026; BBS provisional GDP; Legal Intelligence Platform (bd_economy_section - Bangladesh Bank / BBS / MoF / IMF).",
+    "sources": "Bangladesh Bank, Monthly Economic Trends, October 2026 (data to August 2026); ADB, Asian Development Outlook, September 2026; BBS provisional GDP; IMF, Ministry of Finance and Bangladesh Bank data compiled through the Legal Intelligence Platform.",
     "macro": [
       [
         "Real GDP growth (%)",
@@ -593,13 +593,13 @@
       "Mandate management to engage Bangladesh Bank on a time-bound capital restoration schedule and appoint a financial adviser to run the capital-route process; the capital plan is brought forward by 12 months.",
       "Approve immediate controls: a freeze on discretionary share purchases and non-essential spending, and a rule that all asset sales and settlements follow Board-approved floors.",
       "Adopt the decision gates in the governance section, including the fallback if no credible capital route exists by 31 December 2027.",
-      "Approve the single-source budget model and require all Board reporting to be regenerated from the same drivers so that any driver change flows through the plan, deck and workbook."
+      "Approve the integrated five-year financial model as the single basis for Board reporting, so that any approved change to an assumption flows consistently through the action plan, Board presentation and supporting schedules."
     ]
   },
   "scenarios": {
     "base": {
       "label": "Base plan",
-      "description": "Drivers as approved."
+      "description": "Assumptions as approved."
     },
     "downside": {
       "label": "Downside",
@@ -614,23 +614,23 @@
     "conflicts": [
       [
         "Borrower count",
-        "Deck and plan said 'ten/10 named borrowers'; source lists 9 groups.",
-        "Standardised to nine named groups; 'Top Ten Defaulter' retained only as source-file title."
+        "Prior drafts referred to ten named borrowers; the source register lists nine groups.",
+        "Standardised to nine named groups; the source title 'Top Ten Defaulter' is retained as the file name only."
       ],
       [
         "Segment disbursement",
-        "Action-plan text had SME 225->900, Retail 150->600, Refinance 75->300; deck tables used 15/25/30/30 of the total.",
-        "All segment tables and narrative are computed from the mix driver (15/25/30/30)."
+        "Prior plan narrative stated SME 225->900, Retail 150->600 and Refinance 75->300; the Board presentation used the 15/25/30/30 allocation.",
+        "All segment schedules and narrative are derived from the approved allocation mix (15/25/30/30)."
       ],
       [
         "NPL close and ratio",
         "Prior plan tables mixed Tk 863m / 11.6% with Tk 893m / 10.5%; formation schedule summed to 195 vs 2% of disbursement (165).",
-        "Single roll-forward from drivers: formation = 2% of disbursement; NPL and ratio computed once."
+        "Single roll-forward from the approved assumptions: formation = 2% of disbursement; NPL and ratio computed once."
       ],
       [
         "Five-year NPAT and funding",
         "Draft showed +Tk 211m NPAT and Tk 2,336m funding in some tables; +Tk 82m and Tk 1,368m in others.",
-        "One computed model now drives both documents; figures in this revision are the model outputs."
+        "One integrated model now drives all statements and narrative; figures in this revision are the model outputs."
       ],
       [
         "Equity and coverage",
@@ -639,48 +639,48 @@
       ],
       [
         "Loan/deposit ratio",
-        "Plan text cited 124% while scorecard/deck showed 108.3%.",
+        "Prior plan narrative cited 124% while the scorecard and Board presentation showed 108.3%.",
         "Computed from closing loans over public + bank-term deposits (same definition everywhere)."
       ],
       [
         "Segment narrative vs tables",
-        "Doc paragraphs quoted old segment amounts while deck 6b-6d tables used the new mix.",
-        "Narrative strings are generated from the same arrays as the tables."
+        "Prior plan narrative quoted old segment amounts while the 6b-6d schedules used the revised mix.",
+        "Narrative and tables are derived from the same computed series."
       ],
       [
         "R.R. Developers amount",
-        "Case status printed 740m payable; borrower table and source say 74m; header also mislabelled BDT cr.",
-        "Standardised to Tk 74m and BDT million on both tables."
+        "Prior case-status register printed 740m payable; the borrower table and source say 74m; the header also mislabelled BDT crore.",
+        "Standardised to Tk 74m and BDT million in both tables."
       ],
       [
-        "Market comparison table (S5)",
-        "BLIL column repeated market values (yield 13.5%, spread 2.00pts) and banks/NBFIs columns were misaligned.",
-        "Table is computed live from model pricing and market benchmarks."
+        "Market comparison",
+        "Prior comparison repeated market values in the BLIL column (yield 13.5%, spread 2.00 points) and misaligned the bank and NBFI columns.",
+        "Comparison is computed from plan pricing and market benchmarks."
       ],
       [
         "Base cash vs balance sheet",
-        "Model started cash at Tk 145.8m while base balance sheet showed bank balances Tk 108.4m and total assets did not tie.",
-        "Cash split disclosed (bank 108.4 + cash in hand 37.4); other assets reduced by 37.4; balance sheet ties."
+        "Prior model started cash at Tk 145.8m while the base balance sheet showed bank balances Tk 108.4m and total assets did not balance.",
+        "Cash split is disclosed (bank 108.4 + cash in hand 37.4); other assets are reduced by 37.4; the balance sheet balances."
       ],
       [
         "Top-nine pipeline total",
-        "Text claimed nine borrowers carried Tk 1,680m, but the nine action plans sum to Tk 1,274m.",
+        "Prior text claimed nine borrowers carried Tk 1,680m, but the nine action plans sum to Tk 1,274m.",
         "Top-nine pipeline is Tk 1,429m (Aman 480, Padma 370, Shahin 200, Fazlul 155, Fahami 150, R.R. 74); other named accounts Tk 405m; residual Tk 216m; total 2,050m."
       ],
       [
-        "Consolidated workbook",
-        "18-sheet consolidated file still held the superseded Tk crore paused-lending plan (different from deck).",
-        "Workbook regenerated from the same single-source model as the deck and this plan."
+        "Consolidated schedules",
+        "Prior consolidated schedules still contained the superseded Tk crore paused-lending plan, inconsistent with the Board presentation.",
+        "Both supporting schedules are prepared from the same integrated model as the Board presentation and this plan."
       ],
       [
-        "Slide notes",
-        "Speaker notes quoted 9,750m disbursement, 14.00->13.25% yield, 1.50-pt spread, 2,336m funding, 10.5% NPL and 0.88x cover.",
-        "Notes regenerated with the same model outputs as the slides."
+        "Presentation notes",
+        "Prior presentation notes quoted 9,750m disbursement, 14.00->13.25% yield, 1.50-point spread, 2,336m funding, 10.5% NPL and 0.88x cover.",
+        "Presentation notes are prepared from the same model outputs as the Board presentation."
       ],
       [
         "Cash-flow line order",
-        "Outflow table showed disbursement 1,500 -> 2,000 -> 1,700 while assumption is 1,500 -> 1,700 -> 2,000.",
-        "Outflow table generated in sequential order; totals recomputed."
+        "Prior outflow table showed disbursement 1,500 -> 2,000 -> 1,700 while the approved assumption is 1,500 -> 1,700 -> 2,000.",
+        "Outflow table is presented in sequence and totals are recomputed."
       ]
     ],
     "loopholes": [
@@ -697,7 +697,7 @@
       [
         "Accrual vs cash",
         "Model recognised 100% interest income but assumed only 95% cash collection, leaving no interest receivable on the balance sheet.",
-        "Interest receivable and payable are articulated; cash conversion is a driver."
+        "Interest receivable and payable are recognised; cash conversion is an explicit assumption."
       ],
       [
         "New NPL formation only on new lending",
@@ -716,18 +716,18 @@
       ],
       [
         "Tax shelter",
-        "Nil tax was hard-coded to a large loss pool without tracking its use.",
-        "Tax loss carry-forward ledger is tracked; tax is computed whenever profits exhaust losses."
+        "Nil tax was assumed across the plan without tracking use of the loss pool.",
+        "Tax loss carry-forward ledger is tracked; tax is computed whenever profits exhaust available losses."
       ],
       [
         "Borrower pipeline arithmetic",
         "Named pipeline total did not equal the sum of borrower action plans; 740m typo inflated one case 10x.",
-        "Pipeline built bottom-up from borrower drivers; residual is explicit and reconciled to total recovery."
+        "Pipeline is built bottom-up from borrower plans; the residual is explicit and reconciled to total recovery."
       ],
       [
-        "Hard-coded narrative",
-        "Numerous slide notes and paragraphs held figures from earlier model versions and drifted on revision.",
-        "All narrative numeric tokens are generated from the model; verifier checks key outputs across DOCX and PPTX."
+        "Narrative consistency",
+        "Narrative figures were held separately from the model and drifted between drafts.",
+        "All narrative figures are derived from the approved model; superseded figures are withdrawn from the pack."
       ],
       [
         "Funding gap cash plug",

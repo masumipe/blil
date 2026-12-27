@@ -1,18 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Deck operations: dump, section map, defect scan, content fixes.
-
-Replaces the legacy scripts:
-  dump_all_slides.py, _dump_full.py, _dump_s6_21.py, _dump_s22_36.py,
-  _section_map.py, _check_defects.py  and the one-off header/wording patches.
-"""
+"""Deck diagnostics: dump, section map and defect scan."""
 from . import config
-from .pptxlib import (PAGE_BOX_RE, backup, clone_page_box, count_in_slide,
-                      dump_slide, find_page_box, load_deck, norm_para,
-                      renumber_page_boxes, replace_in_slide, set_first_line,
-                      slide_summary, slide_texts, strip_numeric_paragraphs)
-
-MIDDLE_DOT = "\u00b7"
-EM_DASH = "\u2014"
+from .pptxlib import (PAGE_BOX_RE, dump_slide, load_deck, norm_para,
+                      slide_summary, slide_texts)
 
 
 # ------------------------------------------------------------------- dump
@@ -105,7 +95,7 @@ def scan_defects(path=config.DECK, prs=None):
                 defects.append((idx, "missing SECTION header"))
         # 4. superseded borrower-count wording
         for _, t in shapes:
-            for old, _new in config.WORDING_FIXES:
+            for old in config.STALE_WORDING:
                 if old in t:
                     defects.append((idx, f"stale wording {old!r}"))
     return defects
@@ -115,133 +105,3 @@ def format_defects(defects):
     if not defects:
         return "no defects found"
     return "\n".join(f"S{i:02d}: {d}" for i, d in defects)
-
-
-# ------------------------------------------------------------------- fixes
-
-def fix_section_headers(prs, dry_run=False):
-    """Add/normalize the SECTION n header on slides 12-21."""
-    report = []
-    slides = list(prs.slides)
-    for slide_no, (_sec, header) in config.CANONICAL_HEADERS.items():
-        slide = slides[slide_no - 1]
-        target = None
-        for sh, t in slide_texts(slide):
-            if t.split("\n")[0].strip():
-                target = sh
-                break
-        if target is None:
-            report.append(f"S{slide_no}: SKIP no header shape found")
-            continue
-        cur = target.text_frame.text.strip()
-        if cur.startswith("SECTION"):
-            report.append(f"S{slide_no}: OK already sectioned "
-                          f"({cur[:50]!r})")
-            continue
-        report.append(f"S{slide_no}: {'WOULD SET' if dry_run else 'SET'} "
-                      f"{header!r} (was {cur.splitlines()[0][:50]!r})")
-        if not dry_run:
-            set_first_line(target, header)
-    return report
-
-
-def fix_s11_pagebox(prs, dry_run=False):
-    """S11: title box contains '11\\n11\\n<title>'; strip the stray numbers
-    and give the slide a proper page-number box cloned from S13."""
-    report = []
-    slides = list(prs.slides)
-    s11, s13 = slides[10], slides[12]
-
-    title_shape = None
-    for sh, t in slide_texts(s11):
-        if t.startswith("11\n11\n") or "\n11\n" in t:
-            title_shape = sh
-            break
-    if title_shape is None:
-        report.append("S11: OK no duplicated page number in title")
-    else:
-        kept = [l for l in title_shape.text_frame.text.split("\n")
-                if l.strip() and not l.strip().isdigit()]
-        report.append(f"S11: {'WOULD STRIP' if dry_run else 'STRIPPED'} "
-                      f"stray page-number paragraphs; title kept "
-                      f"{kept[0][:50]!r}")
-        if not dry_run:
-            strip_numeric_paragraphs(title_shape.text_frame)
-
-    if find_page_box(s11) is None:
-        report.append(f"S11: {'WOULD ADD' if dry_run else 'ADDED'} page box "
-                      f"(cloned from S13)")
-        if not dry_run:
-            clone_page_box(s13, s11, "11")
-    else:
-        report.append("S11: OK page box present")
-    return report
-
-
-def fix_s35_duplicate(prs, dry_run=False):
-    """S35 item-01 box repeats its body as a second paragraph; drop the dup."""
-    report = []
-    slides = list(prs.slides)
-    s35 = slides[34]
-    for sh, t in slide_texts(s35):
-        if t.startswith("01"):
-            paras = [p for p in sh.text_frame.paragraphs if p.text.strip()]
-            # the repeat ends '...pipeline.' while the kept paragraph has
-            # '...pipeline; track ...', so compare punctuation-normalised
-            p1n = norm_para(paras[1].text) if len(paras) >= 2 else ""
-            if p1n and len(p1n) >= 30 and p1n in norm_para(paras[0].text):
-                report.append(f"S35: {'WOULD DROP' if dry_run else 'DROPPED'} "
-                              f"duplicate paragraph in {sh.name!r}: "
-                              f"{paras[1].text[:50]!r}")
-                if not dry_run:
-                    # exact-dup helper won't match ('.' vs ';'), so remove
-                    # the identified paragraph directly
-                    paras[1]._p.getparent().remove(paras[1]._p)
-            else:
-                report.append("S35: OK no duplicate paragraph in item 01")
-            break
-    return report
-
-
-def fix_wording(prs, dry_run=False):
-    """Apply the borrower-count wording fixes deck-wide."""
-    report = []
-    for old, new in config.WORDING_FIXES:
-        total = 0
-        for idx, slide in enumerate(prs.slides, start=1):
-            if dry_run:
-                n = count_in_slide(slide, old)
-            else:
-                n = replace_in_slide(slide, old, new)
-            if n:
-                report.append(f"S{idx:02d}: "
-                              f"{'WOULD FIX' if dry_run else 'FIXED'} "
-                              f"{n}x {old!r} -> {new!r}")
-                total += n
-        if not total:
-            report.append(f"OK: {old!r} not present (already clean)")
-    return report
-
-
-def apply_fixes(path=config.DECK, dry_run=False):
-    """Run every content fix in order. Returns (report_lines, backup_path)."""
-    prs = load_deck(path)
-    report = []
-    report += ["--- section headers (S12-S21) ---"]
-    report += fix_section_headers(prs, dry_run)
-    report += ["--- S11 page box ---"]
-    report += fix_s11_pagebox(prs, dry_run)
-    report += ["--- S35 duplicate paragraph ---"]
-    report += fix_s35_duplicate(prs, dry_run)
-    report += ["--- borrower-count wording ---"]
-    report += fix_wording(prs, dry_run)
-    report += ["--- page-number renumber sanity ---"]
-    if not dry_run:
-        changes = renumber_page_boxes(prs)
-        report.append(f"page boxes renumbered: {changes or 'none needed'}")
-        bak = backup(path, tag="pre-pipeline-fixes")
-        prs.save(path)
-        report.append(f"saved {path} (backup: {bak.name})")
-        return report, bak
-    report.append("dry run: nothing saved")
-    return report, None

@@ -25,7 +25,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 from . import config, facts
-from .model import fm, fm0, fp, fx
+from .model import fm, fm0
 
 NAVY = "1F3B5C"
 GOLD = "C07A10"

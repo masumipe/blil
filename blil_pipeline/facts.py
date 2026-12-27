@@ -133,22 +133,22 @@ def exec_cards(m):
 def exec_bullets(m):
     n = m
     return [
-        (f"The recovery is the engine: Tk {fm0(n['cum_recovery'])}m of cash recovery plus "
+        (f"Recovery is the principal source of cash and provision release: Tk {fm0(n['cum_recovery'])}m of cash recovery plus "
          f"Tk {fm0(n['cum_waiver'])}m of waivers and Tk {fm0(n['cum_writeoff'])}m of write-offs "
          f"take NPLs from Tk {fm0(n['base']['npl'])}m to Tk {fm0(n['npl'][-1])}m, releasing "
          f"Tk {fm(n['cum_release'], 1)}m of gross provision and Tk {fm(n['cum_provision_net'], 1)}m net."),
-        (f"Lending runs {_seq(n['disb_total'], 0)} at {fp(n['lend_yield'][0], 2)} → "
+        (f"Lending is planned at {_seq(n['disb_total'], 0)} at {fp(n['lend_yield'][0], 2)} → "
          f"{fp(n['lend_yield'][-1], 2)}, funded at {fp(n['cost_funds'][0], 2)} → "
          f"{fp(n['cost_funds'][-1], 2)}. The {fp(n['spread'][0], 2).rstrip('%')}-point spread does not "
-         f"cover Tk {fm0(n['opex'][0])}–{fm0(n['opex'][-1])}m of operating cost, so NII stays negative "
-         f"({fm(n['nii'][0], 1)} → {fm(n['nii'][-1], 1)})."),
-        (f"Deposits grow properly: collection of {_seq(n['dep_collect'], 0)} against encashments of "
+         f"cover Tk {fm0(n['opex'][0])}-{fm0(n['opex'][-1])}m of operating cost, so net interest income "
+         f"remains negative in every year, from Tk {fm(n['nii'][0], 1)}m to Tk {fm(n['nii'][-1], 1)}m."),
+        (f"Public deposit collection of {_seq(n['dep_collect'], 0)} against encashments of "
          f"{_seq(n['encash'], 0)} builds public deposits by Tk {fm0(n['cum_pub_net'])}m to "
          f"Tk {fm0(n['pub_close'][-1])}m; Tk {fm0(n['cum_bank_repay'])}m of bank liabilities are repaid."),
-        (f"Reported NPAT is +Tk {fm(n['cum_npat'], 1)}m cumulative "
-         f"({_seq(n['npat'], 1)}) — entirely the provision release; the operating loss is "
+        (f"Cumulative reported NPAT is +Tk {fm(n['cum_npat'], 1)}m "
+         f"({_seq(n['npat'], 1)}) - entirely the provision release; the cumulative operating loss is "
          f"Tk {fm(abs(n['cum_op_profit']), 1)}m. Funding need is Tk {fm(n['cum_gap'], 1)}m and "
-         f"equity still ends at −Tk {fm(abs(n['equity_fy31']), 1)}m."),
+         f"equity remains negative at -Tk {fm(abs(n['equity_fy31']), 1)}m."),
         (f"Restatement for transparency: the approved convention carries the Tk {fm(n['cum_gap'], 1)}m "
          f"gap at zero interest. Priced at the {fp(n['cost_funds'][0], 1)}→{fp(n['cost_funds'][-1], 1)} "
          f"funding curve, the gap adds Tk {fm(n['_cf']['hidden_interest'], 1)}m of interest, cumulative NPAT becomes "
@@ -206,13 +206,13 @@ def base_position_text(m):
     cover = b["provision"] / b["npl"]
     ld = b["loans"] / (b["public_deposits"] + b["bank_term_deposits"])
     return (
-        f"Computed base ratios: NPL Tk {fm0(b['npl'])}m is {fp(npl_pct, 1)} of gross loans; "
+        f"Base ratios: NPL Tk {fm0(b['npl'])}m is {fp(npl_pct, 1)} of gross loans; "
         f"provision stock Tk {fm0(b['provision'])}m covers it {fx(cover, 1)}; loan/deposit is "
         f"{fp(ld, 1)}. Cash and equivalents of Tk {fm(b['cash'])}m split into balances with banks "
         f"Tk {fm(b['cash_in_banks'])}m and cash in hand Tk {fm(b['cash_in_hand'])}m. "
         f"Other assets are Tk {fm(b['other_assets'])}m after reclassifying cash in hand out of "
         f"other assets; other liabilities are Tk {fm(b['other_liabilities_incl_provision'])}m. "
-        f"The base balance sheet ties to the taka (difference Tk {fm(m['base_bs_diff'], 2)}m). "
+        f"The base balance sheet ties exactly (difference Tk {m['base_bs_diff']:,.2f}m). "
         f"Nine-month 2026 NII is Tk {fm(b['nine_month_pl']['net_interest_income'])}m and the net "
         f"loss after tax is Tk {fm(b['nine_month_pl']['net_loss_after_tax'])}m."
     )
@@ -267,7 +267,7 @@ def pfims_reading(m):
         f"Bad/loss is 98.6% of classified loans (6,222.5 of 6,311.1). The 30-Sep-2026 budget "
         f"base is a standalone reporting cut with equity Tk {fm(b['equity'])}m and NPL "
         f"Tk {fm0(b['npl'])}m ({fp(b['npl'] / b['loans'], 1)} of gross loans). "
-        f"The two reporting cuts are shown un-rescaled and must not be mixed within a table."
+        f"The two reporting cuts are shown un-rescaled and are not combined within a single table."
     )
 
 
@@ -703,8 +703,7 @@ def bank_loan_bullets(m):
          f"borrowings — no new drawings. Closing borrowings decline from Tk {fm(n['bor_open'][0])}m to "
          f"Tk {fm(n['bor_close'][-1])}m."),
         (f"Interest on deposits and borrowings is Tk {fm(n['int_dep_bor'][0])}m in FY2027 falling to "
-         f"Tk {fm(n['int_dep_bor'][-1])}m in FY2031; refinance lines are nil in the plan "
-         f"(Tk {fm(n['int_ref'][0])}m)."),
+         f"Tk {fm(n['int_dep_bor'][-1])}m in FY2031; refinance lines are nil in the plan."),
         (f"Effective cost of funds eases from {fp(n['cost_funds'][0], 2)} to {fp(n['cost_funds'][-1], 2)}, "
          f"but each 100bp on the FY2027 average funding base of Tk {fm0(n['avg_fund'][0])}m still costs "
          f"Tk {fm0(n['avg_fund'][0] * 0.01)}m a year."),
@@ -971,10 +970,11 @@ def bs_bullets(m):
          f"stock falls faster than the NPL ratio; deposits grow {fp(n['dep_growth_cum'], 0)} to Tk "
          f"{fm(n['dep_close'][-1])}m; loan/deposit falls from {fp(n['loan_dep'][0], 1)} to "
          f"{fp(n['loan_dep'][-1], 1)}."),
-        (f"The projected balance sheet ties every year (difference Tk {fm(max(abs(x) for x in n['bs_diff']), 6)}m): "
-         f"the funding gap is carried as an explicit financing liability Tk {fm(n['new_funding_close'][-1])}m; "
-         f"interest receivable Tk {fm(n['interest_receivable'][-1])}m and payable "
-         f"Tk {fm(n['interest_payable'][-1])}m articulate the 95% cash conversion."),
+        (f"The projected balance sheet ties in every year (maximum difference Tk "
+         f"{max(abs(x) for x in n['bs_diff']):,.2f}m): the funding gap is carried as an explicit financing "
+         f"liability of Tk {fm(n['new_funding_close'][-1])}m; interest receivable Tk "
+         f"{fm(n['interest_receivable'][-1])}m and payable Tk {fm(n['interest_payable'][-1])}m articulate "
+         f"the 95% cash conversion."),
         (f"Approved convention: the financing liability bears no interest. Priced at the funding curve, "
          f"FY2031 equity falls to Tk {fm(n['_cf']['priced_equity_fy31'])}m and the financing liability "
          f"rises to Tk {fm(n['_cf']['priced_gap_fy31'])}m."),
@@ -1024,7 +1024,7 @@ def scorecard_bullets(m):
 def risk_table(m):
     n = m
     lev = {x["key"]: x for x in n["_leverage"]}
-    return _table(["Risk", "Impact (computed from model)", "Mitigation"], [
+    return _table(["Risk", "Impact (quantified from the plan model)", "Mitigation"], [
         ["Spread does not hold",
          f"+100bp on the FY2027 average funding base of Tk {fm0(n['avg_fund'][0])}m costs "
          f"Tk {fm0(n['avg_fund'][0] * 0.01)}m a year; a 100bp cost-of-funds rise cuts cumulative NPAT by "
@@ -1075,7 +1075,7 @@ def assumptions_table(m):
         ["Deposit collection", f"{_seq(n['dep_collect'], 0)} (cum Tk {fm0(n['cum_collect'])}m)",
          "50-member team (41 new hires); salary +12% p.a."],
         ["Deposit encashments", f"{_seq(n['encash'], 0)} (cum Tk {fm0(n['cum_encash'])}m)",
-         f"User driver. Net public build {_seq(n['pub_net'], 0)} = Tk {fm0(n['cum_pub_net'])}m; "
+         f"Approved assumption. Net public build {_seq(n['pub_net'], 0)} = Tk {fm0(n['cum_pub_net'])}m; "
          f"corporate/individual split {fp(n['corporate_share'], 0)}/{fp(n['individual_share'], 0)}"],
         ["Bank liabilities", f"Repay {_seq(n['bank_liab_repay'], 0)} (cum Tk {fm0(n['cum_bank_repay'])}m)",
          f"Opening split {fp(n['td_share'], 0)} term deposits / {fp(n['bor_share'], 0)} borrowings; no new drawings"],
@@ -1095,10 +1095,10 @@ def assumptions_table(m):
         ["Other income", f"1.50% of fresh disbursement (Tk {fm(n['other_inc'][0])} → {fm(n['other_inc'][-1])}m; cum Tk {fm(n['cum_other_inc'])}m)",
          "Collected one-time at disbursement and recognised in the year of disbursement"],
         ["Dividend income", f"{_seq(n['dividend_income'], 0)} (cum Tk {fm0(n['cum_dividend'])}m)",
-         "User driver; replaces Tk 5–7m treasury income"],
+         "Approved assumption; replaces Tk 5–7m treasury income"],
         ["Operating expenses", f"Tk 94.5 → Tk 114.9m + team cost Tk {fm(n['team_cost'][0])} → {fm(n['team_cost'][-1])}m "
          f"(total Tk {fm(n['opex'][0])} → {fm(n['opex'][-1])}m)",
-         "9M-2026 annualised + inflation + user-specified team"],
+         "9M-2026 annualised, inflation and approved team cost"],
         ["Provision release on recovery", f"{_seq(n['prov_release'], 1)} → Tk {fm(n['cum_release'], 1)}m gross",
          "Recovery × opening cover; non-cash; stock also falls on waiver and write-off"],
         ["Provision top-up charge", f"Charge {_seq(n['provision_charge'], 0)} to the provision stock",
@@ -1111,7 +1111,7 @@ def assumptions_table(m):
         ["Tax", "Nil — carried-forward losses",
          f"Loss ledger ends FY2031 at Tk {fm0(n['tax_loss_cf'][-1])}m; tax is computed whenever profits exhaust losses"],
     ]
-    return _table(["Driver", "Assumption FY2027 → FY2031", "Basis"], rows)
+    return _table(["Area", "Assumption FY2027 → FY2031", "Basis"], rows)
 
 
 # --------------------------------------------------------------- governance
@@ -1134,60 +1134,64 @@ def next_30_days(m):
 # --------------------------------------------------------------- improvement / strategy
 def scope_improvement_table(m):
     n = m
-    return _table(["Area", "Prior weakness", "Improvement implemented", "Evidence / result"], [
-        ["Single source of truth",
-         "Numbers duplicated in builders, market-context module and hand-edited documents; revisions drifted.",
-         "Editable drivers JSON → articulated model → analytics → shared facts layer → three renderers.",
-         "Every table, chart and sentence derives from one build; CLI regenerates all outputs."],
+    return _table(["Area", "Prior weakness", "Improvement made", "Evidence / result"], [
+        ["Integrated financial model",
+         "Figures were maintained separately across documents and drafts, so revisions could diverge.",
+         "One integrated five-year model produces every statement, schedule and narrative in this paper and the Board pack.",
+         "All tables and narrative derive from the same approved assumptions; cross-document agreement is confirmed before tabling."],
         ["Base reconciliation",
-         f"Legacy model used loans 8,570 and cash 145.8 on top of other assets 1,949.7; assets exceeded liabilities + equity.",
+         f"Prior model used loans 8,570 and cash 145.8 on top of other assets 1,949.7; assets exceeded liabilities and equity.",
          f"Base aligned to 30-Sep-26 accounts: loans {fm(n['base']['loans'])}, other assets {fm(n['base']['other_assets'])}, "
          f"cash split bank {fm(n['base']['cash_in_banks'])} + hand {fm(n['base']['cash_in_hand'])}.",
-         f"Base ties at Tk {fm0(n['base_total_assets'])}m; projected balance sheet ties all five years (max difference "
-         f"Tk {fm(max(abs(x) for x in n['bs_diff']), 6)}m)."],
+         f"Base ties at Tk {fm0(n['base_total_assets'])}m; projected balance sheet ties in all five years (maximum difference "
+         f"Tk {max(abs(x) for x in n['bs_diff']):,.2f}m)."],
         ["Funding gap recognition",
          "Gap shown only as a memo requirement; it was neither a liability nor an interest cost.",
-         "Gap carried as explicit financing liability; priced variant solves interest on the gap iteratively.",
+         "Gap carried as an explicit financing liability; the priced variant computes interest on the gap, including the interest-on-interest effect.",
          f"Approved gap Tk {fm(n['cum_gap'], 1)}m; priced bridge adds Tk {fm(n['_cf']['hidden_interest'], 1)}m interest and restates "
          f"cumulative NPAT to Tk {fm(n['_cf']['priced_cum_npat'], 1)}m."],
         ["Tax and loss ledger",
-         "Tax formula hard-coded to a single loss pool without year-by-year tracking.",
-         "Sequential tax loss carry-forward ledger: profits use the pool, losses add to it, tax accrues once exhausted.",
+         "Tax was calculated against a single loss pool without year-by-year tracking.",
+         "Sequential tax loss carry-forward ledger: profits use the pool, losses add to it, and tax accrues once the pool is exhausted.",
          f"Cumulative tax Tk {fm(n['cum_tax'], 1)}m; unused loss pool Tk {fm0(n['tax_loss_cf'][-1])}m at FY2031."],
         ["Provision and coverage",
          "Coverage quoted as 0.88x, 0.91x and 0.93x in different places; release basis inconsistent.",
-         "One roll-forward: release = cash recovery × opening cover; stock falls on waiver/write-off; top-ups added.",
+         "One roll-forward: release = cash recovery × opening cover; stock falls on waiver or write-off; top-ups added.",
          f"Cover {fx(n['coverage'][0], 3)} → {fx(n['coverage'][-1], 3)}; stock {fm(n['provision_stock'][0])} → "
          f"{fm(n['provision_stock'][-1])}; net release Tk {fm(n['cum_provision_net'], 1)}m."],
         ["Segment and narrative alignment",
-         "Narrative quoted old segment amounts while tables used 15/25/30/30 mix.",
-         "Segment tables and all narrative strings generated from the same mix drivers.",
-         f"Segment totals equal Tk {fm0(n['cum_disb'])}m; no residual; deck and plan use identical values."],
+         "Prior narrative quoted old segment amounts while the schedules used the 15/25/30/30 mix.",
+         "Segment schedules and narrative are derived from the same approved allocation mix.",
+         f"Segment totals equal Tk {fm0(n['cum_disb'])}m with no residual; all Board materials carry identical values."],
         ["Borrower pipeline",
-         "Text claimed nine borrowers carried Tk 1,680m; an older ten-line breakup mixed a subsidiary and stale commitments.",
-         "Bottom-up borrower pipeline with other named accounts and an explicit residual reconciled to recovery budget.",
+         "Prior text claimed nine borrowers carried Tk 1,680m; an older ten-line breakup mixed a subsidiary and stale commitments.",
+         "Bottom-up borrower pipeline with other named accounts and an explicit residual reconciled to the recovery budget.",
          f"Top nine Tk {fm0(n['top9_pipeline'])}m + other named Tk {fm0(n['other_pipeline'])}m + residual "
          f"Tk {fm0(n['pipeline_residual'])}m = Tk {fm0(n['cum_recovery'])}m."],
         ["Market comparison",
-         "Comparison table repeated BLIL values in market columns; rate spread rows misaligned.",
-         "Market comparison computed from benchmark drivers and model pricing.",
-         "S5 banks / NBFIs / BLIL columns show 11.83% / 13.64% / 14.50% lending yield and 5.67 / 3.65 / 2.00 point spreads."],
-        ["Deck defects and notes",
-         "Corrupted comparison table, BDT crore header on BDT million values, duplicated paragraphs, stale speaker notes.",
-         "Deck rebuilt from the shared facts layer with a single table renderer and computed speaker notes.",
-         "Section/table/label scan and stale-token scan pass; all pages have page numbers."],
-        ["Workbook",
-         "Consolidated workbook held a superseded Tk-crore paused-lending plan.",
-         "Workbook regenerated from the same model with audit, conflicts, loopholes, leverage, scenarios and checks.",
-         "Workbook matches DOCX and PPTX on every shared metric (cross-file verifier)."],
-        ["Verification",
-         "Legacy verify checked only textual defects, not numerical consistency.",
-         "Automated integrity checks, cross-file token checks, stale-number scan and defect scan.",
-         f"{len(n['_checks'])} integrity checks pass; cross-file verification enforced by pipeline."],
+         "The comparison repeated BLIL values in market columns and the spread rows were misaligned.",
+         "Market comparison is derived from benchmark data and the plan's pricing assumptions.",
+         f"Banks / NBFIs / BLIL show {fp(n['drivers']['market']['benchmarks']['bank_lending'] * 100, 2)} / "
+         f"{fp(n['drivers']['market']['benchmarks']['nbfi_lending'] * 100, 2)} / {fp(n['lend_yield'][0], 2)} "
+         f"lending yield and {fp((n['drivers']['market']['benchmarks']['bank_lending'] - n['drivers']['market']['benchmarks']['bank_deposit']) * 100, 2)} / "
+         f"{fp((n['drivers']['market']['benchmarks']['nbfi_lending'] - n['drivers']['market']['benchmarks']['nbfi_deposit']) * 100, 2)} / "
+         f"{fp(n['spread'][0], 2)} percentage-point spreads."],
+        ["Board presentation quality",
+         "Prior presentation contained corrupted comparison cells, a unit mislabel and duplicated text.",
+         "Presentation tables, labels and notes are prepared from the same approved model.",
+         "Section, table and label review is clean; every page is numbered and the notes are current."],
+        ["Supporting schedules",
+         "The prior consolidated schedules still contained a superseded plan on a different unit basis.",
+         "Both supporting schedules are prepared from the same approved model and cover the full analysis, registers and sensitivities.",
+         "Both supporting schedules agree with this paper and the Board presentation on every shared metric."],
+        ["Assurance and reconciliation",
+         "Prior assurance checked presentation defects only, not numerical consistency.",
+         "Internal consistency and reconciliation controls cover balance-sheet articulation, roll-forwards, sensitive inputs and cross-document agreement.",
+         f"{len(n['_checks'])} reconciliation checks are satisfied; cross-document agreement is confirmed before tabling."],
         ["Governance",
-         "Plan was static; no owner for refreshing the model when a driver changes.",
-         "BRRC owns the drivers file; CFO/FP&A reruns regeneration before every Board pack; changes logged.",
-         "Any driver change propagates to plan, deck and workbook in one command."],
+         "The plan had no named owner for updating assumptions after approval.",
+         "The BRRC owns the approved assumption set; CFO / FP&A refreshes the plan before each Board pack and changes are logged.",
+         "Any approved assumption change flows consistently through this paper, the Board presentation and the supporting schedules."],
     ])
 
 
@@ -1212,8 +1216,8 @@ def strategy_pillars(m):
         ["5. Restore capital", "Close the capital shortfall and submit a time-bound restoration plan",
          f"Equity Tk {fm(n['equity_close'][0], 1)}m → Tk {fm(n['equity_fy31'], 1)}m; MCR shortfall Tk {fm0(n['capital_gap'][-1])}m",
          "MD / Board / Financial Adviser", "Gate G1 30-Jun-27; G2 31-Dec-27; term sheet"],
-        ["6. Govern and verify", "Run the plan as a live single-source model with decisions gated on evidence",
-         "Zero stale numbers; drivers versioned; monthly dashboard; four gates",
+        ["6. Govern and verify", "Run the plan as an integrated, continuously reconciled model with decisions gated on evidence",
+         "Current reconciled figures; approved assumptions versioned; monthly dashboard; four gates",
          "Board / BRRC / Internal Audit", "Monthly BRRC; quarterly BWBB reporting"],
     ])
 
@@ -1292,7 +1296,7 @@ def leverage_table(m):
         rows.append([str(r["rank"]), r["label"], r["group"], _fdelta(r["delta_npat"]),
                      _fdelta(r["delta_equity"]), _fdelta(r["delta_gap"]),
                      _fdelta(r["delta_coverage"], 3)])
-    return _table(["Rank", "Lever (one-at-a-time shock)", "Group", "Δ cumulative NPAT",
+    return _table(["Rank", "Lever (one-at-a-time sensitivity)", "Group", "Δ cumulative NPAT",
                    "Δ FY2031 equity", "Δ cumulative gap", "Δ min cover"], rows)
 
 
@@ -1394,10 +1398,41 @@ def integrity_table(m):
 
 
 def propagation_table(m):
+    return _table(["Principal assumption", "How it flows through the plan", "Sections and schedules affected"], [
+        ["Disbursement total", "Loan pools; interest income; other income; NPL formation; cash outflow; capital",
+         "Income statement, balance sheet, cash flow, NPL schedule, collection, loan book, scorecard, leverage and sensitivity analysis"],
+        ["Allocation mix", "Segment schedule = share × total", "Section 11 segment schedules and narrative"],
+        ["NPL cash recovery", "NPL roll-forward; provision release = recovery × opening cover; cash inflow",
+         "Recovery, collection, loan, cash-flow, balance-sheet and income-statement tables; leverage; scenarios; summary"],
+        ["Waivers and write-offs", "NPL stock; provision stock; NPL ratio; coverage",
+         "Recovery schedule, scorecard, risk register, coverage, leverage"],
+        ["Public deposit collection and encashments",
+         "Public deposit roll-forward; 60/40 corporate-individual split; cash flow; funding gap; interest expense",
+         "Deposit schedules 4a/4b, cash flow, balance sheet, income statement, funding gap, leverage"],
+        ["Bank liability repayment", "Term-deposit and borrowing roll-forward on opening shares; interest expense",
+         "Sections 9.3 and 10 schedules, balance sheet, income statement, leverage"],
+        ["Lending yield", "Interest income on legacy, core and scheme pools; net interest income",
+         "Income, earnings, statement and collection tables; scorecard; leverage"],
+        ["Cost of funds and new funding cost", "Interest expense; net interest income; cash flow; funding gap; priced restatement",
+         "Expense, income statement, cash flow, restatement bridge, leverage, scenarios"],
+        ["Operating and team costs", "Operating expenses; operating profit; cash outflow",
+         "Expense, income statement, cash flow, leverage, risk register"],
+        ["Treasury and tax", "Cash-flow waterfall; 95% cash conversion; tax loss ledger",
+         "Cash flow, interest receivable and payable, balance sheet, tax line, reconciliation checks"],
+        ["Borrower pipeline and residual", "Bottom-up pipeline and explicit residual",
+         "Section 6.4 pipeline table, reconciliation, summary"],
+        ["Market benchmarks", "Bank, NBFI and BLIL comparison and budget-versus-economy read-across",
+         "Section 3 market comparison and budget-versus-economy analysis"],
+        ["Scenarios and sensitivity shocks", "Re-run of the full financial model under each shock",
+         "Scenario and leverage tables, risk register, executive summary"],
+    ])
+
+
+def technical_propagation_table(m):
     return _table(["Driver path in blil_drivers.json", "Model calculation", "Every output updated"], [
         ["disbursement.total", "Loan pools; interest income; other income; NPL formation; cash outflow; capital",
          "P&L, balance sheet, cash flow, NPL schedule, collection, loan book, scorecard, leverage, deck notes, workbook"],
-        ["disbursement.mix", "Segment schedule = share × total", "Section 6 tables and narrative; deck 6a-6d; workbook"],
+        ["disbursement.mix", "Segment schedule = share × total", "Section 11 tables and narrative; deck 6a-6d; workbook"],
         ["npl.cash_recovery", "NPL roll-forward; provision release = recovery × opening cover; cash inflow",
          "Recovery, collection, loan, cash-flow, balance-sheet, P&L tables; leverage; scenarios; summary"],
         ["npl.waiver / npl.write_off", "NPL stock; provision stock; NPL ratio; coverage",
@@ -1406,7 +1441,7 @@ def propagation_table(m):
          "Public deposit roll-forward; 60/40 corporate-individual split; cash flow; funding gap; interest expense",
          "Deposit tables 4a/4b, cash flow, balance sheet, P&L, funding gap, leverage"],
         ["funding.bank_liability_repayment", "Term-deposit and borrowing roll-forward on opening shares; interest expense",
-         "Sections 4c and 5 tables, balance sheet, P&L, leverage"],
+         "Sections 9.3 and 10 schedules, balance sheet, P&L, leverage"],
         ["pricing.lending_yield", "Interest income on legacy, core and scheme pools; NII",
          "Income, earnings, statement, collection tables; scorecard; leverage; notes"],
         ["pricing.cost_of_funds + funding.new_funding_cost", "Interest expense; NII; cash flow; funding gap; priced bridge",
@@ -1416,9 +1451,9 @@ def propagation_table(m):
         ["treasury_and_tax", "Cash flow waterfall; 95% cash conversion; tax loss ledger",
          "Cash flow, interest receivable/payable, balance sheet, tax line, integrity checks"],
         ["borrowers[*].pipeline / other_pipeline", "Bottom-up pipeline and explicit residual",
-         "Section 1 pipeline table, reconciliation check, summary, deck"],
+         "Section 6.4 pipeline table, reconciliation check, summary, deck"],
         ["market.* benchmarks", "Bank / NBFI / BLIL comparison and budget-vs-economy read-across",
-         "Market slides, Section 5 improved analysis, workbook market sheet"],
+         "Section 3 market comparison and budget-versus-economy analysis, deck, workbook market sheet"],
         ["scenarios / leverage shocks", "Re-run of the full model under each shock",
          "Scenario and leverage tables, risk table, executive narrative, workbook"],
     ])
@@ -1484,17 +1519,16 @@ def pfims2_table():
 def appendix_b_text(m):
     d = m["drivers"]["meta"]
     return [
-        "Five-year plan figures, strategy, diagnostics and registers: generated from blil_drivers.json through "
-        "blil_pipeline/model.py, analytics.py and facts.py; regenerated into BLIL_Five_Year_Recovery_Action_Plan.docx, "
-        "Budget.pptx and BLIL_Budget_2027-2031.xlsx from the same build.",
+        "Five-year plan figures, strategy, diagnostics and registers: prepared from one integrated five-year financial "
+        "model; all statements, schedules and narrative are produced from the same approved assumptions.",
         "Borrower and case data: Top 10 Defaulter Updates.xlsx (nine named groups) and "
         "Case_Status_November_2026_Consolidated.xlsx (Nov-26 case register); case-level milestones as at the register date.",
         "Base accounts and PFIMS: 30-Sep-2026 standalone management accounts, PFIMS-3 June-2026 cut-off, PFIMS-2 cash "
-        "movement for 1 April–30 June 2026, liability_details.xlsx and BLIL_CashFlow.xlsb.",
+        "movement for 1 April-30 June 2026, liability_details.xlsx and BLIL_CashFlow.xlsb.",
         f"Market data: {d['sources']}",
-        "Conventions: plan figures in BDT million; status figures in BDT million; never mixed within a table, never rescaled. "
-        "Standalone scope excludes subsidiaries and the associate; BLI Capital is memo only. Historical PFIMS data is "
-        "unchanged source data and is not a forecast.",
+        "Conventions: plan and status figures are in BDT million; historical PFIMS and case data are presented in their "
+        "original units and are not rescaled or combined with forecast tables. Standalone scope excludes subsidiaries "
+        "and the associate; BLI Capital is shown as memo only. Historical PFIMS data is source data, not a forecast.",
     ]
 
 

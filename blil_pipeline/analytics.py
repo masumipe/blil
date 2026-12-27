@@ -206,7 +206,7 @@ def loophole_register(m, priced=None):
         f"Cumulative tax Tk {m['cum_tax']:,.1f}m; unused loss pool Tk {m['tax_loss_cf'][-1]:,.0f}m.",
         f"Top-nine pipeline Tk {m['top9_pipeline']:,.0f}m + other named Tk {m['other_pipeline']:,.0f}m + "
         f"residual Tk {m['pipeline_residual']:,.0f}m = Tk {m['cum_recovery']:,.0f}m.",
-        "Verifier checks required model tokens appear in both DOCX and PPTX; stale-value scan blocks old tokens.",
+        "The plan, Board presentation and supporting schedules use one set of model figures; no narrative figure is maintained separately.",
         f"Sum of yearly gaps Tk {m['cum_gap']:,.1f}m; new funding liability at FY2031 Tk {m['new_funding_close'][-1]:,.1f}m.",
     ]
     out = []
@@ -338,7 +338,7 @@ def scenario_table(m):
 
     sc = drivers.get("scenarios", {})
     run("base", sc.get("base", {}).get("label", "Base plan"),
-        sc.get("base", {}).get("description", "Drivers as approved."), None)
+        sc.get("base", {}).get("description", "Assumptions as approved."), None)
 
     def downside(d):
         _mul_list(d, "npl.cash_recovery", 0.85)

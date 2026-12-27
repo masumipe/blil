@@ -16,7 +16,6 @@ XLSX is rendered from ``M``.  The statements are fully articulated:
 from __future__ import annotations
 
 import copy
-import math
 
 from . import drivers as drv
 

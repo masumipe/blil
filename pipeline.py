@@ -1,21 +1,18 @@
 # -*- coding: utf-8 -*-
-"""Single CLI entry point for the BLIL budget deck pipeline.
+"""Single CLI entry point for the BLIL budget pack pipeline.
 
 Usage:
   py pipeline.py <command> [options]
 
 Commands:
-  dump        full text/table dump of the deck        (--out, --slides A-B)
-  sections    section map: slide, table count, SECTION label, title
-  defects     defect scan (dup paragraphs, page boxes, section labels,
-              stale borrower-count wording)
-  wb          dump the consolidated workbook          (--out)
-  regenerate  rebuild DOCX, PPTX, both workbooks and the analysis note from
-              blil_drivers.json, then run the cross-file verifier
+  regenerate  rebuild DOCX, PPTX, both workbooks, the analysis note and
+              README.MD from blil_drivers.json, then run the verifier
               (--set path=value repeatable, --skip-verify)
   verify      cross-file verification; exits 1 on any failure
-  build       legacy incremental content fixes to Budget.pptx (--dry-run, --out)
-  legacy      move superseded one-off scripts into legacy/
+  dump        full text/table dump of the deck        (--out, --slides A-B)
+  sections    section map: slide, table count, SECTION label, title
+  defects     defect scan (duplicate paragraphs, page boxes, section labels,
+              stale borrower-count wording)
 
 All commands print UTF-8; on a cp1252 console prefer
   py -X utf8 pipeline.py ...  or redirect to a file (--out / > file).
@@ -28,9 +25,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from blil_pipeline import config, deckops, wbops
+from blil_pipeline import config, deckops
 from blil_pipeline import write_lines
-from blil_pipeline.pptxlib import load_deck, setup_utf8
+from blil_pipeline.pptxlib import setup_utf8
 
 
 def emit(lines, out=None, out_label=None):
@@ -62,18 +59,6 @@ def cmd_defects(args):
     print(deckops.format_defects(deckops.scan_defects()))
 
 
-def cmd_wb(args):
-    lines = wbops.dump_workbook(config.WORKBOOK)
-    emit(lines, args.out, out_label="wb dump")
-
-
-def cmd_build(args):
-    report, bak = deckops.apply_fixes(dry_run=args.dry_run)
-    emit(report, args.out, out_label="build report")
-    if bak:
-        print(f"backup: {bak}")
-
-
 def cmd_verify(args):
     from blil_pipeline import verifier
     res = verifier.verify(verbose=True)
@@ -86,7 +71,7 @@ def _backup_outputs():
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     dest = config.BACKUP_DIR / stamp
     files = [config.PLAN, config.DECK, config.WORKBOOK_MAIN, config.WORKBOOK,
-             config.ANALYSIS, config.DRIVERS]
+             config.ANALYSIS, config.README, config.DRIVERS]
     saved = []
     for src in files:
         if Path(src).exists():
@@ -98,7 +83,7 @@ def _backup_outputs():
 
 def cmd_regenerate(args):
     from blil_pipeline import analysisdoc, docxbuild, drivers, facts
-    from blil_pipeline import pptxbuild, verifier, xlsxbuild
+    from blil_pipeline import pptxbuild, readmedoc, verifier, xlsxbuild
 
     backup_dir, saved = _backup_outputs()
     if saved:
@@ -124,28 +109,15 @@ def cmd_regenerate(args):
     print("building analysis note ...")
     p = analysisdoc.write(m, a, config.ANALYSIS)
     print(f"  {p}")
+    print("building developer README ...")
+    p = readmedoc.write(m, a, config.README)
+    print(f"  {p}")
 
     if not args.skip_verify:
         print("\nverifying ...")
         res = verifier.verify(drivers=drv, verbose=True)
         if not res["ok"]:
             sys.exit(1)
-
-
-def cmd_legacy(args):
-    config.LEGACY_DIR.mkdir(exist_ok=True)
-    moved, missing = [], []
-    for name in config.LEGACY_SCRIPTS:
-        src = config.ROOT / name
-        if src.exists():
-            shutil.move(str(src), str(config.LEGACY_DIR / name))
-            moved.append(name)
-        else:
-            missing.append(name)
-    print(f"moved {len(moved)} scripts to legacy/: "
-          + ", ".join(moved))
-    if missing:
-        print(f"not found (already moved?): " + ", ".join(missing))
 
 
 def add_out(parser, default=None):
@@ -161,27 +133,6 @@ def main(argv=None):
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    p = sub.add_parser("dump", help="full deck text/table dump")
-    add_out(p)
-    p.add_argument("--slides", help="slide range, e.g. 12-21")
-    p.set_defaults(fn=cmd_dump)
-
-    p = sub.add_parser("sections", help="section map")
-    p.set_defaults(fn=cmd_sections)
-
-    p = sub.add_parser("defects", help="defect scan")
-    p.set_defaults(fn=cmd_defects)
-
-    p = sub.add_parser("wb", help="dump consolidated workbook")
-    add_out(p, default="_wb_dump_pipeline.txt")
-    p.set_defaults(fn=cmd_wb)
-
-    p = sub.add_parser("build", help="apply content fixes")
-    p.add_argument("--dry-run", action="store_true",
-                   help="report what would change, save nothing")
-    add_out(p)
-    p.set_defaults(fn=cmd_build)
-
     p = sub.add_parser("regenerate",
                        help="rebuild DOCX, PPTX, both workbooks and analysis note")
     p.add_argument("--set", action="append", default=[], metavar="PATH=VALUE",
@@ -194,8 +145,16 @@ def main(argv=None):
     p = sub.add_parser("verify", help="cross-file verification")
     p.set_defaults(fn=cmd_verify)
 
-    p = sub.add_parser("legacy", help="move superseded scripts to legacy/")
-    p.set_defaults(fn=cmd_legacy)
+    p = sub.add_parser("dump", help="full deck text/table dump")
+    add_out(p)
+    p.add_argument("--slides", help="slide range, e.g. 12-21")
+    p.set_defaults(fn=cmd_dump)
+
+    p = sub.add_parser("sections", help="section map")
+    p.set_defaults(fn=cmd_sections)
+
+    p = sub.add_parser("defects", help="defect scan")
+    p.set_defaults(fn=cmd_defects)
 
     args = ap.parse_args(argv)
     args.fn(args)
