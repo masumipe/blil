@@ -6,10 +6,10 @@ Replaces the legacy scripts:
   _section_map.py, _check_defects.py  and the one-off header/wording patches.
 """
 from . import config
-from .pptxlib import (backup, clone_page_box, dump_slide, find_page_box,
-                      load_deck, norm_para, renumber_page_boxes,
-                      replace_in_slide, set_first_line, slide_summary,
-                      slide_texts, strip_numeric_paragraphs)
+from .pptxlib import (PAGE_BOX_RE, backup, clone_page_box, count_in_slide,
+                      dump_slide, find_page_box, load_deck, norm_para,
+                      renumber_page_boxes, replace_in_slide, set_first_line,
+                      slide_summary, slide_texts, strip_numeric_paragraphs)
 
 MIDDLE_DOT = "\u00b7"
 EM_DASH = "\u2014"
@@ -26,17 +26,17 @@ def dump_deck(path=config.DECK, out=None, slide_range=None):
     for i, slide in enumerate(prs.slides, start=1):
         if lo <= i <= hi:
             dump_slide(slide, i, lines)
-    text = "\n".join(lines)
     if out:
-        with open(out, "w", encoding="utf-8") as fh:
-            fh.write(text + "\n")
+        from . import write_lines
+        write_lines(lines, out)
     return lines
 
 
 # ------------------------------------------------------------- section map
 
-def section_map(path=config.DECK):
-    prs = load_deck(path)
+def section_map(path=config.DECK, prs=None):
+    """(slide_idx, n_tables, section_label, title) per slide."""
+    prs = prs if prs is not None else load_deck(path)
     rows = []
     for idx, slide in enumerate(prs.slides, start=1):
         sec, title, ntab = slide_summary(slide)
@@ -54,14 +54,19 @@ def format_section_map(rows):
 
 # ---------------------------------------------------------- defect scanning
 
-def scan_defects(path=config.DECK):
-    """Return a list of (slide_idx, defect_description) tuples."""
-    prs = load_deck(path)
+def scan_defects(path=config.DECK, prs=None):
+    """Return a list of (slide_idx, defect_description) tuples.
+
+    One pass over each slide's shapes; pass a pre-loaded ``prs`` to scan
+    several views (defects + section map) without re-parsing the deck.
+    """
+    prs = prs if prs is not None else load_deck(path)
     defects = []
     n = len(prs.slides)
     for idx, slide in enumerate(prs.slides, start=1):
+        shapes = list(slide_texts(slide))
         # 1. duplicated / near-duplicated lines inside any text frame
-        for sh, t in slide_texts(slide):
+        for sh, _ in shapes:
             paras = [p.text.strip() for p in sh.text_frame.paragraphs
                      if p.text.strip()]
             seen = set()
@@ -82,8 +87,7 @@ def scan_defects(path=config.DECK):
                                              f"in {sh.name!r}: {p[:60]!r}"))
                         break
         # 2. page-number box: exactly one on content slides (2..n-1)
-        boxes = [sh for sh, t in slide_texts(slide)
-                 if t.isdigit() and len(t) <= 2]
+        boxes = [sh for sh, t in shapes if PAGE_BOX_RE.match(t)]
         if 2 <= idx <= n - 1:
             if len(boxes) == 0:
                 defects.append((idx, "no page-number box"))
@@ -97,11 +101,10 @@ def scan_defects(path=config.DECK):
                                          f"expected {idx!r}"))
         # 3. sectioned slides (7..n-1) must carry a SECTION label
         if 7 <= idx <= n - 1:
-            headers = [t for _, t in slide_texts(slide)]
-            if not any("SECTION" in t.upper() for t in headers):
+            if not any("SECTION" in t.upper() for _, t in shapes):
                 defects.append((idx, "missing SECTION header"))
         # 4. superseded borrower-count wording
-        for _, t in slide_texts(slide):
+        for _, t in shapes:
             for old, _new in config.WORDING_FIXES:
                 if old in t:
                     defects.append((idx, f"stale wording {old!r}"))
@@ -206,14 +209,10 @@ def fix_wording(prs, dry_run=False):
     for old, new in config.WORDING_FIXES:
         total = 0
         for idx, slide in enumerate(prs.slides, start=1):
-            n = 0 if dry_run else replace_in_slide(slide, old, new)
             if dry_run:
-                # count occurrences without editing (incl. table cells)
-                from .pptxlib import _iter_table_cells, _iter_text_shapes
-                for sh in _iter_text_shapes(slide.shapes):
-                    n += sh.text_frame.text.count(old)
-                for cell in _iter_table_cells(slide.shapes):
-                    n += cell.text_frame.text.count(old)
+                n = count_in_slide(slide, old)
+            else:
+                n = replace_in_slide(slide, old, new)
             if n:
                 report.append(f"S{idx:02d}: "
                               f"{'WOULD FIX' if dry_run else 'FIXED'} "

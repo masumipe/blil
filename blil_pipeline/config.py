@@ -4,7 +4,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DECK = ROOT / "Budget.pptx"
+PLAN = ROOT / "BLIL_Five_Year_Recovery_Action_Plan.docx"
+WORKBOOK_MAIN = ROOT / "BLIL_Budget_2027-2031.xlsx"
 WORKBOOK = ROOT / "BLIL_Budget_2027-2031_Consolidated.xlsx"
+DRIVERS = ROOT / "blil_drivers.json"
+BACKUP_DIR = ROOT / "backups"
+ANALYSIS = ROOT / "BUDGET_VS_ECONOMY_ANALYSIS.md"
 LEGACY_DIR = ROOT / "legacy"
 
 # The 11 sections of the deck (authoritative order; workbook phase sheets 1-11).

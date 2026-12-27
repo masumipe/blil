@@ -32,14 +32,13 @@ def norm_para(t):
 
 def setup_utf8():
     """Wrap stdout/stderr in UTF-8 so dumps never hit cp1252 errors."""
-    for stream in (sys.stdout, sys.stderr):
-        if getattr(stream, "encoding", "").lower() not in ("utf-8", "utf8"):
-            rewrapped = io.TextIOWrapper(stream.buffer, encoding="utf-8",
-                                         errors="replace")
-            if stream is sys.stdout:
-                sys.stdout = rewrapped
-            else:
-                sys.stderr = rewrapped
+    for name in ("stdout", "stderr"):
+        stream = getattr(sys, name)
+        enc = (getattr(stream, "encoding", "") or "").lower()
+        if enc not in ("utf-8", "utf8"):
+            setattr(sys, name,
+                    io.TextIOWrapper(stream.buffer, encoding="utf-8",
+                                     errors="replace"))
 
 
 def load_deck(path):
@@ -47,6 +46,20 @@ def load_deck(path):
 
 
 # ---------------------------------------------------------------- extraction
+
+def _is_table(sh):
+    """True for a shape wrapping a table."""
+    return getattr(sh, "has_table", False) and sh.has_table
+
+
+def _walk_shapes(shapes):
+    """Yield every shape on a slide, recursing into group shapes."""
+    for sh in shapes:
+        if sh.shape_type == 6:  # group
+            yield from _walk_shapes(sh.shapes)
+        else:
+            yield sh
+
 
 def slide_texts(slide):
     """Yield (shape, text) for every shape with a non-empty text frame."""
@@ -66,8 +79,7 @@ def slide_summary(slide):
             sec = t.split("\n")[0]
             break
     title = texts[0].split("\n")[0][:70] if texts else ""
-    ntab = sum(1 for sh in slide.shapes
-               if getattr(sh, "has_table", False) and sh.has_table)
+    ntab = sum(1 for sh in slide.shapes if _is_table(sh))
     return sec, title, ntab
 
 
@@ -75,7 +87,7 @@ def dump_slide(slide, idx, out):
     """Append a full text/table dump of one slide to ``out`` (list of lines)."""
     out.append(f"\n========== SLIDE {idx} ==========")
     for sh in slide.shapes:
-        if getattr(sh, "has_table", False) and sh.has_table:
+        if _is_table(sh):
             tbl = sh.table
             out.append(f"[TABLE {len(tbl.rows)}x{len(tbl.columns)}]")
             for r in tbl.rows:
@@ -110,6 +122,16 @@ def find_page_box(slide):
     return None
 
 
+def _set_para_text(p, text):
+    """Set a paragraph's text, preserving the first run's formatting."""
+    if p.runs:
+        p.runs[0].text = text
+        for r in p.runs[1:]:
+            r.text = ""
+    else:
+        p.text_frame.text = text
+
+
 def renumber_page_boxes(prs, first=1):
     """Set every page box to its 1-based slide number. Returns changes.
 
@@ -122,18 +144,11 @@ def renumber_page_boxes(prs, first=1):
         sh = find_page_box(slide)
         if sh is None:
             continue
-        tf = sh.text_frame
-        cur = tf.text.strip()
+        cur = sh.text_frame.text.strip()
         if cur.isdigit() and int(cur) == i:
             continue
         label = str(i)
-        p = tf.paragraphs[0]
-        if p.runs:
-            p.runs[0].text = label
-            for r in p.runs[1:]:
-                r.text = ""
-        else:
-            tf.text = label
+        _set_para_text(sh.text_frame.paragraphs[0], label)
         changes.append((i, label))
     return changes
 
@@ -145,18 +160,10 @@ def clone_page_box(src_slide, dst_slide, label):
         raise ValueError("source slide has no page box to clone")
     new_el = deepcopy(src._element)
     dst_slide.shapes._spTree.append(new_el)
-    # locate the cloned shape (last text shape matching the old label)
-    old = src.text_frame.text.strip()
+    # locate the cloned shape (the only one whose element is the new copy)
     for sh in dst_slide.shapes:
-        if sh.has_text_frame and sh.text_frame.text.strip() == old \
-                and sh._element is new_el:
-            p = sh.text_frame.paragraphs[0]
-            if p.runs:
-                p.runs[0].text = label
-                for r in p.runs[1:]:
-                    r.text = ""
-            else:
-                sh.text_frame.text = label
+        if sh.has_text_frame and sh._element is new_el:
+            _set_para_text(sh.text_frame.paragraphs[0], label)
             return sh
     raise RuntimeError("cloned page box not found after insert")
 
@@ -165,14 +172,7 @@ def clone_page_box(src_slide, dst_slide, label):
 
 def set_first_line(shape, new_text):
     """Replace paragraph 0's text, preserving the first run's formatting."""
-    tf = shape.text_frame
-    p = tf.paragraphs[0]
-    if p.runs:
-        p.runs[0].text = new_text
-        for r in p.runs[1:]:
-            r.text = ""
-    else:
-        tf.text = new_text
+    _set_para_text(shape.text_frame.paragraphs[0], new_text)
 
 
 def replace_in_frame(tf, old, new):
@@ -195,31 +195,33 @@ def replace_in_frame(tf, old, new):
             n += replaced
             continue
         # phrase spans runs: rewrite into first run
-        p.runs[0].text = full.replace(old, new)
-        for r in p.runs[1:]:
-            r.text = ""
+        _set_para_text(p, full.replace(old, new))
         n += full.count(old)
     return n
 
 
 def _iter_text_shapes(shapes):
     """Yield every text-frame-bearing shape, recursing into groups."""
-    for sh in shapes:
-        if sh.shape_type == 6:  # group
-            yield from _iter_text_shapes(sh.shapes)
-        elif sh.has_text_frame:
-            yield sh
+    return (sh for sh in _walk_shapes(shapes) if sh.has_text_frame)
 
 
 def _iter_table_cells(shapes):
     """Yield every table cell on a slide (recursing into groups)."""
-    for sh in shapes:
-        if sh.shape_type == 6:  # group
-            yield from _iter_table_cells(sh.shapes)
-        elif getattr(sh, "has_table", False) and sh.has_table:
+    for sh in _walk_shapes(shapes):
+        if _is_table(sh):
             for row in sh.table.rows:
                 for cell in row.cells:
                     yield cell
+
+
+def count_in_slide(slide, needle):
+    """Count occurrences of ``needle`` across all text and table cells."""
+    n = 0
+    for sh in _iter_text_shapes(slide.shapes):
+        n += sh.text_frame.text.count(needle)
+    for cell in _iter_table_cells(slide.shapes):
+        n += cell.text_frame.text.count(needle)
+    return n
 
 
 def replace_in_slide(slide, old, new):
@@ -262,9 +264,10 @@ def strip_numeric_paragraphs(tf):
     """
     removed = []
     for p in list(tf.paragraphs):
-        if PAGE_BOX_RE.match(p.text.strip()):
+        t = p.text.strip()
+        if PAGE_BOX_RE.match(t):
             p._p.getparent().remove(p._p)
-            removed.append(p.text.strip())
+            removed.append(t)
     return removed
 
 

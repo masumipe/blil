@@ -7,9 +7,13 @@ Deposits : fresh collection 500 / 750 / 1,000 / 1,250 / 1,450; encashments
            on top of 9) costing an extra Tk 1.0m/month, salary +12% p.a.
 Bank liab: repayments 400 / 250 / 250 / 175 / 125 across term deposits and
            borrowings together; no new drawings.
-Lending  : fresh disbursement 750 / 1,500 / 2,000 / 2,500 / 3,000, earning
-           14.00% / 13.50% / 13.25% / 13.25% / 13.25% on the whole performing
-           book (one blended yield, no pool split).
+Lending  : fresh disbursement 750 / 1,500 / 1,700 / 2,000 / 2,300 (cum 8,250),
+           split by target  Corporate 15% / SME 25% / Retail 30% / Refinance 30%,
+           earning a constant 2.00-point spread over the cost of funds
+           (14.50% / 14.00% / 13.50% / 13.50% / 13.50% on the whole performing
+           book; one blended yield, no pool split).
+Fee      : collection 1.50% of fresh disbursement, taken one-time at disbursement
+           (recognised as other income when the loan is disbursed).
 NPL      : cash recovery 600 / 500 / 400 / 400 / 150 (2027-31).
            Waiver on NPL accounts 250 / 250 / 200 / 200 / 100 (forgiven on
            settlement, charged to the provision stock, no P&L).
@@ -31,8 +35,10 @@ CONVENTIONS (disclosed on the assumptions slide)
   write-off, net of any top-up charge. Coverage disclosed each year.
 * Deposits: public deposits move by collection less encashment. Term
   deposits and borrowings are repaid on one combined schedule.
-* Interest: lending yield 14.00% -> 13.25% on the performing book; effective
-  cost of funds 12.50% -> 11.50% on total deposits plus borrowings.
+* Interest: lending yield 14.50% -> 13.50% (a constant 2.00-point spread over the
+  effective cost of funds 12.50% -> 11.50% on total deposits plus borrowings).
+* Fee: 1.50% of fresh disbursement collected one-time at disbursement and recognised
+  as other income in the year of disbursement.
 * Cash: Tk 300m operating floor (up from Tk 146m). Deficits draw down the
   Tk 678m securities portfolio first, then treasury placements, then are
   reported as a funding gap.
@@ -61,8 +67,13 @@ base_other_assets = 1949.7
 base_other_liab = 7108.8
 
 # ---------------- user drivers ----------------
-disb_core = [750.0, 1500.0, 2000.0, 2500.0, 3000.0]
-scheme_disb = [0.0] * N  # no refinance scheme
+disb_core = [750.0, 1500.0, 1700.0, 2000.0, 2300.0]
+# Target segment mix of fresh disbursement (Corporate 15% / SME 25% / Retail 30% / Refinance 30%)
+disb_corporate = [0.15 * v for v in disb_core]
+disb_sme = [0.25 * v for v in disb_core]
+disb_retail = [0.30 * v for v in disb_core]
+disb_refinance = [0.30 * v for v in disb_core]
+scheme_disb = [0.0] * N  # no separate refinance scheme; refinance sits in core lending
 npl_rec = [600.0, 500.0, 400.0, 400.0, 150.0]
 waiver = [250.0, 250.0, 200.0, 200.0, 100.0]
 writeoff = [300.0] * N
@@ -78,7 +89,7 @@ team_cost_growth = 0.12
 legacy_amort = 0.12
 core_amort = 0.25
 scheme_amort = 0.15
-lend_yield = [0.1400, 0.1350, 0.1325, 0.1325, 0.1325]
+lend_yield = [0.145, 0.140, 0.135, 0.135, 0.135]  # constant 2.00-pt spread over cost of funds
 scheme_yield = 0.0
 
 refinance_share = 0.80
@@ -135,6 +146,10 @@ def build():
              scheme_open=sch_open, scheme_close=sch_close,
              disb_core=disb_core, scheme_disb=scheme_disb)
     d["disb_total"] = [disb_core[i] + scheme_disb[i] for i in range(N)]
+    d["disb_corporate"] = disb_corporate
+    d["disb_sme"] = disb_sme
+    d["disb_retail"] = disb_retail
+    d["disb_refinance"] = disb_refinance
     d["legacy_avg"] = [(legacy_open[i] + legacy_close[i]) / 2 for i in range(N)]
     d["core_avg"] = [(core_open[i] + core_close[i]) / 2 for i in range(N)]
     d["scheme_avg"] = [(sch_open[i] + sch_close[i]) / 2 for i in range(N)]

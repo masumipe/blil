@@ -89,21 +89,21 @@ ws = wb.create_sheet("Assumptions")
 title_row(ws, "Key Assumptions", 4)
 header_row(ws, 3, ["Driver", "Assumption", "Rationale / link to base data", ""])
 assump = [
-    ("Loan book", "Fresh disbursement 750/1,500/2,000/2,500/3,000 (cum 9,750); lending yield 14.00% -> 13.25% on the whole performing book", "User drivers. One blended yield, no pool split; balance-sheet funded."),
-    ("NPL ratio path", "61.2% -> 53.6% -> 41.6% -> 29.7% -> 17.8% -> 10.5%", "Cash recovery 2,050m + waiver 1,000m + write-off 1,500m + new formation 195m."),
+    ("Loan book", "Fresh disbursement 750/1,500/1,700/2,000/2,300 (cum 8,250); lending yield 14.50% -> 13.50% on the whole performing book", "User drivers. One blended yield, no pool split; balance-sheet funded. Constant 2.00-point spread over cost of funds."),
+    ("NPL ratio path", "61.2% -> 53.6% -> 41.6% -> 30.6% -> 19.1% -> 11.6%", "Cash recovery 2,050m + waiver 1,000m + write-off 1,500m + new formation 165m."),
     ("NPL waiver", "250 / 250 / 200 / 200 / 100 (cum 1,000m)", "Forgiven on settlement; charged to the provision stock, no P&L."),
     ("NPL write-off", "Tk 300m/yr (cum 1,500m): Mahabub Spinning; BLI Capital noted separately", "Charged to provision stock; BLI Capital is a subsidiary (standalone scope)."),
     ("Deposit collection", "500 / 750 / 1,000 / 1,250 / 1,450 (cum 4,950m); 50-member team (41 new) at +Tk 1.0m/month, salary +12% p.a.", "User driver. Replaces the +18% p.a. growth path; renewal ~80%."),
     ("Deposit encashments", "367 / 450 / 520 / 575 / 600 (net growth 133 / 300 / 480 / 675 / 850)", "User driver. Net public deposit build Tk 2,438m over five years."),
     ("Bank liabilities", "Repayment 400 / 250 / 250 / 175 / 125 (cum 1,200m); term deposits and borrowings repaid pro rata, no new drawings", "User driver. 40% term deposits / 60% borrowings split of the opening Tk 5,585m."),
     ("Effective cost of funds", "12.50% -> 12.00% -> 11.50% -> 11.50% -> 11.50%", "User driver. Applied to total deposits + borrowings (average balance)."),
-    ("Lending yield", "14.00% -> 13.50% -> 13.25% -> 13.25% -> 13.25%", "User driver. Spread over cost of funds is only 1.50-1.75 points."),
-    ("Other income", "1.50% of fresh disbursement", "User driver. 750 / 1,500 / 2,000 / 2,500 / 3,000 base."),
+    ("Lending yield", "14.50% -> 14.00% -> 13.50% -> 13.50% -> 13.50%", "User driver. Constant 2.00-point spread over cost of funds (12.50% -> 11.50%)."),
+    ("Other income", "1.50% of fresh disbursement", "User driver. 750 / 1,500 / 1,700 / 2,000 / 2,300 base. Collected one-time at disbursement."),
     ("Dividend income", "50 / 55 / 60 / 65 / 70", "User driver. Replaces the earlier Tk 5-7m treasury income."),
     ("Operating expenses", "Base opex 94.5->114.9 + team cost 12.0->18.9 (+12% p.a.)", "9M-2026 opex annualised, + inflation; team 50 (9+41)."),
     ("Provision release on recovery", "Recovery x cover at open: 597 / 497 / 394 / 385 / 139 (cum 2,012, non-cash)", "Recovered NPLs release matched provision to income"),
     ("Provision top-up charge", "Charge 10 / 5 / 0 / 20 / 40 to the provision stock", "Conservative cover on 2% new NPL formation; stock falls on release + waiver + write-off net of this"),
-    ("Funding", "No refinance facility; deposits + securities portfolio only", "Tk 2,336m requirement FY2028-31: raise it or scale disbursement."),
+    ("Funding", "No refinance facility; deposits + securities portfolio only", "Tk 1,368m requirement FY2028-31: raise it or scale disbursement."),
     ("Cash", "Operating floor Tk 300m", "Up from Tk 146m (incl. deposit shock buffer)."),
     ("Tax", "Nil (carried forward losses > Tk 3.2bn)", "Cumulative losses exceed profits."),
 ]

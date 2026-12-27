@@ -2,6 +2,8 @@
 """Consolidated workbook dump (replaces _dump_wb_full.py / _dump_liab.py)."""
 import openpyxl
 
+from . import write_lines
+
 
 def dump_workbook(path, out=None):
     """Dump every sheet of an xlsx as pipe-separated lines."""
@@ -14,8 +16,6 @@ def dump_workbook(path, out=None):
             vals = ["" if c.value is None else str(c.value) for c in row]
             if any(v.strip() for v in vals):
                 lines.append(" | ".join(vals))
-    text = "\n".join(lines)
     if out:
-        with open(out, "w", encoding="utf-8") as fh:
-            fh.write(text + "\n")
+        write_lines(lines, out)
     return lines

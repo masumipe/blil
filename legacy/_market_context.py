@@ -64,7 +64,7 @@ BANKS = [
     ("DMB deposits (Tk trillion)", 20.30, 22.47, 22.97, "+10.7%: funding is available", "num2"),
     ("Credit / deposit ratio", 115.2, 115.7, 114.4, "BLIL plans 1.57x in FY2027", "pct1"),
     ("Excess reserves (Tk bn)", 46.9, 155.8, 108.8, "3.3x in FY2026: no lending appetite", "num1"),
-    ("Deposits per branch (Tk crore)", 176.8, 194.5, 199.1, "Credit per branch 227.9", "num1"),
+    ("Deposits per branch (Tk million)", 1768, 1945, 1991, "Credit per branch 2279", "num1"),
 ]
 
 # (metric, Jun-2025, Jun-2026, Aug/Sep-2026, note, format)

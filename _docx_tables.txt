@@ -1,0 +1,294 @@
+=== TABLE 0 (6x2)
+Item | Detail
+Prepared for | Board of Directors
+Prepared by | Management
+Date | 27 December 2026
+Data basis | BLIL Five-Year Operating Budget (Budget.pptx, FY2027–FY2031, base 30-Sep-2026 ac
+Status | Strictly confidential — for Board deliberation
+=== TABLE 1 (1x1)
+Units and reading note / All five-year plan figures in this document are BDT mil
+=== TABLE 2 (9x4)
+Headline | FY2027 | FY2031 | Five-year position
+NPL recovery (cash) | 600.0 | 150.0 | 2,050.0 cumulative (600 / 500 / 400 / 400 / 150)
+NPL ratio | 53.6% | 10.5% | NPL stock 5,248 → 893 (plus 1,000 waiver, 1,500 write-off)
+Loan disbursement | 750.0 | 2,300.0 | 8,250 cumulative (750 / 1,500 / 1,700 / 2,000 / 2,300)
+Lending yield / cost of funds | 14.50% / 12.50% | 13.50% / 11.50% | 2.00-point spread
+Deposit collection | 500.0 | 1,450.0 | 4,950 cumulative vs encashments capped at 600
+Net profit after tax | 11.3 | (37.5) | +211.3 cumulative — all provision release
+Funding requirement | — | 538.9 | 2,335.7 to raise (FY2028–31), unfunded
+Shareholders' equity | (3,281.4) | (3,081.5) | Rolled forward from (3,292.7) at 30-Sep-2026
+=== TABLE 3 (18x2)
+Balance sheet — 30-09-26 | BDT million
+Loans, leases & advances | 8,566.7
+Investments (mostly listed) | 677.6
+Balances with banks | 108.4
+Fixed assets | 748.0
+Other assets | 1,949.7
+Total assets | 12,050.4
+Deposits (public + bank) | 4,905.7
+Borrowings | 3,328.7
+Other liabilities (incl. provisions) | 7,108.8
+Shareholders' equity | (3,292.7)
+Profit & loss — 9M-2026 | BDT million
+Interest income | 246.7
+Interest expense | (427.9)
+Net interest income | (181.3)
+Other operating income (incl. one-off Tk 80.0m asset-sale gain) | 81.2
+Operating expenses | (67.5)
+Net loss after tax | (167.9)
+=== TABLE 4 (1x1)
+Reading note / Provision stock falls as recoveries release matched provision to 
+=== TABLE 5 (17x5)
+Indicator | Sep-25 | Dec-25 | Mar-26 | Jun-26
+Minimum capital requirement | 1,137.4 | 1,003.2 | 1,000.8 | 1,000.3
+Total eligible capital | (3,206.5) | (3,105.6) | (3,196.8) | (3,304.8)
+Capital surplus / (shortfall) | (4,343.9) | (4,108.8) | (4,197.6) | (4,305.1)
+Capital adequacy ratio | (28.19%) | (30.96%) | (31.94%) | (33.04%)
+Shareholders' equity | (3,184.4) | (3,073.9) | (3,163.7) | (3,268.4)
+Net interest income | (188) | (197.1) | (76.1) | (163.3)
+Profit after provision & tax | (325.5) | (215) | (90.8) | (143.5)
+Total loans, leases & advances | 8,295.6 | 8,462.7 | 8,538.4 | 8,495.5
+Total classified loans | 6,910 | 6,532.9 | 6,641.6 | 6,311.1
+Classified loan ratio | 83.30% | 77.20% | 77.79% | 74.29%
+Interest suspense held | 1,032.6 | 1,250 | 1,436.6 | 1,383.8
+Collateral value against classified | 2,138.5 | 2,064 | 2,150.1 | 2,715.6
+Provision surplus / (shortfall) | (399) | (266) | (265.9) | (133)
+Total deposits | 4,858.7 | 4,829.1 | 4,885.9 | 4,864.5
+Total assets | 12,243.3 | 12,014.6 | 12,080.6 | 12,010.2
+Total liabilities | 15,427.7 | 15,088.4 | 15,244.3 | 15,278.6
+=== TABLE 6 (5x5)
+Classified category | Sep-25 | Dec-25 | Mar-26 | Jun-26
+Sub-standard | 168.7 | 18.4 | 56.6 | 51.1
+Doubtful | 1,666.8 | 2,006.6 | 1,951.6 | 37.5
+Bad / loss | 5,074.5 | 4,507.9 | 4,633.4 | 6,222.5
+Total classified | 6,910 | 6,532.9 | 6,641.6 | 6,311.1
+=== TABLE 7 (5x3)
+Cause | Evidence | What the plan does
+Credit went to a handful of accounts that stopped paying | 61.2% NPL at 30-Sep-26; 9 named borrowers carry Tk 1,680m of the Tk 2,050m recov | Deliver the named pipeline under the recovery protocol (Section 4) with monthly 
+Funding costs 2.5 points above the NBFI average | Cost of funds 12.50% vs 13.64% NBFI lending yield; spread only 1.5 points — a th | Reprice book and deposit base by 200bp within two years; repay Tk 1,200m of bank
+Deposit base eroded by encashment | Encashments ran at ~40% of collection; deposits stagnant around Tk 4,860–4,900 m | Dedicated 50-member deposit team (41 hires), renewal above 80%, encashments capp
+No capital and no lending headroom | Equity –Tk 3,293m; CAR –33%; system has money and no borrower (private credit +4 | Stage-gate the Tk 8,250m lending programme on funding availability; raise Tk 1,3
+=== TABLE 8 (12x6)
+BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+Opening NPL balance | 5,248.0 | 4,113.0 | 3,093.0 | 2,233.0 | 1,383.0
+Add: implied new NPL formation | 15.0 | 30.0 | 40.0 | 50.0 | 60.0
+Less: NPL cash recovery | (600.0) | (500.0) | (400.0) | (400.0) | (150.0)
+Less: NPL waiver | (250.0) | (250.0) | (200.0) | (200.0) | (100.0)
+Less: NPL write-off | (300.0) | (300.0) | (300.0) | (300.0) | (300.0)
+Closing NPL balance | 4,113.0 | 3,093.0 | 2,233.0 | 1,383.0 | 893.0
+NPL % of gross loans | 53.6% | 41.6% | 29.7% | 17.8% | 10.5%
+Cumulative cash recovery | 600.0 | 1,100.0 | 1,500.0 | 1,900.0 | 2,050.0
+Provision release on recovery | 597.0 | 497.0 | 394.0 | 385.0 | 139.0
+Provision stock, closing | 4,086.0 | 3,044.0 | 2,150.0 | 1,285.0 | 786.0
+Provision cover of NPL | 0.99x | 0.98x | 0.96x | 0.93x | 0.88x
+=== TABLE 9 (7x6)
+BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+Interest received (cash) | 458.0 | 506.6 | 606.2 | 736.4 | 883.1
+Performing principal recovered | 492.4 | 698.6 | 999.6 | 1,342.3 | 1,717.0
+NPL cash recovered | 600.0 | 500.0 | 400.0 | 400.0 | 150.0
+Total loan collection | 1,550.3 | 1,705.2 | 2,005.8 | 2,478.7 | 2,750.1
+Collection as % of opening loans | 18.1% | 22.2% | 27.0% | 32.9% | 35.3%
+Interest received / operating expenses | 4.3x | 4.5x | 5.1x | 5.8x | 6.6x
+=== TABLE 10 (7x5)
+Bucket (days overdue) | Recovery actions | Owner | Timeline / frequency | Records & escalation
+STANDARD (0–2) | Monitor repayment; on dishonor of cheques, call and SMS to honor cheques; overdu | Relationship Manager / Collection Officer | Daily–weekly monitoring; 10-day letter → 45-day notice → 75-day case file | Call log & SMS record; overdue letter copy; case file opened at day 75
+SMA (3–5) | Overdue letter issue; client visit every 15 days; guarantor visit; legal notice  | RM + Collection Officer | Letter within 3 days; visit every 15 days; notice within bucket | Visit register; guarantor contact log; case file
+SUBSTANDARD (6–11) | Loan recall; legal notice to guarantor; Money Loan Court / Penal Court; recovery | Recovery Unit Head + Legal | Recall notice immediately; agent engagement within bucket | Recall notice; court case registration; agent progress report
+DOUBTFUL (12–17) | Strict litigation; monitor hearing dates; monitor judgement and warrants; ensure | Legal Counsel + Recovery Unit | Per court calendar; warrant execution tracking | Court register; warrant execution certificate
+BAD/LOSS (>18) | Full legal action — Artha Rin / NI Act cases, writ execution, settlement or waiv | Board Recovery & Resolution Committee | Monthly BRRC review against pipeline | Case-level milestones per Nov-26 register; slippage escalated to Board
+Control / Dedicated settlement authority, early-sign fee and weekly collection m | Control / Dedicated settlement authority, early-sign fee and weekly collection m | Control / Dedicated settlement authority, early-sign fee and weekly collection m | Control / Dedicated settlement authority, early-sign fee and weekly collection m | Control / Dedicated settlement authority, early-sign fee and weekly collection m
+=== TABLE 11 (10x5)
+Borrower | Outstanding (BDT m) | % in NPL | Pipeline (Tk m) | Action plan (per Nov-26 register / Dec-26 updates)
+Fahami Group | 559.3 | 8.09% | 150 | Negotiation to let client collect maximum proceeds; balance waiver under discuss
+Aman Group | 481.9 | 6.97% | 480 | Tk 480m payable in 8 years EMI after waiver of interest and charges; NI Act 1723
+Fazlul Huq | 292.9 | 4.24% | — | Tk 155m payable within 12 months — flagged slippage risk; NI Act 826/24; warrant
+Shahin Sultana China | 222.3 | 3.22% | 200 | Tk 15m in 2027 and Tk 185m in 2028; Safai witness 31.01.27; judgement 25.11.26; 
+R.R. Developers Co Ltd | 206.2 | 2.98% | 74 | Tk 74m payable by June 2027; NI Act Jera 06.09.26; charge 10.01.27; trials 07.10
+Mahbub Spinning Ltd | 184.3 | 2.67% | — | Stay 16.09.25; judgements 13.09.26 & 30.11.26; Artha Rin 1241 for report 02.08.2
+Helvetia Fast Food | 164.7 | 2.38% | — | Cross-exams 29.10.26 & 01.12.26; Artha Rin 1977/22 judgement passed; SR on Exec.
+Aftab Automobiles | 155.6 | 2.25% | — | NI Act 1610/24 transferred (For W.P & A); warrant 09.09.26; Artha Rin 06/26 ex-p
+Padma Group | 326.2 | 4.72% | 370 | NI Act 410 warrant 09.09.26; Artha Rin proceedings; second-largest pipeline acco
+=== TABLE 12 (4x6)
+BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+Interest received (performing) | 458.0 | 506.6 | 606.2 | 736.4 | 883.1
+Performing principal recovered | 492.4 | 698.6 | 999.6 | 1,342.3 | 1,717.0
+Total regular collection | 950 | 1,205 | 1,606 | 2,079 | 2,600
+=== TABLE 13 (10x4)
+Borrower | Outstanding (BDT m) | Case status (Nov-26 register) | Legal action plan
+Fahami Group | 559.3 | Multiple Artha Rin (1596-1601/23) & NI Act (671-691/24); charge hearings Dec-26/ | Negotiation; client depositing Tk 6m/month; balance waiver under discussion
+Aman Group | 481.9 | NI Act 1723/23 Witness (25.11.26); Artha Rin 630/2026 Written Statement (24.11.2 | Tk 480m payable in 8 years EMI after interest/waiver
+Fazlul Huq | 292.9 | NI Act 826/24; warrants transferred/Sep-26; SR 15.09.26; Artha Rin 19/2026 exper | Tk 155m payable within 12 months
+Shahin Sultana China | 222.3 | Safai witness 31.01.27; Judgement 25.11.26; charge hearings Jan-27; trials Jan-F | Tk 15m in 2027; Tk 185m in 2028
+R.R. Developers Co Ltd | 206.2 | NI Act: Jera 06.09.26; Charge 10.01.27; Trials 07.10.26 (x2) | Tk 74m payable by June 2027
+Mahbub Spinning Ltd | 184.3 | Stay 16.09.25; Judgment 13.09.26 & 30.11.26; Artha Rin 1241 For report 02.08.26 | — (write-off candidate)
+Helvetia Fast Food | 164.7 | Money Loan Court, Penal Code, NI Act (20+ cases); cross-exams 29.10.26 & 01.12.2 | —
+Aftab Automobiles | 155.6 | NI Act 1610/24 transferred (For W.P & A); Warrant 09.09.26; Artha Rin 06/26 ex-p | —
+Padma Group | 326.2 | NI Act 410 Warrant 09.09.26; Artha Rin proceedings | Tk 370m pipeline — largest after Aman
+=== TABLE 14 (5x6)
+BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+Fresh corporate deposits collected | 300.0 | 450.0 | 600.0 | 750.0 | 870.0
+Cumulative corporate collection | 300.0 | 750.0 | 1,350.0 | 2,100.0 | 2,970.0
+Less: corporate encashments (est. 40%) | 146.8 | 180.0 | 208.0 | 230.0 | 240.0
+Net corporate deposit build | 153 | 270 | 392 | 520 | 630
+=== TABLE 15 (5x6)
+BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+Fresh individual deposits collected | 200.0 | 300.0 | 400.0 | 500.0 | 580.0
+Cumulative individual collection | 200.0 | 500.0 | 900.0 | 1,400.0 | 1,980.0
+Less: individual encashments (est. 40%) | 97.9 | 120.0 | 138.7 | 153.3 | 160.0
+Net individual deposit build | 102 | 180 | 261 | 347 | 420
+=== TABLE 16 (6x6)
+BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+Bank liability repayment | 400.0 | 250.0 | 250.0 | 175.0 | 125.0
+Cumulative bank liability repaid | 400.0 | 650.0 | 900.0 | 1,075.0 | 1,200.0
+Bank borrowings closing (from opening 5,585.2) | 5,185 | 4,935 | 4,685 | 4,510 | 4,385
+Of which: term deposits (40%) | 161.6 | 101.0 | 101.0 | 70.7 | 50.5
+Of which: borrowings (60%) | 238.4 | 149.0 | 149.0 | 104.3 | 74.5
+=== TABLE 17 (6x6)
+BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+Bank borrowings — opening | 5,585.2 | 5,185.2 | 4,935.2 | 4,685.2 | 4,510.2
+Less: bank liability repayment | 400.0 | 250.0 | 250.0 | 175.0 | 125.0
+Bank borrowings — closing | 5,185 | 4,935 | 4,685 | 4,510 | 4,385
+Interest on bank borrowings (est. 11.5–12.5%) | 640.0 | 590.0 | 550.0 | 520.0 | 490.0
+Effective cost of bank funds | 12.5 | 12.0 | 11.5 | 11.5 | 11.5
+=== TABLE 18 (2x1)
+Supersession note / The withdrawn three-year plan froze new lending. This plan r
+
+=== TABLE 19 (6x6)
+BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+Corporate (15%) — 6a |  |  |  |  | 
+SME (25%) — 6b |  |  |  |  | 
+Retail (30%) — 6c |  |  |  |  | 
+Refinance (30%) — 6d |  |  |  |  | 
+Total fresh disbursement | 750 | 1500 | 1700 | 2000 | 2300
+=== TABLE 20 (8x6)
+BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+Interest received | 458.0 | 506.6 | 606.2 | 736.4 | 883.1
+Performing principal recovered | 492.4 | 698.6 | 999.6 | 1,342.3 | 1,717.0
+NPL cash recovered | 600.0 | 500.0 | 400.0 | 400.0 | 150.0
+Fresh public deposits | 500.0 | 750.0 | 1,000.0 | 1,250.0 | 1,450.0
+New borrowings | — | — | — | — | —
+Other + investment income | 61.2 | 77.5 | 90.0 | 102.5 | 115.0
+Total cash inflows | 2,111.6 | 2,532.7 | 3,095.8 | 3,831.2 | 4,315.1
+=== TABLE 21 (8x6)
+BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+Interest paid | 962.0 | 911.1 | 888.5 | 928.3 | 995.3
+Deposit encashments | (367.0) | (450.0) | (520.0) | (575.0) | (600.0)
+Bank liability repayment | (400.0) | (250.0) | (250.0) | (175.0) | (125.0)
+Loan disbursements | (750.0) | (1,500.0) | (2,000.0) | (1,700.0) | (2,300.0)
+Operating expenses | (106.5) | (112.6) | (119.3) | (126.3) | (133.8)
+Tax paid | — | — | — | — | —
+Total cash outflows | (2,585.5) | (3,223.8) | (3,777.7) | (4,304.6) | (4,854.0)
+=== TABLE 22 (7x6)
+BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+Total cash inflows | 2,111.6 | 2,532.7 | 3,095.8 | 3,831.2 | 4,315.1
+Total cash outflows | (2,585.5) | (3,223.8) | (3,777.7) | (4,304.6) | (4,854.0)
+Net cash before funding | (473.9) | (691.0) | (681.9) | (473.4) | (538.9)
+Investment liquidation (to cash) | 628.1 | 49.5 | — | — | —
+Funding requirement (to raise) | — | 641.5 | 681.9 | 473.4 | 538.9
+Closing cash & equivalents | 300.0 | 300.0 | 300.0 | 300.0 | 300.0
+=== TABLE 23 (9x6)
+BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+Total interest income | 482.1 | 533.3 | 638.1 | 775.2 | 929.6
+— of which new lending | 44.9 | 162.3 | 317.7 | 493.2 | 681.4
+Other income (1.5% of disbursement) | 11.2 | 22.5 | 30.0 | 37.5 | 45.0
+Dividend income | 50.0 | 55.0 | 60.0 | 65.0 | 70.0
+Interest expense | 1,012.6 | 959.1 | 935.2 | 977.2 | 1,047.6
+Operating expenses | 106.5 | 112.6 | 119.3 | 126.3 | 133.8
+Lending yield | 14.50% | 13.50% | 13.50% | 13.50% | 13.50%
+Effective cost of funds | 12.5% | 12.0% | 11.5% | 11.5% | 11.5%
+=== TABLE 24 (5x7)
+BDT million | 2027 | 2028 | 2029 | 2030 | 2031 | 5-yr total
+Net interest income | (530.5) | (425.8) | (297.1) | (202.0) | (118.1) | (1,573.5)
+Operating profit | (575.8) | (460.9) | (326.3) | (225.8) | (136.9) | (1,725.7)
+Provision release / (charge), net | 587.1 | 491.7 | 393.7 | 365.2 | 99.4 | 1,937.0
+Profit before tax / NPAT | 11.3 | 30.7 | 67.3 | 139.4 | (37.5) | 211.3
+=== TABLE 25 (12x6)
+BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+Cash & equivalents | 300.0 | 300.0 | 300.0 | 300.0 | 300.0
+Investments | 49.5 | 0.0 | 0.0 | 0.0 | 0.0
+Net loans (gross less provision) | 3,591.6 | 4,385.0 | 5,379.4 | 6,502.1 | 7,734.1
+Fixed & other assets | 2,697.7 | 2,697.7 | 2,697.7 | 2,697.7 | 2,697.7
+Total assets | 6,638.8 | 7,382.7 | 8,377.1 | 9,499.8 | 10,731.8
+Deposits | 4,877.1 | 5,076.1 | 5,455.1 | 6,059.4 | 6,858.9
+Borrowings incl. new funding | 3,090.3 | 3,582.8 | 4,115.7 | 4,484.8 | 4,949.2
+Other liabilities (balancing) | 1,952.8 | 1,974.5 | 1,989.7 | 1,999.6 | 2,005.2
+Total liabilities | 9,920.2 | 10,633.4 | 11,560.5 | 12,543.8 | 13,813.3
+Shareholders' equity | (3,281.4) | (3,250.7) | (3,183.4) | (3,044.0) | (3,081.5)
+Total liabilities & equity | 6,638.8 | 7,382.7 | 8,377.1 | 9,499.8 | 10,731.8
+=== TABLE 26 (8x3)
+Risk | Impact | Mitigation
+Spread does not widen | +100bp on Tk 8.1bn of funding costs Tk 81m a year; NII stays negative and the FY | Reprice the book above 14% and the deposit base below 11%; reprice on renewal, n
+FY2028-29 funding not raised | Tk 1,323m of the plan unfunded; disbursement cannot proceed and the book stalls | Term sheet before the FY2028 budget; fallback is to scale disbursement to deposi
+Recovery slips by 3 months | Tk 150m less cash in 2027; the portfolio draw accelerates and Tk 149m of provisi | Dedicated settlement authority; early-sign fee; weekly collection meetings
+Encashments exceed plan | Each Tk 100m above the 600m ceiling removes Tk 100m of funding one-for-one | Maturity laddering; renewal pricing; cap early encashment
+Further provisioning required | A 10% uplift on NPL = Tk 240–410m; extends the funding gap one-for-one | Complete the provision review before funding is contracted
+Regulatory action (capital shortfall) | Restrictions on lending and deposit-taking; plan moot | Engage Bangladesh Bank early with this plan and a dated capital-raising commitme
+Named-account case slippage (legal delay) | Nine named borrowers carry Tk 1,680m; delayed hearings/warrants/executions (e.g. | Track case-level milestones per the Nov-26 register; dedicated settlement author
+=== TABLE 27 (17x3)
+Driver | Assumption FY2027 → FY2031 | Basis
+Deposit collection | 500 / 750 / 1,000 / 1,250 / 1,450 (cum Tk 4,950m) | 50-member team (41 new hires); salary +12% p.a.
+Deposit encashments | 367 / 450 / 520 / 575 / 600 | User driver. Net public build 133 / 300 / 480 / 675 / 850 = Tk 2,438m
+Bank liabilities | Repay 400 / 250 / 250 / 175 / 125 (cum Tk 1,200m) | User driver. 40% term deposits, 60% borrowings; no new drawings
+Lending yield | 14.50 → 14.00 → 13.50 → 13.50 → 13.50% | User driver. One blended yield on the whole performing book
+Effective cost of funds | 12.50 → 12.00 → 11.50 → 11.50 → 11.50% | User driver. On total deposits + borrowings; spread only 1.50–1.75 points
+Loan disbursement | 750 / 1,500 / 1,700 / 2,000 / 2,300 (cum Tk 8,250m) | Legacy amortises 12%, new lending 25%; no new scheme
+NPL recovery | 600 / 500 / 400 / 400 / 150 (cum Tk 2,050m) | User driver. Named pipeline Tk 1,680m + residual Tk 370m
+NPL waiver | 250 / 250 / 200 / 200 / 100 (cum Tk 1,000m) | User driver. Settlement forgiveness charged to provision; no cash, no P&L
+NPL write-off | Tk 300m a year from 2027 (cum Tk 1,500m) | Mahbub Spinning largest candidate; BLI Capital outside standalone scope
+Other income | 1.50% of fresh disbursement (Tk 11.3 → 45.0m) | User driver. Replaces 0.4% of average performing book
+Dividend income | 50 / 55 / 60 / 65 / 70 | User driver. Replaces Tk 5–7m treasury income
+Operating expenses | Tk 94.5 → Tk 114.9m + team cost (12.0 → 18.9m) | 9M-2026 annualised + inflation + user-specified team cost
+Provision release on recovery | Recovery × opening cover: 597 / 497 / 394 / 385 / 139 → Tk 2,012m | Non-cash; stock also falls on waiver and write-off
+Provision top-up charge | Charge 10 / 5 / 0 / 20 / 40 to the provision stock | Conservative cover on 2% new NPL formation; cover 0.88x by FY2031
+Funding requirement | Nil / 606 / 429 / 150 / 183 (cum Tk 1,368m) | No refinance. Securities portfolio covers FY2027 only
+Units convention / All figures in this document are BDT million except Section 2 | Units convention / All figures in this document are BDT million except Section 2 | Units convention / All figures in this document are BDT million except Section 2
+=== TABLE 28 (12x7)
+BDT million | 2027 | 2028 | 2029 | 2030 | 2031 | 5-yr total
+Loan closing balance | 7,677.6 | 7,429.0 | 7,529.4 | 7,787.1 | 8,520.1 | —
+Performing closing balance | 3,564.6 | 4,336.0 | 5,296.4 | 6,404.1 | 7,627.1 | —
+Deposit closing balance | 4,877.1 | 5,076.1 | 5,455.1 | 6,059.4 | 6,858.9 | —
+Total loan collection | 1,550.3 | 1,705.2 | 2,005.8 | 2,478.7 | 2,750.1 | 10,490.2
+Total cash inflow | 2,111.6 | 2,532.7 | 3,095.8 | 3,831.2 | 4,315.1 | 15,886.5
+Total cash outflow | 2,585.5 | 3,223.8 | 3,777.7 | 4,304.6 | 4,854.0 | 18,745.6
+Funding requirement (to raise) | — | 641.5 | 681.9 | 473.4 | 538.9 | 2,335.7
+Net profit after tax | 11.3 | 30.7 | 67.3 | 139.4 | (37.5) | 211.3
+Closing cash | 300.0 | 300.0 | 300.0 | 300.0 | 300.0 | —
+NPL % of gross loans | 53.6% | 41.6% | 29.7% | 17.8% | 10.5% | —
+Loan / deposit % | 157.4% | 146.4% | 138.0% | 128.5% | 124.2% | —
+=== TABLE 29 (4x4)
+Gate | Date | Decision | Fallback if not met
+G1 | 30 June 2027 | Confirm the capital route (equity, term debt or subordinated funding) and the Ba | Scale FY2027-28 disbursement down to deposit growth; BRRC reviews monthly
+G2 | 31 December 2027 | Funding committed for FY2028 (Tk 642m); recovery within 3 months of plan | Fallback if no credible capital route exists by 31 Dec 2027: pause disbursement 
+G3 | FY2028 budget | Term sheet signed for the Tk 642m FY2028 funding requirement | Disbursement scaled by a third; spread-widening programme accelerated
+=== TABLE 30 (8x4)
+# | Action | Owner | Deadline
+1 | Constitute the BRRC with terms of reference; schedule monthly meetings | Board | 15 Jan 2027
+2 | Refresh the baseline: PFIMS to 30 Sep and 31 Dec 2026; validate the 30-Sep-26 bu | CFO / IA | 31 Jan 2027
+3 | Adopt spending controls: freeze discretionary share purchases, new capex and non | Board | 15 Jan 2027
+4 | Stand up the dedicated Recovery Unit (named head, case managers, legal support,  | MD / HoR | 15 Feb 2027
+5 | Open Bangladesh Bank dialogue: submit the Board-approved plan and request a time | MD / Board | 28 Feb 2027
+6 | Launch the deposit engine: 41 hires in training, daily scorecard, renewal above  | MD / Deposit Head | 28 Feb 2027
+7 | Start the 13-week rolling cash forecast with a BRRC-set minimum cash buffer | HoT | 15 Jan 2027, then weekly
+=== TABLE 31 (22x2)
+Item | BDT million
+New deposits (individuals 4.13; others 0.30) | 44.3
+Collections from loans: principal 4.31, interest/profit 8.46 | 127.7
+Recovery against written-off loans | 0.4
+Sale of fixed assets | 139.8
+Sale of shares | 158.2
+Rent from property | 2.3
+Total inflows | 472.8
+Encashment of deposits (full 8.88; partial 1.10) | (99.8)
+Interest paid on deposits being renewed | (9.2)
+Loan and lease disbursement | (0.7)
+Salary and allowance | (14.9)
+Office rent | (1.2)
+Board honorarium | (0.5)
+Administrative expense | (1.1)
+Other operating costs (car, advertising, listing fees, office maintenance) | (15.2)
+Advance tax paid | (0.6)
+Payment for loans and interest (excluding credit line) | (49.1)
+Payment for credit-line loans | (45.6)
+Share purchases | (164.3)
+Total outflows | (388.4)
+Inflows less outflows (not reflected in any closing balance) | 84.3

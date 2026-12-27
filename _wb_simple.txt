@@ -1,0 +1,162 @@
+=== Read Me
+Bay Leasing & Investment Limited (BLIL) |  |  |  |  |  | 
+Five-Year Operating Budget (FY2027 - FY2031) - Par |  |  |  |  |  | 
+Scope | BLIL only (standalone). Subsidiaries (BLI Capital  |  |  |  |  | 
+Base date | 30 September 2026 balance sheet; October 2026 loan |  |  |  |  | 
+Units | BDT million unless stated otherwise. |  |  |  |  | 
+Currency | Bangladeshi Taka (BDT). |  |  |  |  | 
+Sources | liability_details.xlsx; BLIL_CashFlow.xlsb; BLIL w |  |  |  |  | 
+Market context | Bangladesh Bank, Monthly Economic Trends, October  |  |  |  |  | 
+Nature | Indicative management budget / turnaround plan, no |  |  |  |  | 
+=== Market Context
+Market Context - Bangladesh Economy, Banks and NBF |  |  |  | 
+The external assumptions behind the FY2027-FY2031  |  |  |  | 
+1. THE ECONOMY - the assumptions a financial plan  |  |  |  | 
+Indicator | FY2024-25 | FY2025-26 | FY2026-27F / latest | Note
+Real GDP growth | 3.5 | 4.1 | 4 | BBS provisional FY2026; ADB 3.7% FY2026, 4.0% FY20
+Nominal GDP (Tk trillion) | 55.15 | 61.2 | - | +11.0% nominal; GDP deflator 6.6%
+Financial & insurance GVA (Tk bn) | 1795.6 | 1981 | - | 3.24% of GDP; +10.3% nominal, +1.6% real
+Inflation - 12-month average | 10.03 | 8.68 | 9 | FY2027 to Sep averages 8.66%; ADB forecasts 9.0%
+Inflation - point-to-point | 8.48 | 9.16 | 8.34 | Jun-2025, Jun-2026, Sep-2026; food 7.22 / non-food
+Exports / imports (US$ bn) | 48.3 / 68.4 | 48.4 / 75.2 | - | Exports stalled; trade deficit US$26.9bn (FY2025: 
+Gross FX reserves (US$ bn) | 31.77 | 37.58 | 36.01 | BPM6: 26.74 / 32.91 / 31.20; rebuilt on remittance
+Exchange rate (Tk per US$) | 122.8 | 122.8 | 123 | End-period; broadly flat for two years
+2. BANKING SYSTEM - 61 scheduled banks, 11,425 bra |  |  |  | 
+Metric | June 2025 | June 2026 | August 2026 | Note
+Scheduled banks | 61 | 61 | 61 | DMBs = 61 scheduled banks + BSBL
+Branches | 11372 | 11425 | 11425 | Private banks 5,972 of the total
+Broad money, M2 (Tk trillion) | 21.75 | 24.16 | 24.52 | +11.1% in FY2026
+Credit to private sector (Tk trillion) | 17.38 | 18.17 | 18.21 | +4.5%: lending is stalled
+Credit to government (net, % change) | 14.8 | 34.5 | 3.2 | FY2026 +34.5%
+DMB deposits (Tk trillion) | 20.3 | 22.47 | 22.97 | +10.7%: funding is available
+Credit / deposit ratio | 115.2 | 115.7 | 114.4 | BLIL plans 1.57x in FY2027
+Excess reserves (Tk bn) | 46.9 | 155.8 | 108.8 | 3.3x in FY2026: no lending appetite
+Deposits per branch (Tk million) | 1768 | 1945 | 1991 | Credit per branch 2279
+3. INTEREST RATES - banks, NBFIs and the money mar |  |  |  | 
+Metric (%) | June 2025 | June 2026 | Aug / Sep 2026 | Note
+Bank rate | 4 | 4 | 4 | Unchanged since 14 January 2024
+Call money (monthly average) | 10.14 | 9.9 | 8.84 | Sep-2026; -130bp in three months
+Bank deposit rate (weighted) | 6.26 | 6.16 | 6.16 | 2.5 points below inflation
+Bank lending rate (weighted) | 12.08 | 11.86 | 11.83 | Spread 5.67 points
+NBFI deposit rate (weighted) | 10.68 | 10.11 | 9.99 | 29 deposit-taking NBFIs
+NBFI lending rate (weighted) | 13.89 | 13.76 | 13.64 | Spread 3.65 points
+5-year Bangladesh Sanchayapatra | 11.28 | 11.28 | 11.28 | Retail alternative to term deposits
+20-year T-bond cut-off yield | - | 10.35 | 8.87 | 10 Jun-26 and 2 Sep-26 auctions
+4. BLIL AGAINST THE MARKET - FY2027 budget versus  |  |  |  | 
+Metric | Banks | NBFIs | BLIL FY2027 | Gap / read-across
+Cost of funds | 6.16% | 9.99% | 12.50% | +2.5 pts vs NBFI; +6.3 vs banks
+Lending yield | 11.83% | 13.64% | 14.50% | At market - no pricing headroom
+Spread | 5.67 pts | 3.65 pts | 2.00 pts | A third of the NBFI spread
+Loans / deposits | 1.16x | n/d | 1.57x | 41 points more geared on deposits
+Performing book / gross loans | n/d | n/d | 46% | The rest of the book earns nothing
+NPL ratio | n/d | n/d | 61.2% | Not published in the ET tables
+5. WHAT IT MEANS FOR THE BUDGET |  |  |  | 
+1. | Funding is the lever: the 12.50% blended cost is 2 |  |  | 
+2. | The asset yield is already at market: 14.00% is 36 |  |  | 
+3. | NPLs, not the spread, drive the P&L: only 46% of t |  |  | 
+4. | No credit tailwind: private-sector credit grew 4.5 |  |  | 
+5. | Deposits are available, but not at 6%: system depo |  |  | 
+6. | Rates are falling, inflation is not: call money fe |  |  | 
+Bangladesh Bank tables used: IA (money, credit, de |  |  |  | 
+=== Assumptions
+Key Assumptions |  |  | 
+Driver | Assumption | Rationale / link to base data | 
+Loan book | Fresh disbursement 750/1,500/1,700/2,000/2,300 (cu | User drivers. One blended yield, no pool split; ba | 
+NPL ratio path | 61.2% -> 53.6% -> 41.6% -> 30.6% -> 19.1% -> 11.6% | Cash recovery 2,050m + waiver 1,000m + write-off 1 | 
+NPL waiver | 250 / 250 / 200 / 200 / 100 (cum 1,000m) | Forgiven on settlement; charged to the provision s | 
+NPL write-off | Tk 300m/yr (cum 1,500m): Mahabub Spinning; BLI Cap | Charged to provision stock; BLI Capital is a subsi | 
+Deposit collection | 500 / 750 / 1,000 / 1,250 / 1,450 (cum 4,950m); 50 | User driver. Replaces the +18% p.a. growth path; r | 
+Deposit encashments | 367 / 450 / 520 / 575 / 600 (net growth 133 / 300  | User driver. Net public deposit build Tk 2,438m ov | 
+Bank liabilities | Repayment 400 / 250 / 250 / 175 / 125 (cum 1,200m) | User driver. 40% term deposits / 60% borrowings sp | 
+Effective cost of funds | 12.50% -> 12.00% -> 11.50% -> 11.50% -> 11.50% | User driver. Applied to total deposits + borrowing | 
+Lending yield | 14.50% -> 14.00% -> 13.50% -> 13.50% -> 13.50% | User driver. Constant 2.00-point spread over cost  | 
+Other income | 1.50% of fresh disbursement | User driver. 750 / 1,500 / 1,700 / 2,000 / 2,300 b | 
+Dividend income | 50 / 55 / 60 / 65 / 70 | User driver. Replaces the earlier Tk 5-7m treasury | 
+Operating expenses | Base opex 94.5->114.9 + team cost 12.0->18.9 (+12% | 9M-2026 opex annualised, + inflation; team 50 (9+4 | 
+Provision release on recovery | Recovery x cover at open: 597 / 497 / 394 / 385 /  | Recovered NPLs release matched provision to income | 
+Provision top-up charge | Charge 10 / 5 / 0 / 20 / 40 to the provision stock | Conservative cover on 2% new NPL formation; stock  | 
+Funding | No refinance facility; deposits + securities portf | Tk 1,368m requirement FY2028-31: raise it or scale | 
+Cash | Operating floor Tk 300m | Up from Tk 146m (incl. deposit shock buffer). | 
+Tax | Nil (carried forward losses > Tk 3.2bn) | Cumulative losses exceed profits. | 
+=== Loans
+Loan Budget - Gross Book |  |  |  |  |  | 
+Item | BDT million (FY2027-FY2031) |  |  |  |  | 
+Opening gross loans | 8570 | 7677.610000000001 | 7428.9943 | 7266.928109 | 7151.24657967 | 
+Add: fresh disbursement | 750 | 1500 | 1700 | 2000 | 2300 | 
+Less: NPL cash recovery | -600 | -500 | -400 | -400 | -150 | 
+Less: performing principal recovery | -492.39 | -698.6157000000001 | -962.066191 | -1215.68152933 | -1474.5772067479 | 
+Less: NPL waiver | -250 | -250 | -200 | -200 | -100 | 
+Less: NPL write-off | -300 | -300 | -300 | -300 | -300 | 
+Closing gross loans | 7677.610000000001 | 7428.9943 | 7266.928109 | 7151.24657967 | 7426.669372922101 | 
+Less: NPL balance | -4113 | -3093 | -2227 | -1367 | -863 | 
+Closing gross loans | 0.5357135879525008 | 0.4163416843650021 | 0.3064568641104194 | 0.1911554838405644 | 0.1162028301874496 | 
+=== Deposits
+Deposit & Funding Budget |  |  |  |  |  | 
+Item | BDT million (FY2027-FY2031) |  |  |  |  | 
+Public deposits - opening | 2649.2 | 2782.2 | 3082.2 | 3562.2 | 4237.2 | 
+Add: fresh public collection | 500 | 750 | 1000 | 1250 | 1450 | 
+Less: encashments | -367 | -450 | -520 | -575 | -600 | 
+Public deposits - closing | 2782.2 | 3082.2 | 3562.2 | 4237.2 | 5087.2 | 
+Bank liabilities - opening (term + borrowings) | 5585.2 | 5185.2 | 4935.2 | 4685.2 | 4510.2 | 
+Less: bank liability repayment (total) | -400 | -250 | -250 | -175 | -125 | 
+   of which: bank term deposits | -161.6056721334957 | -101.0035450834348 | -101.0035450834348 | -70.70248155840436 | -50.5017725417174 | 
+   of which: borrowings | -238.3943278665043 | -148.9964549165652 | -148.9964549165652 | -104.2975184415957 | -74.4982274582826 | 
+Bank liabilities - closing | 5185.2 | 4935.2 | 4685.2 | 4510.2 | 4385.2 | 
+Total deposits - closing (public + term) | 4877.094327866504 | 5076.090782783069 | 5455.087237699634 | 6059.38475614123 | 6858.882983599513 | 
+Borrowings - closing | 3090.305672133496 | 2941.30921721693 | 2792.312762300365 | 2688.01524385877 | 2613.517016400487 | 
+=== Collections
+Loan Collection Budget |  |  |  |  |  | 
+Item | BDT million (FY2027-FY2031) |  |  |  |  | 
+Interest received (cash) | 474.31526375 | 525.3901859500002 | 601.2310244771251 | 694.1002019109637 | 791.8101104599685 | 
+Principal (performing pools) recovered | 492.39 | 698.6157000000001 | 962.066191 | 1215.68152933 | 1474.5772067479 | 
+NPL cash recovered | 600 | 500 | 400 | 400 | 150 | 
+Total loan collection | 1566.70526375 | 1724.00588595 | 1963.297215477125 | 2309.781731240964 | 2416.387317207868 | 
+Collection as % of opening loans | 0.1828127495624271 | 0.2245498125002442 | 0.2642749659233317 | 0.317848435624446 | 0.3378973568157084 | 
+Interest received / opex | 4.453664448356808 | 4.664330486061791 | 5.041651218899053 | 5.497425563810001 | 5.918649261031918 | 
+=== NPL Recovery Plan
+NPL Recovery Plan - Parent (Standalone) |  |  |  |  | 
+Borrower | Recovery (BDT m) | Share |  |  | 
+C & B Corporation | 50 | 0.02976190476190476 |  |  | 
+Aman Cement Mills Unit 2 | 500 | 0.2976190476190476 |  |  | 
+Padma | 350 | 0.2083333333333333 |  |  | 
+Shahin Sultana, China & Anisur Rahman | 200 | 0.119047619047619 |  |  | 
+Lucky Feed | 150 | 0.08928571428571429 |  |  | 
+Max | 80 | 0.04761904761904762 |  |  | 
+Brothers Plastic | 65 | 0.03869047619047619 |  |  | 
+R R Developer | 75 | 0.04464285714285714 |  |  | 
+Fahami Group | 150 | 0.08928571428571429 |  |  | 
+Furnitec | 60 | 0.03571428571428571 |  |  | 
+Total | 1680 | Planned recovery / base NPL |  |  | 
+Note: each recovered Taka releases the matched pro |  |  |  |  | 
+Write-off accounts: Mahabub Spinning; BLI Capital  |  |  |  |  | 
+=== Profit & Loss
+Profit & Loss Budget (Parent / Standalone) |  |  |  |  |  |  | 
+Item | BDT million (FY2027-FY2031) |  |  |  |  |  | 
+Interest income - legacy book | 452.7886 | 384.7141760000001 | 326.4574579200001 | 287.2825629696 | 252.808655413248 |  | 
+Interest income - new lending | 46.49062499999999 | 168.328125 | 306.4173046875 | 443.349228515625 | 580.6756713867188 |  | 
+Total interest income | 499.279225 | 553.0423010000002 | 632.8747626075001 | 730.631791485225 | 833.4843267999669 |  | 
+Interest expense - deposits/borrow | 1012.6125 | 959.088 | 935.226 | 977.201 | 1047.6385 |  | 
+Total interest expense | 1012.6125 | 959.088 | 935.226 | 977.201 | 1047.6385 |  | 
+Net interest income | -513.333275 | -406.0456989999998 | -302.3512373924999 | -246.569208514775 | -214.1541732000331 |  | 
+Other operating income (1.5% of disbursement) | 11.25 | 22.5 | 25.5 | 30 | 34.5 |  | 
+Dividend income | 50 | 55 | 60 | 65 | 70 |  | 
+Total operating income | -452.083275 | -328.5456989999998 | -216.8512373924999 | -151.569208514775 | -109.6541732000331 |  | 
+Operating expenses | 106.5 | 112.64 | 119.2528 | 126.259136 | 133.78223232 |  | 
+Operating profit | -558.583275 | -441.1856989999998 | -336.1040373924999 | -277.828344514775 | -243.4364055200332 |  | 
+Provision release / (charge) - net | 587.1189024390244 | 491.6789566692166 | 393.6633871182359 | 366.2305799323796 | 100.9043350959558 |  | 
+   of which: release from NPL recovery | 597.1189024390244 | 496.6789566692166 | 393.6633871182359 | 386.2305799323796 | 140.9043350959558 |  | 
+   of which: top-up charge on new NPLs | -10 | -5 | 0 | -20 | -40 |  | 
+Profit before tax | 28.53562743902444 | 50.49325766921686 | 57.55934972573601 | 88.40223541760457 | -142.5320704240774 |  | 
+Tax | 0 | 0 | 0 | 0 | 0 |  | 
+Net profit after tax | 28.53562743902444 | 50.49325766921686 | 57.55934972573601 | 88.40223541760457 | -142.5320704240774 |  | 
+=== Cash Flow
+Cash Flow Budget (Parent / Standalone) |  |  |  |  |  |  | 
+Item | BDT million (FY2027-FY2031) |  |  |  |  |  | 
+Total cash inflow | 2127.95526375 | 2551.50588595 | 3048.797215477125 | 3654.781731240964 | 3970.887317207868 |  | 
+Total cash outflow | 2585.481875 | 3223.7736 | 3477.7175 | 3804.600086 | 4154.03880732 |  | 
+Net cash before funding | -457.5266112499999 | -672.2677140499995 | -428.9202845228747 | -149.8183547590361 | -183.1514901121318 |  | 
+Investment liquidation (to cash) | 611.7266112499999 | 65.87338875000012 | 0 | 0 | 0 |  | 
+Funding requirement (to raise) | 0 | 606.3943252999994 | 428.9202845228747 | 149.8183547590361 | 183.1514901121318 |  | 
+Closing cash & equivalents | 300.0000000000001 | 300 | 300 | 300 | 300 |  | 
+Memo: provision release (non-cash) | 597.1189024390244 | 496.6789566692166 | 393.6633871182359 | 386.2305799323796 | 140.9043350959558 |  | 
+Memo: bank liabilities repaid | 400 | 250 | 250 | 175 | 125 |  | 
