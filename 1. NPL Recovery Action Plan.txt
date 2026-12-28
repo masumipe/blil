@@ -20,7 +20,7 @@
 TO BE DONE
 1. PROVIDE AN APPROPRIATE LOAN AND DEPOSIT DATABASE
 2. DEFINE PRINCIPAL, INTEREST, ACCRUED INTEREST, APPLIED INTEREST, SUSPENSE, PROVISION, INCOME, COST OF FUND, COST OF DEPOSIT
-
+add system_map.py which shall store the application workflow structure and functions definition and function location so that whenever any agent need to modify the application it shall not have to read the entire codebase. there shall be a process to direct the agent to read the system_map.py whenever start working on any change and after change done it shall modify the system_map.py to reflect the changes for the futute changes. there shall also be a README.md which shall have the detailed tutorial of the application and feature. whenever any feature chages, the agent shall update README.md
 the main purpose of this application:
 1. Monitor Budget Implementation and report the variance along with the suggestion
 2. Monitor Recovery Action Plan Implementation and report and suggest to improve and implement
@@ -28,4 +28,4 @@ the main purpose of this application:
 refactor the application to implement the above. after finishing the task git push to remote
 
 
-add system_map.py which shall store the application workflow structure and functions definition and function location so that whenever any agent need to modify the application it shall not have to read the entire codebase. there shall be a process to direct the agent to read the system_map.py whenever start working on any change and after change done it shall modify the system_map.py to reflect the changes for the futute changes. there shall also be a README.md which shall have the detailed tutorial of the application and feature. whenever any feature chages, the agent shall update README.md
+
