@@ -13,6 +13,9 @@ Commands:
   sections    section map: slide, table count, SECTION label, title
   defects     defect scan (duplicate paragraphs, page boxes, section labels,
               stale borrower-count wording)
+  budget      budget implementation monitor (list / add / actual / suggest)
+  recovery    recovery action plan monitor (list / add / action / suggest)
+  tasks       task scheduler (list / add / remind)
 
 All commands print UTF-8; on a cp1252 console prefer
   py -X utf8 pipeline.py ...  or redirect to a file (--out / > file).
@@ -28,6 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from blil_pipeline import config, deckops
 from blil_pipeline import write_lines
 from blil_pipeline.pptxlib import setup_utf8
+from blil_pipeline import budget_monitor, recovery_monitor, task_scheduler
 
 
 def emit(lines, out=None, out_label=None):
@@ -57,6 +61,132 @@ def cmd_sections(args):
 
 def cmd_defects(args):
     print(deckops.format_defects(deckops.scan_defects()))
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# Monitoring commands (in-memory stores; pure functions from the monitor modules)
+# ═════════════════════════════════════════════════════════════════════════════
+
+_BUDGETS: list[dict] = []
+_PLANS: list[dict] = []
+_ACTIONS: list[dict] = []
+_TASKS: list[dict] = []
+
+
+def cmd_budget(args):
+    if args.action == "list":
+        details = budget_monitor.all_budgets_with_variance(_BUDGETS)
+        lines = ["Budget implementation monitor"]
+        if not details:
+            lines.append("  (no budgets defined)")
+        for d in details:
+            lines.append(
+                f"  #{d['id']} {d['name']} ({d['period']}, {d['category']}): "
+                f"allocated={d['allocated']:.2f} actual={d['actual']:.2f} "
+                f"variance={d['variance_abs']:+.2f} ({d['variance_pct']:+.1f}%) "
+                f"[{d['status']}]"
+            )
+        s = budget_monitor.portfolio_summary(_BUDGETS)
+        lines.append("")
+        lines.append(f"Portfolio: {s['budget_count']} budget(s), "
+                     f"allocated={s['total_allocated']:.2f}, actual={s['total_actual']:.2f}, "
+                     f"variance={s['total_variance_abs']:+.2f} ({s['total_variance_pct']:+.1f}%), "
+                     f"status={s['status']}")
+        lines.append(f"Suggestion: {budget_monitor.portfolio_suggestion(_BUDGETS)}")
+        print("\n".join(lines))
+
+    elif args.action == "add":
+        b = budget_monitor.create_budget(
+            _BUDGETS, args.name, args.period, args.category,
+            float(args.allocated), float(args.actual or 0),
+        )
+        print(f"Created budget #{b['id']}: {b['name']}")
+
+    elif args.action == "actual":
+        b = budget_monitor.set_actual(_BUDGETS, int(args.id), float(args.actual))
+        if b:
+            print(f"Set actual for budget #{args.id} to {args.actual}")
+        else:
+            print(f"Budget #{args.id} not found")
+
+    elif args.action == "suggest":
+        print(budget_monitor.portfolio_suggestion(_BUDGETS))
+
+
+def cmd_recovery(args):
+    if args.action == "list":
+        details = recovery_monitor.all_plans_with_summary(_PLANS, _ACTIONS)
+        lines = ["Recovery action plan monitor"]
+        if not details:
+            lines.append("  (no recovery plans defined)")
+        for d in details:
+            lines.append(
+                f"  #{d['id']} {d['name']}: progress={d['progress']:.1f}% "
+                f"({d['completed']}/{d['total_actions']} actions) "
+                f"status={d['status']} "
+                f"[overdue={d['overdue']} blocked={d['blocked']}]"
+            )
+        s = recovery_monitor.recovery_portfolio_summary(_PLANS, _ACTIONS)
+        lines.append("")
+        lines.append(f"Portfolio: {s['plan_count']} plan(s), "
+                     f"{s['completed_actions']}/{s['total_actions']} actions, "
+                     f"progress={s['overall_progress']:.1f}%, status={s['status']}")
+        lines.append(f"Suggestion: {recovery_monitor.recovery_portfolio_suggestion(_PLANS, _ACTIONS)}")
+        print("\n".join(lines))
+
+    elif args.action == "add":
+        p = recovery_monitor.create_recovery_plan(
+            _PLANS, args.name, args.description or "", args.target_date,
+        )
+        print(f"Created recovery plan #{p['id']}: {p['name']}")
+
+    elif args.action == "action":
+        a = recovery_monitor.create_recovery_action(
+            _ACTIONS, int(args.plan_id), args.description,
+            args.owner or "", args.due_date, float(args.progress or 0), args.status,
+        )
+        print(f"Created action #{a['id']} for plan #{args.plan_id}: {a['description']}")
+
+    elif args.action == "suggest":
+        print(recovery_monitor.recovery_portfolio_suggestion(_PLANS, _ACTIONS))
+
+
+def cmd_tasks(args):
+    if args.action == "list":
+        lines = ["Task scheduler"]
+        pend = task_scheduler.pending_tasks(_TASKS)
+        if not pend:
+            lines.append("  (no pending tasks)")
+        for t in pend:
+            due = f"{t.get('due_date','?')} {t.get('due_time','')}".strip()
+            mins = ", ".join(str(m) for m in t.get("reminders_minutes_before", [])) or "none"
+            lines.append(
+                f"  #{t['id']} {t['title']} [{t['priority']}] due={due} "
+                f"reminders={mins} status={t['status']}"
+            )
+        print("\n".join(lines))
+
+    elif args.action == "add":
+        mins = []
+        if args.minutes:
+            mins = [int(m) for m in args.minutes.split(",")]
+        t = task_scheduler.create_task(
+            _TASKS, args.title, args.description or "",
+            args.due_date, args.due_time, args.priority, mins,
+        )
+        print(f"Created task #{t['id']}: {t['title']}")
+
+    elif args.action == "remind":
+        ok = False
+        for t in _TASKS:
+            if t["id"] == int(args.id):
+                mins = t.setdefault("reminders_minutes_before", [])
+                if int(args.minutes) not in mins:
+                    mins.append(int(args.minutes))
+                    mins.sort()
+                ok = True
+                break
+        print(f"Reminder added for task #{args.id}" if ok else f"Task #{args.id} not found")
 
 
 def cmd_verify(args):
@@ -155,6 +285,54 @@ def main(argv=None):
 
     p = sub.add_parser("defects", help="defect scan")
     p.set_defaults(fn=cmd_defects)
+
+    # ══════════════════════════════════════════════════════════════════════════
+    # Monitoring subcommands
+    # ═══════════════════════════════════════════════════════════════════════════
+
+    p = sub.add_parser("budget", help="budget implementation monitor")
+    bsub = p.add_subparsers(dest="action", required=True)
+    b = bsub.add_parser("list", help="list all budgets with variance")
+    b.set_defaults(fn=cmd_budget)
+    b = bsub.add_parser("add", help="add a budget")
+    b.add_argument("name"); b.add_argument("period"); b.add_argument("category")
+    b.add_argument("allocated"); b.add_argument("actual", nargs="?", default=0)
+    b.set_defaults(fn=cmd_budget)
+    b = bsub.add_parser("actual", help="set actual spend for a budget")
+    b.add_argument("id"); b.add_argument("actual")
+    b.set_defaults(fn=cmd_budget)
+    b = bsub.add_parser("suggest", help="portfolio improvement suggestion")
+    b.set_defaults(fn=cmd_budget)
+
+    p = sub.add_parser("recovery", help="recovery action plan monitor")
+    rsub = p.add_subparsers(dest="action", required=True)
+    r = rsub.add_parser("list", help="list all plans with progress")
+    r.set_defaults(fn=cmd_recovery)
+    r = rsub.add_parser("add", help="add a recovery plan")
+    r.add_argument("name"); r.add_argument("description", nargs="?", default="")
+    r.add_argument("target_date", nargs="?", default=None)
+    r.set_defaults(fn=cmd_recovery)
+    r = rsub.add_parser("action", help="add a recovery action to a plan")
+    r.add_argument("plan_id"); r.add_argument("description")
+    r.add_argument("owner", nargs="?", default=""); r.add_argument("due_date", nargs="?", default=None)
+    r.add_argument("progress", nargs="?", default=0); r.add_argument("status", nargs="?", default="pending")
+    r.set_defaults(fn=cmd_recovery)
+    r = rsub.add_parser("suggest", help="portfolio improvement suggestion")
+    r.set_defaults(fn=cmd_recovery)
+
+    p = sub.add_parser("tasks", help="task scheduler")
+    tsub = p.add_subparsers(dest="action", required=True)
+    t = tsub.add_parser("list", help="list pending tasks")
+    t.set_defaults(fn=cmd_tasks)
+    t = tsub.add_parser("add", help="add a task")
+    t.add_argument("title"); t.add_argument("description", nargs="?", default="")
+    t.add_argument("due_date", nargs="?", default=None); t.add_argument("due_time", nargs="?", default=None)
+    t.add_argument("priority", nargs="?", default="medium")
+    t.add_argument("minutes", nargs="?", default="", help="comma-separated minutes-before reminders")
+    t.set_defaults(fn=cmd_tasks)
+    t = tsub.add_parser("remind", help="add a reminder to a task")
+    t.add_argument("id"); t.add_argument("minutes")
+    t.set_defaults(fn=cmd_tasks)
 
     args = ap.parse_args(argv)
     args.fn(args)

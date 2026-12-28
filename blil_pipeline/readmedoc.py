@@ -76,6 +76,10 @@ def render(m, a):
     A("| `blil_pipeline/verifier.py` | Cross-file verification suite |")
     A("| `blil_pipeline/deckops.py`, `pptxlib.py` | Deck dump, section map and defect scan |")
     A("| `pipeline.py` | Single CLI entry point |")
+    A("| `system_map.py` | Application workflow structure + function registry + agent protocol (read first before any change) |")
+    A("| `blil_pipeline/budget_monitor.py` | Budget implementation monitor: variance (allocated vs actual) + improvement suggestions |")
+    A("| `blil_pipeline/recovery_monitor.py` | Recovery action plan monitor: plan/action tracking, progress rollup, overdue/blocked + suggestions |")
+    A("| `blil_pipeline/task_scheduler.py` | Task scheduler: task CRUD with due dates/priorities, reminder alerts, asyncio scheduler |")
     A("")
     A("## Workflow")
     A("")
@@ -96,6 +100,16 @@ def render(m, a):
     A("py -X utf8 pipeline.py dump --slides 1-10")
     A("py -X utf8 pipeline.py sections")
     A("py -X utf8 pipeline.py defects")
+    A("")
+    A("# Monitoring domain")
+    A('py -X utf8 pipeline.py budget list')
+    A('py -X utf8 pipeline.py budget add "Q1 Marketing" "2026-Q1" Marketing 5000 6000')
+    A('py -X utf8 pipeline.py budget actual 1 6500')
+    A('py -X utf8 pipeline.py recovery list')
+    A('py -X utf8 pipeline.py recovery add "Cost Recovery Q3" "Reduce overspend" "2026-12-31"')
+    A('py -X utf8 pipeline.py recovery action 1 "Renegotiate vendor contracts" Procurement "2026-10-15" 30 pending')
+    A('py -X utf8 pipeline.py tasks add "Review Q3 budget" "Check variance report" "2026-10-15" "14:00" high 60')
+    A('py -X utf8 pipeline.py tasks list')
     A("```")
     A("")
     A("`regenerate` copies the current outputs and `blil_drivers.json` into "
@@ -137,6 +151,82 @@ def render(m, a):
       "minutes record each driver change, and only the regenerated pack is tabled.")
     A("- **Do not commit generated transient files.** `__pycache__/`, `backups/`, `*.bak-*`, "
       "`_render/` and lock files are ignored; temporary dump files are diagnostics only.")
+    A("")
+    A("## Monitoring domain")
+    A("")
+    A("BLIL implements three monitoring purposes, each backed by pure, unit-testable "
+      "functions (no NiceGUI, no network):")
+    A("")
+    A("### 1. Monitor Budget Implementation (variance + suggestion)")
+    A("")
+    A("Track allocated vs actual spend, compute variance, and emit improvement "
+      "suggestions. Module: `blil_pipeline/budget_monitor.py`.")
+    A("")
+    A("- Create a budget: name, period, category, allocated amount.")
+    A("- Record actual spend: `budget_monitor.set_actual(budgets, id, actual)`.")
+    A("- Compute variance: `budget_monitor.budget_variance(budget)` returns allocated, "
+      "actual, variance ($ and %), and status (`over_budget` / `on_track` / "
+      "`under_budget`).")
+    A("- Portfolio summary: `budget_monitor.portfolio_summary(budgets)` gives totals, "
+      "variance %, and counts of over / on-track / under budgets.")
+    A("- Improvement suggestion: `budget_monitor.portfolio_suggestion(budgets)` emits "
+      "status-based guidance (review discretionary items when over budget; "
+      "reallocate surplus when under budget; continue monitoring when on track).")
+    A("")
+    A("CLI: `py -X utf8 pipeline.py budget list | add | actual | suggest`")
+    A("")
+    A("### 2. Monitor Recovery Action Plan (tracking + improvement)")
+    A("")
+    A("Track corrective-action plans, per-action progress, flag overdue/blocked "
+      "items, and suggest improvements. Module: `blil_pipeline/recovery_monitor.py`.")
+    A("")
+    A("- Create a plan: name, description, target date.")
+    A("- Add actions: description, owner, due date, progress (0-100%), status "
+      "(`pending` / `in_progress` / `blocked` / `completed`).")
+    A("- Roll up progress per plan: `recovery_monitor.plan_summary(plan, actions)` "
+      "returns progress %, completed/total, overdue and blocked counts.")
+    A("- Detect overdue/blocked: actions past their due date are flagged; blocked "
+      "actions are surfaced.")
+    A("- Improvement suggestion: `recovery_monitor.recovery_portfolio_suggestion("
+      "plans, actions)` escalates overdue/blocked items and advises on progress.")
+    A("")
+    A("CLI: `py -X utf8 pipeline.py recovery list | add | action | suggest`")
+    A("")
+    A("### 3. Schedule Any Task (alert + reminder)")
+    A("")
+    A("Schedule any task with a due date/priority and receive alert/reminder "
+      "notifications. Module: `blil_pipeline/task_scheduler.py`.")
+    A("")
+    A("- Create a task: title, description, due date, due time, priority, and "
+      "reminder lead times (minutes before due).")
+    A("- Start the asyncio scheduler: it polls every 30 s and fires reminders when "
+      "each reminder's `run_at` arrives.")
+    A("- View pending reminders and tasks due today.")
+    A("- Complete or delete tasks; add extra reminders.")
+    A("")
+    A("CLI: `py -X utf8 pipeline.py tasks list | add | remind`")
+    A("")
+    A("## Agent change protocol")
+    A("")
+    A("Before every change, read `system_map.py`. It maps every problem to the "
+      "exact file and function to open (`QUICK_NAV`, `SYMBOLS`, `WORKFLOW`), so "
+      "you never have to read the entire codebase.")
+    A("")
+    A("Mandatory steps for any change:")
+    A("1. Read `system_map.py` → `QUICK_NAV`, `FILES`, `SYMBOLS`, `WORKFLOW`.")
+    A("2. Identify the exact file + function to touch (SYMBOLS tells you where).")
+    A("3. Read only that file's relevant section, not the whole codebase.")
+    A("4. Run `py -X utf8 pipeline.py verify` (or `regenerate`) to establish a green baseline.")
+    A("5. Keep functions pure (no NiceGUI, no network) where possible — easy to unit test.")
+    A("6. Add per-step try/except with traceback logging.")
+    A("7. Update `blil_drivers.json` if you change any driver; never hand-edit generated outputs.")
+    A("8. After the change, run `py -X utf8 pipeline.py verify` — must pass.")
+    A("9. Run `py -X utf8 system_map.py` — `verify()` must return True.")
+    A("10. UPDATE `system_map.py`: add new files to `FILES`/`ARCHITECTURE`, new functions "
+      "to `SYMBOLS`, new workflow entries to `WORKFLOW`/`QUICK_NAV`, new dirs to "
+      "`_EXPECTED_DIRS`.")
+    A("11. UPDATE `README.MD`: document any feature change in the tutorial + feature sections (then regenerate via `readmedoc.py`).")
+    A("12. Commit and push.")
     A("")
     A("### Source data files")
     A("")

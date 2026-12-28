@@ -31,6 +31,10 @@ This repository generates the BLIL Board pack (action plan, deck, both workbooks
 | `blil_pipeline/verifier.py` | Cross-file verification suite |
 | `blil_pipeline/deckops.py`, `pptxlib.py` | Deck dump, section map and defect scan |
 | `pipeline.py` | Single CLI entry point |
+| `system_map.py` | Application workflow structure + function registry + agent protocol (read first before any change) |
+| `blil_pipeline/budget_monitor.py` | Budget implementation monitor: variance (allocated vs actual) + improvement suggestions |
+| `blil_pipeline/recovery_monitor.py` | Recovery action plan monitor: plan/action tracking, progress rollup, overdue/blocked + suggestions |
+| `blil_pipeline/task_scheduler.py` | Task scheduler: task CRUD with due dates/priorities, reminder alerts, asyncio scheduler |
 
 ## Workflow
 
@@ -51,6 +55,16 @@ py -X utf8 pipeline.py verify
 py -X utf8 pipeline.py dump --slides 1-10
 py -X utf8 pipeline.py sections
 py -X utf8 pipeline.py defects
+
+# Monitoring domain
+py -X utf8 pipeline.py budget list
+py -X utf8 pipeline.py budget add "Q1 Marketing" "2026-Q1" Marketing 5000 6000
+py -X utf8 pipeline.py budget actual 1 6500
+py -X utf8 pipeline.py recovery list
+py -X utf8 pipeline.py recovery add "Cost Recovery Q3" "Reduce overspend" "2026-12-31"
+py -X utf8 pipeline.py recovery action 1 "Renegotiate vendor contracts" Procurement "2026-10-15" 30 pending
+py -X utf8 pipeline.py tasks add "Review Q3 budget" "Check variance report" "2026-10-15" "14:00" high 60
+py -X utf8 pipeline.py tasks list
 ```
 
 `regenerate` copies the current outputs and `blil_drivers.json` into `backups/<timestamp>/` before overwriting. The backup folder, caches and lock files are ignored by git.
@@ -67,6 +81,63 @@ py -X utf8 pipeline.py defects
 - **Keep the debugging log live.** Record newly found defects and fixes in `blil_drivers.json` → `prior_draft_register.debug_log`, then regenerate. Do not hand-edit the log table in this README.
 - **Change control.** `blil_drivers.json` is versioned with the Board pack; the BRRC minutes record each driver change, and only the regenerated pack is tabled.
 - **Do not commit generated transient files.** `__pycache__/`, `backups/`, `*.bak-*`, `_render/` and lock files are ignored; temporary dump files are diagnostics only.
+
+## Monitoring domain
+
+BLIL implements three monitoring purposes, each backed by pure, unit-testable functions (no NiceGUI, no network):
+
+### 1. Monitor Budget Implementation (variance + suggestion)
+
+Track allocated vs actual spend, compute variance, and emit improvement suggestions. Module: `blil_pipeline/budget_monitor.py`.
+
+- Create a budget: name, period, category, allocated amount.
+- Record actual spend: `budget_monitor.set_actual(budgets, id, actual)`.
+- Compute variance: `budget_monitor.budget_variance(budget)` returns allocated, actual, variance ($ and %), and status (`over_budget` / `on_track` / `under_budget`).
+- Portfolio summary: `budget_monitor.portfolio_summary(budgets)` gives totals, variance %, and counts of over / on-track / under budgets.
+- Improvement suggestion: `budget_monitor.portfolio_suggestion(budgets)` emits status-based guidance (review discretionary items when over budget; reallocate surplus when under budget; continue monitoring when on track).
+
+CLI: `py -X utf8 pipeline.py budget list | add | actual | suggest`
+
+### 2. Monitor Recovery Action Plan (tracking + improvement)
+
+Track corrective-action plans, per-action progress, flag overdue/blocked items, and suggest improvements. Module: `blil_pipeline/recovery_monitor.py`.
+
+- Create a plan: name, description, target date.
+- Add actions: description, owner, due date, progress (0-100%), status (`pending` / `in_progress` / `blocked` / `completed`).
+- Roll up progress per plan: `recovery_monitor.plan_summary(plan, actions)` returns progress %, completed/total, overdue and blocked counts.
+- Detect overdue/blocked: actions past their due date are flagged; blocked actions are surfaced.
+- Improvement suggestion: `recovery_monitor.recovery_portfolio_suggestion(plans, actions)` escalates overdue/blocked items and advises on progress.
+
+CLI: `py -X utf8 pipeline.py recovery list | add | action | suggest`
+
+### 3. Schedule Any Task (alert + reminder)
+
+Schedule any task with a due date/priority and receive alert/reminder notifications. Module: `blil_pipeline/task_scheduler.py`.
+
+- Create a task: title, description, due date, due time, priority, and reminder lead times (minutes before due).
+- Start the asyncio scheduler: it polls every 30 s and fires reminders when each reminder's `run_at` arrives.
+- View pending reminders and tasks due today.
+- Complete or delete tasks; add extra reminders.
+
+CLI: `py -X utf8 pipeline.py tasks list | add | remind`
+
+## Agent change protocol
+
+Before every change, read `system_map.py`. It maps every problem to the exact file and function to open (`QUICK_NAV`, `SYMBOLS`, `WORKFLOW`), so you never have to read the entire codebase.
+
+Mandatory steps for any change:
+1. Read `system_map.py` → `QUICK_NAV`, `FILES`, `SYMBOLS`, `WORKFLOW`.
+2. Identify the exact file + function to touch (SYMBOLS tells you where).
+3. Read only that file's relevant section, not the whole codebase.
+4. Run `py -X utf8 pipeline.py verify` (or `regenerate`) to establish a green baseline.
+5. Keep functions pure (no NiceGUI, no network) where possible — easy to unit test.
+6. Add per-step try/except with traceback logging.
+7. Update `blil_drivers.json` if you change any driver; never hand-edit generated outputs.
+8. After the change, run `py -X utf8 pipeline.py verify` — must pass.
+9. Run `py -X utf8 system_map.py` — `verify()` must return True.
+10. UPDATE `system_map.py`: add new files to `FILES`/`ARCHITECTURE`, new functions to `SYMBOLS`, new workflow entries to `WORKFLOW`/`QUICK_NAV`, new dirs to `_EXPECTED_DIRS`.
+11. UPDATE `README.MD`: document any feature change in the tutorial + feature sections (then regenerate via `readmedoc.py`).
+12. Commit and push.
 
 ### Source data files
 
@@ -138,22 +209,22 @@ Each technical driver path and the model calculations and outputs it feeds:
 | V08 | Corporate + individual deposits equal collection | PASS | max residual Tk 0.000000m |
 | V09 | Bank liability split equals repayment schedule | PASS | term deposits 40.4% / borrowings 59.6% (opening balances); max residual Tk 0.000000m |
 | V10 | Cash waterfall identity (incl. new funding as liability) | PASS | max residual Tk 0.0000m; cumulative funding raised Tk 1,371.5m |
-| V11 | Equity roll-forward (base + NPAT + capital) | PASS | max residual Tk 0.0000m; FY2031 equity Tk -3,211.9m |
+| V11 | Equity roll-forward (base + NPAT + capital) | PASS | max residual Tk 0.0000m; FY2031 equity Tk -5,038.9m |
 | V12 | Interest accrual articulated (receivable / payable) | PASS | max residual Tk 0.0000m; FY2031 receivable 162.4m / payable 246.6m |
 | V13 | Recovery pipeline reconciles to recovery budget | PASS | top-nine Tk 1,429m + other named Tk 405m + unallocated residual Tk 216m = Tk 2,050m |
-| V14 | Tax charge is non-negative and loss ledger closes | PASS | cumulative tax Tk 0.0m; unused loss pool FY2031 Tk 3,119m |
+| V14 | Tax charge is non-negative and loss ledger closes | PASS | cumulative tax Tk 0.0m; unused loss pool FY2031 Tk 3,108m |
 | V15 | Provision coverage positive and above 0.90x | PASS | min cover 0.908x in 2031; FY2031 cover 0.908x |
 | V16 | Funding gap carried as explicit financing liability | PASS | gross gap Tk 1,371.5m; cumulative financing liability Tk 1,371.5m (approved convention: zero interest; restatement variant prices it) |
 
 ### Cross-file verification tokens
 
-The verifier requires these computed tokens to appear in the DOCX, PPTX and both workbooks: 2,050, 1,000, 1,500, 80.8, 1,371.5, 11.6%, 0.908x, (3,211.9), 1,429, 216, 484.9, (404.1).
+The verifier requires these computed tokens to appear in the DOCX, PPTX and both workbooks: 2,050, 1,000, 1,500, 92.3, 1,371.5, 11.6%, 0.908x, (5,038.9), 1,429, 216, 484.9, (392.6).
 
 ## Current model snapshot
 
 - Integrity checks: **16/16 pass**
 - Debug log entries: **12**
-- Verification tokens required in the DOCX, PPTX and both workbooks: 2,050, 1,000, 1,500, 80.8, 1,371.5, 11.6%, 0.908x, (3,211.9), 1,429, 216, 484.9, (404.1)
+- Verification tokens required in the DOCX, PPTX and both workbooks: 2,050, 1,000, 1,500, 92.3, 1,371.5, 11.6%, 0.908x, (5,038.9), 1,429, 216, 484.9, (392.6)
 
 ---
 
