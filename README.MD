@@ -6,7 +6,7 @@ This repository generates the BLIL Board pack (action plan, deck, both workbooks
 
 | File | Description |
 |---|---|
-| `BLIL_Five_Year_Recovery_Action_Plan.docx` | Board action plan (no developer debug log section) |
+| `BLIL_Five_Year_Recovery_Action_Plan.docx` | Board action plan with 11 embedded infographics (no developer debug log section) |
 | `Budget.pptx` | Board deck |
 | `BLIL_Budget_2027-2031.xlsx` | Standalone working workbook (26 sheets) |
 | `BLIL_Budget_2027-2031_Consolidated.xlsx` | Board-pack workbook copy, same model values |
@@ -22,7 +22,8 @@ This repository generates the BLIL Board pack (action plan, deck, both workbooks
 | `blil_pipeline/model.py` | Articulated five-year model: baseline and priced-gap variant |
 | `blil_pipeline/analytics.py` | Integrity checks, conflict/loophole registers, leverage, scenarios |
 | `blil_pipeline/facts.py` | Single computed table and narrative layer consumed by all renderers |
-| `blil_pipeline/docxbuild.py` | Action-plan renderer |
+| `blil_pipeline/docxbuild.py` | Action-plan renderer with embedded exhibits |
+| `blil_pipeline/infographics.py` | Computer-drawn Board infographics rendered from live model arrays |
 | `blil_pipeline/pptxbuild.py` | Board-deck renderer |
 | `blil_pipeline/xlsxbuild.py` | Both workbook renderers |
 | `blil_pipeline/analysisdoc.py` | Economy analysis note renderer |

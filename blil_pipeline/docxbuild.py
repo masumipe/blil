@@ -8,6 +8,7 @@ portrait with 0.75in side margins and 1.0in top/bottom.
 """
 from __future__ import annotations
 
+import io
 from pathlib import Path
 
 from docx import Document
@@ -19,6 +20,7 @@ from docx.shared import Inches, Pt, RGBColor
 
 from . import facts
 from . import config
+from . import infographics
 
 NAVY = RGBColor(0x1F, 0x3B, 0x5C)
 DARK = RGBColor(0x26, 0x26, 0x26)
@@ -291,6 +293,37 @@ def add_table(doc, table, widths=None, font_size=None, first_col_bold=False,
     return tbl
 
 
+def add_infographic(doc, png, caption, alt=None):
+    """Embed a full-width Board infographic with its caption and alt text."""
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_before = Pt(4)
+    p.paragraph_format.space_after = Pt(2)
+    p.paragraph_format.keep_with_next = True
+    run = p.add_run()
+    pic = run.add_picture(io.BytesIO(png), width=Inches(7.0))
+    try:
+        docPr = pic._inline.docPr
+        docPr.set("descr", alt or caption)
+        docPr.set("title", caption)
+    except Exception:
+        pass
+    cp = doc.add_paragraph()
+    cp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    cp.paragraph_format.space_before = Pt(0)
+    cp.paragraph_format.space_after = Pt(8)
+    r = cp.add_run(caption)
+    r.italic = True
+    r.font.size = Pt(8.5)
+    r.font.name = "Calibri"
+    r.font.color.rgb = MUTED
+    return pic
+
+
+def exhibit(doc, m, fn, caption, alt=None):
+    return add_infographic(doc, fn(m), caption, alt=alt)
+
+
 def callout(doc, text, fill="F3F6F9", color=NAVY, bold=False):
     p = doc.add_paragraph()
     pPr = p._p.get_or_add_pPr()
@@ -365,6 +398,11 @@ def build(drivers=None, overrides=None, out_path=None):
     h1(doc, "1. Executive Summary \u2014 the recovery carries the P&L", page_break=True)
     h2(doc, "1.1 Five-year headline")
     add_table(doc, facts.headline_table(m), widths=[1.65, 0.85, 0.85, 3.65])
+    exhibit(doc, m, infographics.exec_dashboard,
+            "Exhibit 1 \u00b7 Five-year plan at a glance. Key indicators and the NPL trajectory from the "
+            "integrated five-year model; BDT million unless stated.",
+            alt="Executive dashboard: cumulative NPAT, operating result, funding need, FY2031 equity, "
+                "NPL ratio and provision cover, with NPL ratio trajectory and reported NPAT by year.")
     h2(doc, "1.2 Key conclusions")
     bullets(doc, facts.exec_bullets(m))
     callout(doc, facts.exec_recommendation(m), bold=True, color=NAVY)
@@ -396,6 +434,10 @@ def build(drivers=None, overrides=None, out_path=None):
     add_table(doc, facts.classified_table(), widths=[2.5, 1.12, 1.12, 1.12, 1.14])
     para(doc, facts.pfims_reading(m))
     para(doc, facts.base_reading_note(m), italic=True, size=9.5, color=MUTED)
+    exhibit(doc, m, infographics.pfims_trend,
+            "Exhibit 2 \u00b7 PFIMS-3 capital and provision shortfall trend, Sep-25 to Jun-26, with key "
+            "30-Sep-26 base metrics.",
+            alt="PFIMS-3 quarterly capital and provision shortfall charts with the 30-Sep-26 base metrics.")
 
     # ------------------------------------------------ 3 Analysis
     h1(doc, "3. Analysis \u2014 root causes, market context and budget-versus-economy read-across")
@@ -411,6 +453,10 @@ def build(drivers=None, overrides=None, out_path=None):
     add_table(doc, facts.budget_vs_economy_table(m), widths=[1.25, 1.75, 2.0, 2.0])
     h2(doc, "3.4 What it means for the budget")
     bullets(doc, facts.market_readacross(m))
+    exhibit(doc, m, infographics.market_rates,
+            "Exhibit 3 \u00b7 Market deposit and lending rates compared with BLIL plan pricing; spreads "
+            "are lending yield less funding cost.",
+            alt="Grouped bar chart comparing bank, NBFI and BLIL plan funding cost and lending yield.")
 
     # ------------------------------------------------ 4 Scope of improvement
     h1(doc, "4. Scope of improvement \u2014 basis of preparation and assurance")
@@ -427,6 +473,9 @@ def build(drivers=None, overrides=None, out_path=None):
     h1(doc, "5. Strategy to achieve the goals")
     h2(doc, "5.1 Six strategic pillars")
     add_table(doc, facts.strategy_pillars(m), widths=[1.1, 1.55, 2.15, 1.05, 1.15], font_size=8.0)
+    exhibit(doc, m, infographics.strategy_pillars,
+            "Exhibit 4 \u00b7 Six strategic pillars, five-year targets and accountabilities.",
+            alt="Six strategic pillar cards with targets, owners and cadence.")
     h2(doc, "5.2 Theory of change and execution sequence")
     bullets(doc, facts.strategy_theory(m))
     h2(doc, "5.3 Five-year KPI targets")
@@ -437,6 +486,10 @@ def build(drivers=None, overrides=None, out_path=None):
     h2(doc, "6.1 Recovery budget: cash recovery, waivers, write-offs and provision release (BDT million)")
     add_table(doc, facts.recovery_table(m), widths=[2.55, 0.89, 0.89, 0.89, 0.89, 0.89])
     bullets(doc, facts.recovery_bullets(m))
+    exhibit(doc, m, infographics.npl_bridge,
+            "Exhibit 5 \u00b7 NPL resolution bridge from 30-Sep-26 to FY2031 and the cash recovery build.",
+            alt=f"Waterfall bridge from opening NPL of Tk {facts.fm0(m['base']['npl'])}m through cash recovery, "
+                f"waivers, write-offs and new formation to closing NPL of Tk {facts.fm0(m['npl'][-1])}m.")
     h2(doc, "6.2 Collection budget (BDT million)")
     add_table(doc, facts.collection_table(m), widths=[2.55, 0.89, 0.89, 0.89, 0.89, 0.89])
     para(doc, facts.collection_note(m))
@@ -482,6 +535,9 @@ def build(drivers=None, overrides=None, out_path=None):
               "is stage-gated on funding availability. The segment schedules below and the accompanying narrative are "
               "derived from the same allocation.")
     add_table(doc, facts.disb_summary_table(m), widths=[2.2, 0.96, 0.96, 0.96, 0.96, 0.96])
+    exhibit(doc, m, infographics.disbursement_mix,
+            "Exhibit 6 \u00b7 Staged disbursement programme by segment, FY2027\u2013FY2031, BDT million.",
+            alt="Stacked bar chart of yearly disbursement by Corporate, SME, Retail and Refinance segments.")
     seg_titles = {
         "Corporate": "11.1 Corporate lending (6a) \u2014 15% of fresh disbursement",
         "SME": "11.2 SME lending (6b) \u2014 25% of fresh disbursement",
@@ -504,6 +560,9 @@ def build(drivers=None, overrides=None, out_path=None):
     h2(doc, "12.4 Condensed cash flow bridge (BDT million)")
     add_table(doc, facts.cashflow_condensed_table(m), widths=[2.55, 0.89, 0.89, 0.89, 0.89, 0.89], font_size=7.8)
     bullets(doc, facts.cashflow_bullets(m))
+    exhibit(doc, m, infographics.funding_gap,
+            "Exhibit 7 \u00b7 Yearly funding requirement and cumulative financing liability, BDT million.",
+            alt="Bar chart of yearly funding requirement with a line for the cumulative financing liability.")
 
     # ------------------------------------------------ 13 Section 8 P&L
     h1(doc, "13. Section 8 \u00b7 Profit & loss analysis")
@@ -513,6 +572,10 @@ def build(drivers=None, overrides=None, out_path=None):
     add_table(doc, facts.pl_expense_table(m), widths=[2.55, 0.89, 0.89, 0.89, 0.89, 0.89], font_size=7.8)
     h2(doc, "13.3 Earnings: provision release carries reported profit (BDT million)")
     add_table(doc, facts.pl_earnings_table(m), widths=[1.95, 0.72, 0.72, 0.72, 0.72, 0.72, 0.85], font_size=7.5)
+    exhibit(doc, m, infographics.profit_quality,
+            "Exhibit 8 \u00b7 Operating result, net provision release and reported NPAT by year, BDT million.",
+            alt="Grouped bar chart showing operating losses offset by net provision release to produce "
+                "reported NPAT in each year.")
     h2(doc, "13.4 Projected income statement (BDT million)")
     add_table(doc, facts.pl_statement_table(m), widths=[2.55, 0.89, 0.89, 0.89, 0.89, 0.89])
     bullets(doc, facts.pl_bullets(m))
@@ -546,6 +609,10 @@ def build(drivers=None, overrides=None, out_path=None):
     ]
     add_table(doc, {"headers": ["BDT million"] + [str(y) for y in m["years"]], "rows": rows},
               widths=[2.55, 0.89, 0.89, 0.89, 0.89, 0.89])
+    exhibit(doc, m, infographics.restatement_compare,
+            "Exhibit 9 \u00b7 Zero-cost convention versus priced-gap restatement, BDT million.",
+            alt="Comparison cards for cumulative NPAT, funding gap and FY2031 equity under the "
+                "approved convention and the priced-gap restatement.")
 
     # ------------------------------------------------ 16 Risks
     h1(doc, "16. Risks and sensitivities \u2014 what could break the plan")
@@ -553,6 +620,9 @@ def build(drivers=None, overrides=None, out_path=None):
     h2(doc, "16.1 Scenarios (full financial-model impact under each case)")
     add_table(doc, facts.scenario_table(m), widths=[0.75, 2.1, 0.72, 0.78, 0.78, 0.72, 0.65], font_size=7.5)
     bullets(doc, facts.scenario_bullets(m))
+    exhibit(doc, m, infographics.scenarios_compare,
+            "Exhibit 10 \u00b7 Base, downside and upside scenario outcomes.",
+            alt="Three scenario cards comparing cumulative NPAT, FY2031 equity, funding gap, NPL ratio and cover.")
 
     # ------------------------------------------------ 17 Loopholes
     h1(doc, "17. Loophole identification register")
@@ -577,6 +647,9 @@ def build(drivers=None, overrides=None, out_path=None):
               "model. Deltas are measured against the approved-plan baseline; ranking is by absolute effect on "
               "cumulative NPAT. Leverage is shown for NPAT, FY2031 equity, funding gap and minimum provision cover.")
     add_table(doc, facts.leverage_table(m), widths=[0.35, 1.85, 0.8, 0.95, 0.95, 0.95, 0.85], font_size=7.5)
+    exhibit(doc, m, infographics.leverage_tornado,
+            "Exhibit 11 \u00b7 Leverage points ranked by effect on cumulative NPAT, BDT million.",
+            alt="Tornado chart of the ten largest one-at-a-time sensitivities of cumulative NPAT.")
     bullets(doc, facts.leverage_bullets(m))
     callout(doc, "Implication for the Board: cost of funds and disbursement scale dominate. Funding cost is the largest "
                  "controllable profit lever; disbursement scale is the largest funding-gap lever and the pre-agreed fallback "

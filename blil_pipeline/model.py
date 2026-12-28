@@ -165,7 +165,51 @@ def _build_impl(drivers=None, overrides=None, price_funding=True):
         npl_close.append(nb)
     d.update(new_npl=new_npl, npl_open=npl_open, npl=npl_close)
 
-    # ----------------------------------------------------------------- loan book
+    # ---------------------------------------------------------- interest suspense
+    # Interest suspense carried per account from Portfolio 30.10.2026.xls (Suspense col,
+    # opening balance Tk 1,838.49m across 261 accounts). Recovery test per the
+    # board-approved rule:
+    #   recovery < outstanding - suspense : reverse income to retained earnings
+    #                                        (no current-year P&L impact); suspense retained
+    #                                        as liability; retained earnings already
+    #                                        reduced via suspense opening deduction
+    #   recovery > outstanding - suspense : (recovery + suspense - outstanding)
+    #                                        recognised as current-year income;
+    #                                        suspense cleared to nil
+    susp_d = drivers.get("interest_suspense", {})
+    susp_opening = float(susp_d.get("opening_suspense", 0.0))
+    d["suspense_opening"] = susp_opening
+
+    susp = susp_opening
+    suspense_to_income = []
+    suspense_balance = []
+    suspense_writeoff = []  # cumulative suspense cleared without income (asset write-off, never negative)
+    cum_writeoff = 0.0
+    for i in range(n):
+        npl_out = npl_close[i]
+        rec = npl_rec[i]
+        net_out = npl_out - susp
+        if rec > net_out and susp > 0:
+            # Case: recovery > outstanding - suspense
+            # (recovery + suspense - outstanding) to income; suspense cleared to nil
+            to_inc = max(0.0, rec + susp - npl_out)
+            susp_wo = max(0.0, susp - to_inc)  # never negative; balances the sheet
+            susp = 0.0  # suspense cleared to nil
+        else:
+            # Case: recovery <= outstanding - suspense
+            # no current-year income; reversal already in retained earnings via
+            # suspense opening deduction from equity; suspense retained
+            to_inc = 0.0
+            susp_wo = 0.0
+        suspense_to_income.append(to_inc)
+        suspense_balance.append(susp)
+        cum_writeoff += susp_wo
+        suspense_writeoff.append(cum_writeoff)
+    d["suspense_to_income"] = suspense_to_income
+    d["suspense_balance"] = suspense_balance
+    d["suspense_writeoff"] = suspense_writeoff
+
+    # --------------------------------------------------------------- loan book
     d["perf_close"] = [a + b + c for a, b, c in
                        zip(legacy_close, core_close, sch_close)]
     d["perf_open"] = [base["loans"] - base["npl"]] + d["perf_close"][:-1]
@@ -194,12 +238,21 @@ def _build_impl(drivers=None, overrides=None, price_funding=True):
     d["provision"] = [release[i] - provision_charge[i] for i in range(n)]
 
     # --------------------------------------------------------- interest income
+    # Performing-pool interest accrues as income. Interest on suspended (classified)
+    # balances is held in suspense; only the portion cleared by recovery (per the
+    # recovery test above) is recognised as income.
     d["int_legacy"] = [d["legacy_avg"][i] * lend_yield[i] for i in range(n)]
     d["int_core"] = [d["core_avg"][i] * lend_yield[i] for i in range(n)]
     d["int_scheme"] = [d["scheme_avg"][i] * scheme_yield for i in range(n)]
-    d["int_income"] = [d["int_legacy"][i] + d["int_core"][i] + d["int_scheme"][i]
+    d["int_performing"] = [d["int_legacy"][i] + d["int_core"][i] + d["int_scheme"][i]
+                           for i in range(n)]
+    d["int_income"] = [d["int_performing"][i] + d["suspense_to_income"][i]
                        for i in range(n)]
-    d["int_receipts"] = [v * cash_conv for v in d["int_income"]]
+    # suspense_to_income is realised through NPL recovery cash (already in npl_rec
+    # inflow), so it is 100% cash received; performing interest converts at cash_conv.
+    d["int_receipts"] = [
+        cash_conv * d["int_performing"][i] + d["suspense_to_income"][i] for i in range(n)
+    ]
     d["spread"] = [lend_yield[i] - cost_funds[i] for i in range(n)]
 
     # ---------------------------------------------------------------- deposits
@@ -314,8 +367,8 @@ def _build_impl(drivers=None, overrides=None, price_funding=True):
             used = min(loss_cf, taxable)
             tax = (taxable - used) * tax_rate
             int_paid = int_exp * cash_conv
-            inflow = (d["int_receipts"][i] + npl_rec[i] + d["perf_rec"][i]
-                      + dep_collect[i] + new_bank_borrow[i] + ref_draw[i]
+            inflow = (d["int_receipts"][i] + (npl_rec[i] - d["suspense_to_income"][i])
+                      + d["perf_rec"][i] + dep_collect[i] + new_bank_borrow[i] + ref_draw[i]
                       + capital_injection[i] + d["other_inc"][i] + inv)
             outflow = (int_paid + encash[i] + bank_liab_repay[i]
                        + d["ref_repay"][i] + disb_total[i] + d["opex"][i] + tax)
@@ -425,7 +478,7 @@ def _build_impl(drivers=None, overrides=None, price_funding=True):
     fixed_other = base["fixed_assets"] + base["other_assets"]
     d["other_liab_excl_prov"] = other_liab_excl_prov
     d["fixed_other"] = fixed_other
-    d["net_loans"] = [d["loan_close"][i] - prov[i] for i in range(n)]
+    d["net_loans"] = [d["loan_close"][i] - prov[i] - d["suspense_writeoff"][i] for i in range(n)]
     d["total_assets"] = [
         d["cash_close"][i] + d["liq_close"][i] + d["tbook_close"][i]
         + d["net_loans"][i] + d["interest_receivable"][i] + fixed_other
@@ -433,10 +486,11 @@ def _build_impl(drivers=None, overrides=None, price_funding=True):
     ]
     d["total_liabilities"] = [
         pub_close[i] + bt_close[i] + bor_close[i] + d["new_funding_close"][i]
-        + d["interest_payable"][i] + other_liab_excl_prov
+        + d["interest_payable"][i] + other_liab_excl_prov + d["suspense_balance"][i]
         for i in range(n)
     ]
-    d["equity_close"] = [base["equity"] + sum(d["npat"][:i + 1]) + sum(capital_injection[:i + 1])
+    d["equity_close"] = [base["equity"] - d["suspense_opening"]
+                         + sum(d["npat"][:i + 1]) + sum(capital_injection[:i + 1])
                          for i in range(n)]
     d["capital_gap"] = [max(0.0, base["minimum_capital_requirement"] - e)
                         for e in d["equity_close"]]
@@ -454,7 +508,8 @@ def _build_impl(drivers=None, overrides=None, price_funding=True):
     d["base_bs_diff"] = d["base_total_assets"] - (d["base_liabilities"] + base["equity"])
 
     # ratios and per-year
-    d["collection"] = [d["int_receipts"][i] + npl_rec[i] + d["perf_rec"][i] for i in range(n)]
+    d["collection"] = [d["int_receipts"][i] + (npl_rec[i] - d["suspense_to_income"][i])
+                       + d["perf_rec"][i] for i in range(n)]
     d["regular_collection"] = [d["int_receipts"][i] + d["perf_rec"][i] for i in range(n)]
     d["coll_pct"] = [d["collection"][i] / d["loan_open"][i] for i in range(n)]
     d["int_cover_opex"] = [d["int_receipts"][i] / d["opex"][i] for i in range(n)]
@@ -476,7 +531,8 @@ def _build_impl(drivers=None, overrides=None, price_funding=True):
         d["int_expense"][i] / (d["int_expense"][i] + d["opex"][i]) for i in range(n)]
     d["total_expense"] = [d["int_expense"][i] + d["opex"][i] for i in range(n)]
     d["opex_share"] = [d["opex"][i] / d["total_expense"][i] for i in range(n)]
-    d["equity_close"] = [base["equity"] + sum(d["npat"][:i + 1]) + sum(capital_injection[:i + 1])
+    d["equity_close"] = [base["equity"] - d["suspense_opening"]
+                         + sum(d["npat"][:i + 1]) + sum(capital_injection[:i + 1])
                          for i in range(n)]
     d["capital_gap"] = [max(0.0, base["minimum_capital_requirement"] - e)
                         for e in d["equity_close"]]

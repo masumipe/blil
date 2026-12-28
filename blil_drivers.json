@@ -797,5 +797,10 @@
         "Added numerical token checks and model integrity assertions."
       ]
     ]
+  },
+  "interest_suspense": {
+    "opening_suspense": 1838.49047096,
+    "source": "Portfolio 30.10.2026.xls Suspense column (261 accounts, as at 30-Oct-2026)",
+    "rule": "recovery < outstanding - suspense: reverse income to retained earnings, no current-year P&L impact; recovery > outstanding - suspense: (recovery + suspense - outstanding) to income, suspense cleared to extent recognised"
   }
 }

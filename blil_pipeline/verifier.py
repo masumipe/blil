@@ -21,7 +21,7 @@ import openpyxl
 from docx import Document
 from pptx import Presentation
 
-from . import config, deckops, facts, readmedoc
+from . import config, deckops, facts, infographics, readmedoc
 from . import xlsxbuild
 
 REQUIRED_DOCX_PHRASES = [
@@ -85,7 +85,8 @@ def _docx_units(path):
     headings = [p.text.strip() for p in doc.paragraphs
                 if p.style and p.style.name.startswith("Heading 1") and p.text.strip()]
     return {"paras": paras, "rows": rows, "headings": headings,
-            "text": "\n".join(paras + rows), "tables": len(doc.tables)}
+            "text": "\n".join(paras + rows), "tables": len(doc.tables),
+            "images": len(doc.inline_shapes)}
 
 
 def _pptx_units(path):
@@ -256,6 +257,15 @@ def verify(verbose=True, drivers=None, overrides=None):
         "no developer or application instructions in the action plan"
         if not instruction_hits
         else "found: " + ", ".join(instruction_hits[:8]))
+
+    # ---- embedded Board infographics and captions
+    captions = docx["text"].count("Exhibit ")
+    need = infographics.EXHIBIT_COUNT
+    add("DOCX embeds Board infographics and captions",
+        docx["images"] >= need and captions >= need,
+        f"{docx['images']} embedded exhibits, {captions} captions"
+        if docx["images"] >= need and captions >= need
+        else f"expected {need}; found {docx['images']} images and {captions} captions")
 
     # ---- PPTX structure
     defects = deckops.scan_defects(prs=pptx["prs"])

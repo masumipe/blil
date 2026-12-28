@@ -90,7 +90,7 @@ def integrity_checks(m):
         f"max residual Tk {max(errs):,.4f}m; cumulative funding raised Tk {m['cum_newfund']:,.1f}m")
 
     # equity roll-forward
-    errs, eq = [], m["base"]["equity"]
+    errs, eq = [], m["base"]["equity"] - m.get("suspense_opening", 0.0)
     for i in range(m["n"]):
         eq = eq + m["npat"][i] + m["capital_injection"][i]
         errs.append(abs(eq - m["equity_close"][i]))
