@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b1220">
+<title>Hermes Chat</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#111a2e; --panel2:#16213a; --border:#22304d;
+    --text:#e8edf7; --muted:#8fa0bf; --accent:#4f8cff; --accent2:#7c5cff;
+    --user:#2743a0; --ai:#182338; --ok:#2ecc71; --err:#ff5d6c;
+    --radius:16px; --sat:env(safe-area-inset-top); --sab:env(safe-area-inset-bottom);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{height:100%; margin:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;
+    font-size:15px; line-height:1.45; overscroll-behavior:none;
+  }
+  button{font:inherit; cursor:pointer; border:none; background:none; color:inherit}
+  input,textarea{font:inherit; color:inherit}
+
+  /* ---------- layout ---------- */
+  #app{height:100dvh; display:flex; flex-direction:column; max-width:860px; margin:0 auto}
+  header{
+    display:flex; align-items:center; gap:10px;
+    padding:calc(10px + var(--sat)) 14px 10px;
+    background:linear-gradient(180deg,var(--panel),var(--bg));
+    border-bottom:1px solid var(--border);
+    position:sticky; top:0; z-index:5;
+  }
+  .logo{
+    width:34px;height:34px;border-radius:10px;flex:none;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex;align-items:center;justify-content:center;font-size:18px;
+  }
+  .titles{flex:1; min-width:0}
+  .titles h1{font-size:15px; margin:0; font-weight:650}
+  .titles .sub{font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .hbtn{
+    width:38px;height:38px;border-radius:10px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--muted); font-size:17px;
+  }
+  .hbtn:active{background:var(--panel2)}
+  .hbtn.on{color:var(--accent)}
+
+  /* ---------- chat ---------- */
+  #chat{flex:1; overflow-y:auto; padding:16px 14px 8px; display:flex; flex-direction:column; gap:12px; scroll-behavior:smooth}
+  .msg{display:flex; flex-direction:column; max-width:88%; animation:pop .18s ease}
+  @keyframes pop{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+  .msg.user{align-self:flex-end; align-items:flex-end}
+  .msg.ai{align-self:flex-start; align-items:flex-start}
+  .bubble{
+    padding:10px 13px; border-radius:var(--radius);
+    white-space:pre-wrap; word-wrap:break-word; overflow-wrap:anywhere;
+  }
+  .msg.user .bubble{background:var(--user); border-bottom-right-radius:5px}
+  .msg.ai .bubble{background:var(--ai); border:1px solid var(--border); border-bottom-left-radius:5px}
+  .bubble b{font-weight:650}
+  .bubble code{background:#0d1526; border:1px solid var(--border); border-radius:5px; padding:1px 5px; font-size:13px; font-family:ui-monospace,Consolas,monospace}
+  .bubble pre{background:#0d1526; border:1px solid var(--border); border-radius:8px; padding:9px 11px; overflow-x:auto; margin:7px 0}
+  .bubble pre code{border:none; background:none; padding:0}
+  .meta{display:flex; align-items:center; gap:8px; margin-top:4px; padding:0 4px}
+  .meta .time{font-size:10.5px; color:var(--muted)}
+  .speak-btn{font-size:14px; color:var(--muted); padding:2px 6px; border-radius:8px}
+  .speak-btn.speaking{color:var(--accent); background:var(--panel2)}
+  .toolchip{
+    align-self:flex-start; font-size:11.5px; color:var(--muted);
+    background:var(--panel2); border:1px solid var(--border);
+    border-radius:999px; padding:3px 10px; margin:2px 0;
+    display:flex; align-items:center; gap:6px;
+  }
+  .spin{width:11px;height:11px;border:2px solid var(--muted);border-top-color:transparent;border-radius:50%;animation:sp 1s linear infinite;flex:none}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .cursor{display:inline-block; width:8px; height:16px; background:var(--accent); margin-left:2px; vertical-align:-2px; animation:blink 1s step-end infinite}
+  @keyframes blink{50%{opacity:0}}
+  .err-bubble{border-color:var(--err) !important; color:#ffb3ba}
+  .welcome{
+    margin:auto; text-align:center; color:var(--muted); padding:30px 20px; max-width:420px;
+  }
+  .welcome .big{font-size:40px; margin-bottom:10px}
+  .welcome h2{color:var(--text); font-size:18px; margin:0 0 6px}
+  .welcome p{font-size:13px; margin:4px 0}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:16px}
+  .chip{
+    font-size:12.5px; color:var(--text); background:var(--panel2);
+    border:1px solid var(--border); border-radius:999px; padding:7px 13px;
+  }
+  .chip:active{background:var(--border)}
+
+  /* ---------- composer ---------- */
+  #composer{
+    padding:10px 12px calc(10px + var(--sab));
+    background:var(--panel); border-top:1px solid var(--border);
+    display:flex; align-items:flex-end; gap:8px;
+  }
+  #input{
+    flex:1; min-height:42px; max-height:130px; resize:none;
+    background:var(--panel2); border:1px solid var(--border); border-radius:21px;
+    padding:10px 15px; outline:none; color:var(--text); line-height:1.4;
+    scrollbar-width:none;
+  }
+  #input::-webkit-scrollbar{display:none}
+  #input:focus{border-color:var(--accent)}
+  .cbtn{
+    width:42px;height:42px;border-radius:50%;flex:none;
+    display:flex;align-items:center;justify-content:center;font-size:18px;
+    background:var(--panel2); border:1px solid var(--border); color:var(--text);
+  }
+  .cbtn:active{transform:scale(.94)}
+  #sendBtn{background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none}
+  #sendBtn:disabled{opacity:.45}
+  #micBtn.listening{background:var(--err); border-color:var(--err); color:#fff; animation:pulse 1.2s ease infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,93,108,.18)}}
+  #stopRec{display:none}
+
+  /* ---------- overlays ---------- */
+  .overlay{
+    position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center;
+    background:rgba(5,9,18,.82); backdrop-filter:blur(6px); padding:20px;
+  }
+  .card{
+    width:100%; max-width:360px; background:var(--panel);
+    border:1px solid var(--border); border-radius:20px; padding:26px 22px;
+  }
+  .card h2{margin:0 0 4px; font-size:19px; text-align:center}
+  .card .sub{color:var(--muted); font-size:12.5px; text-align:center; margin-bottom:20px}
+  .field{margin-bottom:13px}
+  .field label{display:block; font-size:12px; color:var(--muted); margin-bottom:5px}
+  .field input{
+    width:100%; background:var(--panel2); border:1px solid var(--border);
+    border-radius:11px; padding:11px 13px; outline:none;
+  }
+  .field input:focus{border-color:var(--accent)}
+  .primary{
+    width:100%; padding:12px; border-radius:12px; font-weight:600; font-size:14.5px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; margin-top:4px;
+  }
+  .primary:disabled{opacity:.5}
+  .ghost{width:100%; padding:11px; border-radius:12px; color:var(--muted); margin-top:8px; border:1px solid var(--border)}
+  .form-err{color:var(--err); font-size:12.5px; text-align:center; min-height:17px; margin-top:10px}
+  .hidden{display:none !important}
+  .linkbtn{color:var(--accent); font-size:12.5px; text-align:center; width:100%; margin-top:12px}
+
+  /* toast */
+  #toast{
+    position:fixed; left:50%; bottom:calc(84px + var(--sab)); transform:translateX(-50%) translateY(20px);
+    background:var(--panel2); border:1px solid var(--border); color:var(--text);
+    padding:9px 16px; border-radius:999px; font-size:13px; z-index:99;
+    opacity:0; pointer-events:none; transition:.25s; max-width:88vw; text-align:center;
+  }
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  @media (min-width:700px){
+    body{font-size:15.5px}
+    .msg{max-width:78%}
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <header>
+    <div class="logo">⚡</div>
+    <div class="titles">
+      <h1>Hermes Chat</h1>
+      <div class="sub" id="statusLine">Hermes Agent · BLIL + Legal MCP</div>
+    </div>
+    <button class="hbtn" id="ttsToggle" title="Auto read-aloud">🔊</button>
+    <button class="hbtn" id="newChatBtn" title="New chat">✚</button>
+    <button class="hbtn" id="menuBtn" title="Account">👤</button>
+  </header>
+
+  <div id="chat">
+    <div class="welcome" id="welcome">
+      <div class="big">⚡</div>
+      <h2>Hermes Agent at your service</h2>
+      <p>Voice prompt, streaming answers, read-aloud — connected to BLIL &amp; Legal MCP tools.</p>
+      <div class="chips">
+        <button class="chip" data-q="Summarise the BLIL budget overview">📊 Budget overview</button>
+        <button class="chip" data-q="Search legal documents for NBFI recovery">⚖️ Legal search</button>
+        <button class="chip" data-q="What is the latest monthly recovery?">💰 Recovery status</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="composer">
+    <button class="cbtn" id="micBtn" title="Voice prompt">🎤</button>
+    <textarea id="input" rows="1" placeholder="Message Hermes…" enterkeyhint="send"></textarea>
+    <button class="cbtn" id="sendBtn" title="Send">➤</button>
+  </div>
+</div>
+
+<!-- login -->
+<div class="overlay hidden" id="loginOverlay">
+  <div class="card">
+    <h2>Hermes Chat</h2>
+    <div class="sub">Sign in to continue</div>
+    <div class="field"><label>Username</label><input id="loginUser" autocomplete="username" autocapitalize="none"></div>
+    <div class="field"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password"></div>
+    <button class="primary" id="loginBtn">Sign in</button>
+    <div class="form-err" id="loginErr"></div>
+  </div>
+</div>
+
+<!-- account menu -->
+<div class="overlay hidden" id="menuOverlay">
+  <div class="card">
+    <h2 id="menuUser">Account</h2>
+    <div class="sub">Signed in</div>
+    <button class="ghost" id="gotoPass">🔑 Change password</button>
+    <button class="ghost" id="logoutBtn">↩ Log out</button>
+    <button class="ghost" id="closeMenu">Close</button>
+  </div>
+</div>
+
+<!-- change password -->
+<div class="overlay hidden" id="passOverlay">
+  <div class="card">
+    <h2>Change password</h2>
+    <div class="sub">Minimum 4 characters</div>
+    <div class="field"><label>Current password</label><input id="curPass" type="password" autocomplete="current-password"></div>
+    <div class="field"><label>New password</label><input id="newPass" type="password" autocomplete="new-password"></div>
+    <div class="field"><label>Confirm new password</label><input id="confPass" type="password" autocomplete="new-password"></div>
+    <button class="primary" id="savePass">Save</button>
+    <div class="form-err" id="passErr"></div>
+    <button class="linkbtn" id="backFromPass">← Back</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const chatEl = $('#chat'), inputEl = $('#input'), sendBtn = $('#sendBtn'), micBtn = $('#micBtn');
+  const statusLine = $('#statusLine');
+  let conversationId = localStorage.getItem('hermes_chat_session') || null;
+  let busy = false;
+
+  /* ---------------- helpers ---------------- */
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  // minimal markdown: code blocks, inline code, bold
+  function md(s){
+    let h = esc(s);
+    h = h.replace(/```([\s\S]*?)```/g, (_,c)=>'<pre><code>'+c.replace(/^\n/,'')+'</code></pre>');
+    h = h.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+    h = h.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+    return h;
+  }
+  const now = () => new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  function toast(msg, ms=2600){
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), ms);
+  }
+  function scrollBottom(){ chatEl.scrollTop = chatEl.scrollHeight; }
+
+  /* ---------------- read-aloud (TTS) ---------------- */
+  let autoTTS = localStorage.getItem('hermes_auto_tts') === '1';
+  let currentUtter = null, speakingBtn = null;
+  const ttsToggle = $('#ttsToggle');
+  function paintTTS(){ ttsToggle.classList.toggle('on', autoTTS); ttsToggle.textContent = autoTTS ? '🔊' : '🔇'; }
+  ttsToggle.onclick = () => {
+    autoTTS = !autoTTS; localStorage.setItem('hermes_auto_tts', autoTTS?'1':'0');
+    paintTTS(); toast(autoTTS ? 'Auto read-aloud ON' : 'Auto read-aloud OFF');
+  };
+  paintTTS();
+
+  function speak(text, btn){
+    if (!('speechSynthesis' in window)) { toast('Read-aloud not supported in this browser'); return; }
+    speechSynthesis.cancel();
+    if (speakingBtn) speakingBtn.classList.remove('speaking');
+    const clean = text.replace(/```[\s\S]*?```/g,' code block ').replace(/[*`#>]/g,'').replace(/\s+/g,' ').trim();
+    if (!clean) return;
+    const u = new SpeechSynthesisUtterance(clean);
+    const voices = speechSynthesis.getVoices();
+    const v = voices.find(v=>/en[-_](US|GB|IN)/i.test(v.lang)) || voices[0];
+    if (v) u.voice = v;
+    u.rate = 1.02;
+    if (btn){
+      currentUtter = u; speakingBtn = btn; btn.classList.add('speaking');
+      u.onend = u.onerror = () => { btn.classList.remove('speaking'); speakingBtn=null; };
+    }
+    speechSynthesis.speak(u);
+  }
+  // preload voices (Chrome loads them async)
+  if ('speechSynthesis' in window) speechSynthesis.getVoices();
+
+  /* ---------------- messages ---------------- */
+  function addMsg(role, text){
+    $('#welcome')?.remove();
+    const wrap = document.createElement('div');
+    wrap.className = 'msg ' + role;
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.innerHTML = role === 'ai' ? md(text) : esc(text);
+    wrap.appendChild(bubble);
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    const time = document.createElement('span'); time.className='time'; time.textContent = now();
+    meta.appendChild(time);
+    if (role === 'ai'){
+      const sp = document.createElement('button');
+      sp.className = 'speak-btn'; sp.textContent = '🔊 read aloud';
+      sp.onclick = () => {
+        if (speakingBtn === sp){ speechSynthesis.cancel(); sp.classList.remove('speaking'); speakingBtn=null; return; }
+        speak(bubble.textContent, sp);
+      };
+      meta.appendChild(sp);
+    }
+    wrap.appendChild(meta);
+    chatEl.appendChild(wrap);
+    scrollBottom();
+    return {wrap, bubble, meta};
+  }
+
+  function addToolChip(name){
+    const c = document.createElement('div');
+    c.className = 'toolchip';
+    c.innerHTML = '<span class="spin"></span> Using tool: ' + esc(name);
+    chatEl.appendChild(c); scrollBottom();
+    return c;
+  }
+
+  /* ---------------- send / stream ---------------- */
+  async function send(text){
+    text = (text ?? inputEl.value).trim();
+    if (!text || busy) return;
+    busy = true; sendBtn.disabled = true;
+    stopSpeechInput();
+    inputEl.value = ''; autosize();
+    addMsg('user', text);
+    const {bubble, meta} = addMsg('ai', '');
+    const cursor = document.createElement('span'); cursor.className='cursor';
+    bubble.appendChild(cursor);
+    let acc = '';
+    statusLine.textContent = 'Hermes is thinking…';
+
+    try {
+      const res = await fetch('/api/chat', {
+        method:'POST', credentials:'include',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({message: text, conversation_id: conversationId})
+      });
+      if (res.status === 401){ showLogin(); return; }
+      if (!res.ok || !res.body){
+        let msg = 'Request failed (' + res.status + ')';
+        try { msg = (await res.json()).error || msg; } catch{}
+        throw new Error(msg);
+      }
+      const reader = res.body.getReader();
+      const dec = new TextDecoder();
+      let buf = '';
+      const toolChips = [];
+      while (true){
+        const {done, value} = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, {stream:true});
+        let idx;
+        while ((idx = buf.indexOf('\n\n')) >= 0){
+          const frame = buf.slice(0, idx); buf = buf.slice(idx+2);
+          let ev = 'message', data = '';
+          for (const line of frame.split('\n')){
+            if (line.startsWith('event:')) ev = line.slice(6).trim();
+            else if (line.startsWith('data:')) data += line.slice(5).trim();
+          }
+          if (!data) continue;
+          let payload; try { payload = JSON.parse(data); } catch { continue; }
+          if (ev === 'delta'){
+            toolChips.splice(0).forEach(c=>c.remove());
+            acc += payload.text || '';
+            bubble.innerHTML = md(acc);
+            bubble.appendChild(cursor);
+            scrollBottom();
+          } else if (ev === 'final'){
+            toolChips.splice(0).forEach(c=>c.remove());
+            acc = payload.text || acc;
+            bubble.innerHTML = md(acc);
+          } else if (ev === 'session'){
+            conversationId = payload.session_id;
+            localStorage.setItem('hermes_chat_session', conversationId);
+          } else if (ev === 'status'){
+            if (toolChips.length < 6) toolChips.push(addToolChip(payload.tool));
+          } else if (ev === 'error'){
+            toolChips.splice(0).forEach(c=>c.remove());
+            bubble.classList.add('err-bubble');
+            bubble.textContent = '⚠ ' + (payload.message || 'Something went wrong');
+            if (payload.stderr) bubble.textContent += '\n\n' + payload.stderr;
+          }
+        }
+      }
+      cursor.remove();
+      if (!acc && !bubble.classList.contains('err-bubble')){
+        bubble.innerHTML = '<span style="color:var(--muted)">(no response)</span>';
+      }
+      if (autoTTS && !bubble.classList.contains('err-bubble')){
+        const sp = meta.querySelector('.speak-btn');
+        if (sp) speak(bubble.textContent, sp);
+      }
+      statusLine.textContent = 'Hermes Agent · BLIL + Legal MCP';
+    } catch (e){
+      cursor.remove();
+      bubble.classList.add('err-bubble');
+      bubble.textContent = '⚠ ' + e.message;
+      statusLine.textContent = 'Hermes Agent · BLIL + Legal MCP';
+    } finally {
+      busy = false; sendBtn.disabled = false; scrollBottom();
+    }
+  }
+
+  sendBtn.onclick = () => send();
+  inputEl.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); send(); }
+  });
+  function autosize(){
+    inputEl.style.height = 'auto';
+    inputEl.style.height = Math.min(inputEl.scrollHeight, 130) + 'px';
+  }
+  inputEl.addEventListener('input', autosize);
+  document.querySelectorAll('.chip').forEach(ch => ch.onclick = () => send(ch.dataset.q));
+
+  /* ---------------- voice prompt (Web Speech API) ---------------- */
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null, listening = false, baseText = '';
+  function stopSpeechInput(){
+    if (rec && listening){ try{ rec.stop(); }catch{} }
+  }
+  micBtn.onclick = () => {
+    if (!SR){ toast('Voice input needs Chrome, Edge or Safari'); return; }
+    if (listening){ stopSpeechInput(); return; }
+    rec = new SR();
+    rec.lang = navigator.language && /^bn/i.test(navigator.language) ? 'bn-BD' : 'en-US';
+    rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+    baseText = inputEl.value.trim();
+    listening = true;
+    micBtn.classList.add('listening');
+    statusLine.textContent = '🎤 Listening… tap again to stop';
+    rec.onresult = e => {
+      let fin = '', inter = '';
+      for (let i = e.resultIndex; i < e.results.length; i++){
+        const r = e.results[i];
+        if (r.isFinal) fin += r[0].transcript; else inter += r[0].transcript;
+      }
+      inputEl.value = (baseText ? baseText + ' ' : '') + fin + inter;
+      autosize(); scrollBottomSafe();
+    };
+    rec.onerror = e => {
+      const m = {'not-allowed':'Microphone permission denied','no-speech':'No speech detected','audio-capture':'No microphone found'};
+      toast(m[e.error] || 'Voice error: ' + e.error);
+    };
+    rec.onend = () => {
+      listening = false;
+      micBtn.classList.remove('listening');
+      statusLine.textContent = 'Hermes Agent · BLIL + Legal MCP';
+      const t = inputEl.value.trim();
+      if (t) send(t);           // auto-send after speech ends
+    };
+    try { rec.start(); } catch { listening = false; micBtn.classList.remove('listening'); }
+  };
+  function scrollBottomSafe(){ if (chatEl.scrollHeight - chatEl.scrollTop - chatEl.clientHeight < 300) scrollBottom(); }
+
+  /* ---------------- new chat ---------------- */
+  $('#newChatBtn').onclick = () => {
+    conversationId = null; localStorage.removeItem('hermes_chat_session');
+    chatEl.querySelectorAll('.msg,.toolchip').forEach(n=>n.remove());
+    if (!$('#welcome')){
+      chatEl.innerHTML = `<div class="welcome" id="welcome">
+        <div class="big">⚡</div><h2>New conversation</h2>
+        <p>Ask anything — BLIL data, legal search, or general help.</p></div>`;
+    }
+    toast('New conversation started');
+  };
+
+  /* ---------------- auth / overlays ---------------- */
+  const overlays = {login:$('#loginOverlay'), menu:$('#menuOverlay'), pass:$('#passOverlay')};
+  const show = k => Object.entries(overlays).forEach(([n,el])=>el.classList.toggle('hidden', n!==k));
+  const hideAll = () => Object.values(overlays).forEach(el=>el.classList.add('hidden'));
+  function showLogin(){ show('login'); $('#loginUser').focus(); }
+
+  $('#loginBtn').onclick = doLogin;
+  $('#loginPass').addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
+  async function doLogin(){
+    const u = $('#loginUser').value.trim(), p = $('#loginPass').value;
+    $('#loginErr').textContent = '';
+    if (!u || !p){ $('#loginErr').textContent = 'Enter username and password'; return; }
+    $('#loginBtn').disabled = true;
+    try {
+      const r = await fetch('/api/login', {method:'POST', credentials:'include',
+        headers:{'Content-Type':'application/json'}, body: JSON.stringify({username:u, password:p})});
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || 'Login failed');
+      hideAll(); $('#loginPass').value='';
+      toast('Welcome, ' + j.user);
+    } catch(e){ $('#loginErr').textContent = e.message; }
+    finally { $('#loginBtn').disabled = false; }
+  }
+
+  $('#menuBtn').onclick = async () => {
+    try {
+      const r = await fetch('/api/me', {credentials:'include'});
+      if (r.status === 401){ showLogin(); return; }
+      const j = await r.json();
+      $('#menuUser').textContent = '👤 ' + j.user;
+      show('menu');
+    } catch { toast('Cannot reach server'); }
+  };
+  $('#closeMenu').onclick = hideAll;
+  $('#logoutBtn').onclick = async () => {
+    await fetch('/api/logout', {method:'POST', credentials:'include'});
+    conversationId = null; localStorage.removeItem('hermes_chat_session');
+    location.reload();
+  };
+  $('#gotoPass').onclick = () => { show('pass'); $('#passErr').textContent=''; };
+  $('#backFromPass').onclick = () => show('menu');
+  $('#savePass').onclick = async () => {
+    const cur = $('#curPass').value, np = $('#newPass').value, cf = $('#confPass').value;
+    const err = $('#passErr'); err.textContent = '';
+    if (np !== cf){ err.textContent = 'New passwords do not match'; return; }
+    if (np.length < 4){ err.textContent = 'Minimum 4 characters'; return; }
+    $('#savePass').disabled = true;
+    try {
+      const r = await fetch('/api/change_password', {method:'POST', credentials:'include',
+        headers:{'Content-Type':'application/json'}, body: JSON.stringify({current:cur, new:np})});
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || 'Failed');
+      toast('Password changed ✓');
+      $('#curPass').value=$('#newPass').value=$('#confPass').value='';
+      show('menu');
+    } catch(e){ err.textContent = e.message; }
+    finally { $('#savePass').disabled = false; }
+  };
+
+  /* ---------------- boot ---------------- */
+  (async () => {
+    try {
+      const r = await fetch('/api/me', {credentials:'include'});
+      if (r.status === 401) showLogin(); else hideAll();
+    } catch { showLogin(); }
+  })();
+})();
+</script>
+</body>
+</html>

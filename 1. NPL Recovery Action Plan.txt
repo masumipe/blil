@@ -18,7 +18,11 @@
 11. Conclusion
 
 TO BE DONE
-1. LOAN DATASHEET TO HOOK OLD AND NEW ACCOUNTS
-2. UPDATE LOAN AND DEPOSIT COLLECTION DATA
-3. UPDATE INTEREST SUSPENSE AND SUBSEQUENTLY CALCULATE INCOME REVERSAL AMOUNT	
+1. PROVIDE AN APPROPRIATE LOAN AND DEPOSIT DATABASE
+2. DEFINE PRINCIPAL, INTEREST, ACCRUED INTEREST, APPLIED INTEREST, SUSPENSE, PROVISION, INCOME, COST OF FUND, COST OF DEPOSIT
+
+the main purpose of this application:
+1. Monitor Budget Implementation and report the variance along with the suggestion
+2. Monitor Recovery Action Plan Implementation and report and suggest to improve and implement
+3. Schedule Any task by user and generate alert and reminder to carry out those tasks	
 
