@@ -185,7 +185,7 @@ def _insert_historical_collection_section(doc, anchor, m):
     body = (
         "Period covered: January 2025 to September 2026 (21 monthly 'Data Sheet Loan' files). "
         "Historical collection is the average monthly 'Recovery in Current Month' per account in "
-        "BLIL_CashFlow.xlsb (sheet Inflow_27_32), grouped by the CL status reported in the "
+        "BLIL_CashFlow.xlsx (sheet Inflow_27_32), grouped by the CL status reported in the "
         "30-Sep-2026 classification report; latest balance is as at 30-Sep-2026. Across the "
         f"{cls['accounts']} status-populated accounts historical collection averaged Tk {cls['avg']:.2f}m "
         f"per month (Tk {cls['annual']:.2f}m annualised). UC and SMA generated "

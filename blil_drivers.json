@@ -13,7 +13,7 @@
     "unit": "BDT million",
     "currency": "Bangladeshi Taka (BDT)",
     "horizon": "FY2027-FY2031 (July-June fiscal year)",
-    "sources": "Budget model and dashboards (30-Sep-2026 accounts; Oct-2026 loan and deposit dashboards); liability_details.xlsx; BLIL_CashFlow.xlsb; Top 10 Defaulter Updates.xlsx; Case_Status_November_2026_Consolidated.xlsx; Bangladesh Bank Monthly Economic Trends (October 2026, data to August 2026); ADB Asian Development Outlook (September 2026)."
+    "sources": "Budget model and dashboards (30-Sep-2026 accounts; Oct-2026 loan and deposit dashboards); liability_details.xlsx; BLIL_CashFlow.xlsx; Top 10 Defaulter Updates.xlsx; Case_Status_November_2026_Consolidated.xlsx; Bangladesh Bank Monthly Economic Trends (October 2026, data to August 2026); ADB Asian Development Outlook (September 2026)."
   },
   "years": [
     2027,

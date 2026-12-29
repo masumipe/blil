@@ -974,18 +974,18 @@ CL_STATUS_META = [
 def historical_collection_by_status(source=None):
     """Aggregate average monthly historical recovery by CL status.
 
-    Source: BLIL_CashFlow.xlsb sheet Inflow_27_32. The workbook notes state:
+    Source: BLIL_CashFlow.xlsx sheet Inflow_27_32. The workbook notes state:
     historical window Jan-2025 .. Sep-2026 (21 monthly Data Sheet Loan files);
     cash inflow = 'Recovery in Current Month'; monthly run-rate = average of
     monthly recoveries across each account's history. Latest balance is the
     balance carried in the Sep-2026 Inflow_27_32 file.
     """
-    import pyxlsb
+    import openpyxl
 
-    src = Path(source) if source else Path(__file__).resolve().parents[1] / "BLIL_CashFlow.xlsb"
-    wb = pyxlsb.open_workbook(str(src))
-    with wb.get_sheet("Inflow_27_32") as sh:
-        rows = [[cell.v for cell in row] for row in sh.rows()]
+    src = Path(source) if source else Path(__file__).resolve().parents[1] / "BLIL_CashFlow.xlsx"
+    wb = openpyxl.load_workbook(str(src), data_only=True, read_only=True)
+    rows = [list(r) for r in wb["Inflow_27_32"].iter_rows(values_only=True)]
+    wb.close()
 
     accounts = []
     for v in rows[1:]:
@@ -1143,7 +1143,7 @@ def historical_collection_status(m=None):
            13, MUTED)
     _footer(c,
             note="Historical window: Jan-2025 \u2013 Sep-2026 (21 monthly files) \u00b7 Standalone BLIL \u00b7 BDT million",
-            right="Source: BLIL_CashFlow.xlsb \u203a Inflow_27_32; 30-Sep-26 classification report")
+            right="Source: BLIL_CashFlow.xlsx \u203a Inflow_27_32; 30-Sep-26 classification report")
     return c.finish()
 
 

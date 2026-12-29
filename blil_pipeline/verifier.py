@@ -2,11 +2,11 @@
 """Cross-file verifier for the BLIL Board pack.
 
 Checks, against the live single-source model:
-  * the DOCX, PPTX and both workbooks exist and carry every required section;
+  * the DOCX, PPTX and the workbook exist and carry every required section;
   * the 16 model integrity checks all pass;
   * the deck defect scanner and section-label rules are clean;
   * headline computed tokens appear in the DOCX and PPTX and in the workbook;
-  * the Summary key-metric cells in both workbooks equal the live model;
+  * the Summary key-metric cells in the workbook equal the live model;
   * the workbook driver fingerprint matches blil_drivers.json;
   * retired/stale numbers are blocked from narrative unless explicitly
     qualified as prior-draft references;
@@ -215,12 +215,11 @@ def verify(verbose=True, drivers=None, overrides=None):
     plan = config.PLAN
     deck = config.DECK
     wb_main = config.WORKBOOK_MAIN
-    wb_cons = config.WORKBOOK
     files = [("DOCX plan", plan), ("PPTX deck", deck),
-             ("Workbook (standalone)", wb_main), ("Workbook (consolidated)", wb_cons)]
+             ("Workbook (standalone)", wb_main)]
     missing = [str(p) for _n, p in files if not Path(p).exists()]
     add("Required output files exist", not missing,
-        "all four present" if not missing else "missing: " + ", ".join(missing))
+        "all three present" if not missing else "missing: " + ", ".join(missing))
     if missing:
         return _finish(results, verbose)
 
@@ -234,7 +233,6 @@ def verify(verbose=True, drivers=None, overrides=None):
     docx = _docx_units(plan)
     pptx = _pptx_units(deck)
     xl_main = _xlsx_units(wb_main)
-    xl_cons = _xlsx_units(wb_cons)
 
     # ---- DOCX structure
     missing_phr = [p for p in REQUIRED_DOCX_PHRASES if p.lower() not in docx["text"].lower()]
@@ -285,40 +283,30 @@ def verify(verbose=True, drivers=None, overrides=None):
         + ("" if not missing_deck else "; missing: " + ", ".join(missing_deck)))
 
     # ---- workbook structure
-    bad_sheets = []
-    for nm, xl in (("standalone", xl_main), ("consolidated", xl_cons)):
-        miss = [s for s in REQUIRED_SHEETS if s not in xl["sheetnames"]]
-        if miss:
-            bad_sheets.append(f"{nm}: {miss}")
-    same_sheets = xl_main["sheetnames"] == xl_cons["sheetnames"]
-    ok = not bad_sheets and same_sheets
-    add("Workbook sheet structure (both copies)", ok,
-        f"{len(xl_main['sheetnames'])} sheets" + ("" if ok else "; " + "; ".join(bad_sheets)
-                                                   + ("" if same_sheets else "; sheet lists differ")))
+    bad_sheets = [s for s in REQUIRED_SHEETS if s not in xl_main["sheetnames"]]
+    ok = not bad_sheets
+    add("Workbook sheet structure", ok,
+        f"{len(xl_main['sheetnames'])} sheets" + ("" if ok else "; missing: " + ", ".join(bad_sheets)))
 
     # ---- workbook key cells vs model
     metrics = facts.key_metrics(m)
     km_fail = []
-    for nm, xl in (("standalone", xl_main), ("consolidated", xl_cons)):
-        cells = _key_cells(xl["wb"])
-        for key, label, val, _fmt, unit in metrics:
-            got = cells.get(key)
-            if not isinstance(got, (int, float)):
-                km_fail.append(f"{nm}:{key} missing/non-numeric ({got!r})")
-                continue
-            tol = 0.051 if unit != "x" else 0.00051
-            if abs(float(got) - float(val)) > tol:
-                km_fail.append(f"{nm}:{key} got {got} expected {val:.4f}")
+    cells = _key_cells(xl_main["wb"])
+    for key, label, val, _fmt, unit in metrics:
+        got = cells.get(key)
+        if not isinstance(got, (int, float)):
+            km_fail.append(f"{key} missing/non-numeric ({got!r})")
+            continue
+        tol = 0.051 if unit != "x" else 0.00051
+        if abs(float(got) - float(val)) > tol:
+            km_fail.append(f"{key} got {got} expected {val:.4f}")
     add("Workbook Summary key cells match the live model", not km_fail,
-        f"{len(metrics)} metrics x 2 workbooks match" if not km_fail else "; ".join(km_fail[:5]))
+        f"{len(metrics)} metrics match" if not km_fail else "; ".join(km_fail[:5]))
 
     # ---- driver fingerprint
     fp = xlsxbuild.driver_fingerprint(m["drivers"])
-    fp_fail = []
-    for nm, xl in (("standalone", xl_main), ("consolidated", xl_cons)):
-        got = _fingerprint_cell(xl["wb"])
-        if got != fp:
-            fp_fail.append(f"{nm} has {got!r}")
+    got = _fingerprint_cell(xl_main["wb"])
+    fp_fail = [] if got == fp else [f"has {got!r}"]
     add("Workbook provenance fingerprint matches blil_drivers.json", not fp_fail,
         f"fingerprint {fp}" if not fp_fail else f"expected {fp}; " + "; ".join(fp_fail))
 
@@ -327,7 +315,6 @@ def verify(verbose=True, drivers=None, overrides=None):
     miss_docx = [t for t in tokens if t not in docx["text"]]
     miss_pptx = [t for t in tokens if t not in pptx["text"]]
     miss_xl_main = [t for t in tokens if t not in xl_main["text"]]
-    miss_xl_cons = [t for t in tokens if t not in xl_cons["text"]]
     parts = []
     if miss_docx:
         parts.append("DOCX missing " + ", ".join(miss_docx))
@@ -335,17 +322,14 @@ def verify(verbose=True, drivers=None, overrides=None):
         parts.append("PPTX missing " + ", ".join(miss_pptx))
     if miss_xl_main:
         parts.append("workbook missing " + ", ".join(miss_xl_main))
-    if miss_xl_cons:
-        parts.append("consolidated missing " + ", ".join(miss_xl_cons))
-    add("Cross-file headline tokens (DOCX / PPTX / workbooks)", not parts,
-        f"all {len(tokens)} tokens in all four files" if not parts else "; ".join(parts))
+    add("Cross-file headline tokens (DOCX / PPTX / workbook)", not parts,
+        f"all {len(tokens)} tokens in all three files" if not parts else "; ".join(parts))
 
     # ---- stale-token guard
     stale = []
     stale += _stale_hits([("docx", t) for t in docx["paras"] + docx["rows"]])
     stale += _stale_hits(pptx["units"])
     stale += _stale_hits(xl_main["units"])
-    stale += _stale_hits(xl_cons["units"])
     md_checked = ""
     if Path(config.ANALYSIS).exists():
         stale += _stale_hits(_md_units(config.ANALYSIS))
@@ -357,7 +341,7 @@ def verify(verbose=True, drivers=None, overrides=None):
     # ---- placeholders
     ph_hits = []
     for nm, text in (("docx", docx["text"]), ("pptx", pptx["all_text"]),
-                     ("workbook", xl_main["text"]), ("consolidated", xl_cons["text"])):
+                     ("workbook", xl_main["text"])):
         U = text.upper()
         for ph in PLACEHOLDERS:
             if ph in U:

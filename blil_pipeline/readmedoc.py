@@ -41,7 +41,7 @@ def render(m, a):
     A = L.append
     A("# BLIL Five-Year Recovery Action Plan \u2014 Developer README")
     A("")
-    A("This repository generates the BLIL Board pack (action plan, deck, both workbooks and the "
+    A("This repository generates the BLIL Board pack (action plan, deck, the workbook and the "
       "economy analysis note) from one authoritative model. The Board action plan intentionally "
       "excludes the logic, architecture and code debugging log; that log and the developer "
       "instructions are maintained here instead. The deck and workbook may still show the "
@@ -54,7 +54,6 @@ def render(m, a):
     A("| `BLIL_Five_Year_Recovery_Action_Plan.docx` | Board action plan with 11 embedded infographics (no developer debug log section) |")
     A("| `Budget.pptx` | Board deck |")
     A("| `BLIL_Budget_2027-2031.xlsx` | Standalone working workbook (26 sheets) |")
-    A("| `BLIL_Budget_2027-2031_Consolidated.xlsx` | Board-pack workbook copy, same model values |")
     A("| `BUDGET_VS_ECONOMY_ANALYSIS.md` | Empirical budget-versus-economy analysis |")
     A("| `README.MD` | This developer guide and debugging log (generated) |")
     A("")
@@ -141,7 +140,7 @@ def render(m, a):
       "verify` (or `regenerate`, which runs it automatically). It checks: all integrity "
       "checks; DOCX and PPTX section structure and speaker notes; deck defects; workbook "
       "sheets; Summary key metrics against the live model; driver fingerprint; the 12 "
-      "headline tokens across DOCX, PPTX and both workbooks; stale-token guard; "
+      "headline tokens across DOCX, PPTX and the workbook; stale-token guard; "
       "placeholders; the economy analysis note; this README's debug log; and that the DOCX "
       "excludes the developer debug log and all developer/application instructions.")
     A("- **Keep the debugging log live.** Record newly found defects and fixes in "
@@ -237,8 +236,8 @@ def render(m, a):
     A("- `PFIMS_30.06.2026_update format.xlsx` \u2014 PFIMS-3/PFIMS-2 historical extracts")
     A("- `Case_Status_November_2026_Consolidated.xlsx` \u2014 November 2026 case register")
     A("- `Top 10 Defaulter Updates.xlsx` \u2014 nine named borrower groups (source title retained)")
-    A("- `liability_details.xlsx`, `BLIL_CashFlow.xlsb` \u2014 liability detail and cash movement")
-    A("- `etoct26.xlsx`, `cl_rpt_30.09.26.xlsx` \u2014 supporting classification / recovery extracts")
+    A("- `liability_details.xlsx`, `BLIL_CashFlow.xlsx` \u2014 liability detail and cash movement")
+    A("- `cl_rpt_30.09.26.xlsx` \u2014 supporting classification / recovery extracts")
     A("")
     A("## Logic, architecture and code debugging log")
     A("")
@@ -270,7 +269,7 @@ def render(m, a):
     A("")
     A(f"- Integrity checks: **{passed}/{total} pass**")
     A(f"- Debug log entries: **{len(dbg['rows'])}**")
-    A(f"- Verification tokens required in the DOCX, PPTX and both workbooks: "
+    A(f"- Verification tokens required in the DOCX, PPTX and the workbook: "
       f"{', '.join(tokens)}")
     A("")
     A("---")

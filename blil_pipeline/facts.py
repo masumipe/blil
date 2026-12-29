@@ -1524,7 +1524,7 @@ def appendix_b_text(m):
         "Borrower and case data: Top 10 Defaulter Updates.xlsx (nine named groups) and "
         "Case_Status_November_2026_Consolidated.xlsx (Nov-26 case register); case-level milestones as at the register date.",
         "Base accounts and PFIMS: 30-Sep-2026 standalone management accounts, PFIMS-3 June-2026 cut-off, PFIMS-2 cash "
-        "movement for 1 April-30 June 2026, liability_details.xlsx and BLIL_CashFlow.xlsb.",
+        "movement for 1 April-30 June 2026, liability_details.xlsx and BLIL_CashFlow.xlsx.",
         f"Market data: {d['sources']}",
         "Conventions: plan and status figures are in BDT million; historical PFIMS and case data are presented in their "
         "original units and are not rescaled or combined with forecast tables. Standalone scope excludes subsidiaries "

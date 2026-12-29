@@ -815,7 +815,7 @@ def build(drivers=None, overrides=None, out_path=None):
         ("2  model.py", "Three-statement articulated build: build() approved convention, build_priced() funding overlay."),
         ("3  analytics.py", f"{len(n['_checks'])} integrity checks, conflict and loophole registers, {len(n['_leverage'])} leverage shocks, 3 scenarios."),
         ("4  facts.py", "Single computed table and narrative layer; no renderer holds a forecast number."),
-        ("5  Renderers", "docxbuild.py (plan) \u00b7 pptxbuild.py (deck) \u00b7 xlsxbuild.py (both workbooks)."),
+        ("5  Renderers", "docxbuild.py (plan) \u00b7 pptxbuild.py (deck) \u00b7 xlsxbuild.py (workbook)."),
         ("6  Verifier", "Cross-file tokens, workbook key cells, deck defect scan, stale-token guard; fails the build on mismatch."),
     ]
     for i, (head, body) in enumerate(steps):

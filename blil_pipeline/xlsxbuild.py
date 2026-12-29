@@ -1,12 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Build both BLIL budget workbooks from the live single-source model.
+"""Build the BLIL budget workbook from the live single-source model.
 
-Every value written to the workbooks is computed by ``facts``/``model``; no
-forecast number or narrative string is hard-coded here.  Two files are
-written from one in-memory build:
+Every value written to the workbook is computed by ``facts``/``model``; no
+forecast number or narrative string is hard-coded here.  One file is written
+from the in-memory build:
 
 * ``BLIL_Budget_2027-2031.xlsx``               (standalone working copy)
-* ``BLIL_Budget_2027-2031_Consolidated.xlsx``  (board pack copy, same numbers)
 
 The read-me and audit sheets record the scope boundary (standalone BLIL,
 subsidiary BLI Capital shown only as memo), the drivers file and the automated
@@ -327,25 +326,22 @@ def driver_fingerprint(drivers):
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
 
 
-def build(drivers=None, overrides=None, out_dir=None, main_path=None, consolidated_path=None):
+def build(drivers=None, overrides=None, out_dir=None, main_path=None):
     m, a = facts.context(drivers, overrides)
     out_dir = Path(out_dir) if out_dir else config.ROOT
     main_path = Path(main_path) if main_path else out_dir / "BLIL_Budget_2027-2031.xlsx"
-    consolidated_path = (Path(consolidated_path) if consolidated_path
-                         else out_dir / "BLIL_Budget_2027-2031_Consolidated.xlsx")
 
     written = []
-    for copy_kind, path in (("standalone", main_path), ("consolidated", consolidated_path)):
-        wb = Workbook()
-        wb.remove(wb.active)
-        _build_one(wb, m, a, copy_kind)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        wb.save(str(path))
-        written.append(str(path))
+    wb = Workbook()
+    wb.remove(wb.active)
+    _build_one(wb, m, a)
+    main_path.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(str(main_path))
+    written.append(str(main_path))
     return {"paths": written, "sheets": len(wb.sheetnames), "sheet_names": wb.sheetnames}
 
 
-def _build_one(wb, m, a, copy_kind):
+def _build_one(wb, m, a):
     n = m
     cf = m["_cf"]
     n_years = len(m["years"])
@@ -354,14 +350,11 @@ def _build_one(wb, m, a, copy_kind):
     ws, row = _new_sheet(
         wb, "Read Me", m["drivers"]["meta"]["document_title"] + " \u2014 Workbook",
         "Bay Leasing & Investment Limited (BLIL) \u00b7 FY2027\u2013FY2031 \u00b7 "
-        + ("standalone working copy" if copy_kind == "standalone" else "Board pack copy")
+        + "standalone working copy"
         + " \u00b7 generated from blil_drivers.json", tab=GOLD)
     scope_line = ("BLIL only (standalone / non-consolidated). Subsidiary BLI Capital Ltd. is excluded from "
                   "write-offs and shown as memo only. Historical PFIMS tables are retained un-rescaled and "
                   "never mixed with the 30-Sep-2026 budget base.")
-    if copy_kind == "consolidated":
-        scope_line += (" This consolidated copy is a byte-equivalent presentation of the standalone model; "
-                       "no subsidiary numbers are consolidated into the plan.")
     info = [
         ("Entity", "Bay Leasing & Investment Limited (BLIL)"),
         ("Forecast", "Five-year operating, recovery and funding plan, FY2027\u2013FY2031 (July\u2013June fiscal year)"),
@@ -375,7 +368,7 @@ def _build_one(wb, m, a, copy_kind):
         ("Single source", "blil_drivers.json \u2192 blil_pipeline/model.py \u2192 analytics.py \u2192 facts.py "
                           "\u2192 docxbuild.py / pptxbuild.py / xlsxbuild.py \u2192 verifier.py. "
                           "No renderer hard-codes a forecast number."),
-        ("Regenerate", "py -X utf8 pipeline.py regenerate   (one command rebuilds the DOCX, PPTX and both workbooks)"),
+        ("Regenerate", "py -X utf8 pipeline.py regenerate   (one command rebuilds the DOCX, PPTX and the workbook)"),
         ("Verify", "py -X utf8 pipeline.py verify   (integrity checks, cross-file tokens, workbook key cells, "
                    "stale-token guard, deck defect scan)"),
         ("Integrity", f"{len(a['checks'])} integrity checks pass; base balance-sheet difference "
@@ -846,7 +839,7 @@ def _build_one(wb, m, a, copy_kind):
         row = _text_row(ws, row, t)
     row += 1
     row = _bullets(ws, row, [
-        "py -X utf8 pipeline.py regenerate \u2014 rebuilds DOCX, PPTX and both workbooks and runs the verifier.",
+        "py -X utf8 pipeline.py regenerate \u2014 rebuilds DOCX, PPTX and the workbook and runs the verifier.",
         "py -X utf8 pipeline.py verify \u2014 re-checks deck defects, integrity, tokens, key cells and stale numbers.",
         "Every number on every sheet is computed from the same facts layer as the plan and deck; no stale figure survives.",
     ])

@@ -1,6 +1,6 @@
 # BLIL Five-Year Recovery Action Plan — Developer README
 
-This repository generates the BLIL Board pack (action plan, deck, both workbooks and the economy analysis note) from one authoritative model. The Board action plan intentionally excludes the logic, architecture and code debugging log; that log and the developer instructions are maintained here instead. The deck and workbook may still show the diagnostic registers in their own appendices.
+This repository generates the BLIL Board pack (action plan, deck, the workbook and the economy analysis note) from one authoritative model. The Board action plan intentionally excludes the logic, architecture and code debugging log; that log and the developer instructions are maintained here instead. The deck and workbook may still show the diagnostic registers in their own appendices.
 
 ## Outputs
 
@@ -9,7 +9,6 @@ This repository generates the BLIL Board pack (action plan, deck, both workbooks
 | `BLIL_Five_Year_Recovery_Action_Plan.docx` | Board action plan with 11 embedded infographics (no developer debug log section) |
 | `Budget.pptx` | Board deck |
 | `BLIL_Budget_2027-2031.xlsx` | Standalone working workbook (26 sheets) |
-| `BLIL_Budget_2027-2031_Consolidated.xlsx` | Board-pack workbook copy, same model values |
 | `BUDGET_VS_ECONOMY_ANALYSIS.md` | Empirical budget-versus-economy analysis |
 | `README.MD` | This developer guide and debugging log (generated) |
 
@@ -77,7 +76,7 @@ py -X utf8 pipeline.py tasks list
 - **Model and analytics changes.** Put calculations in `model.py`, and integrity checks, conflict/loophole logic, leverage shocks and scenarios in `analytics.py`. Every integrity check must pass before the pack is released.
 - **Scope and units.** Standalone parent/standalone scope, FY2027–FY2031, BDT million unless a table explicitly states otherwise (PFIMS/case tables keep their historical units and are never rescaled or mixed with forecast tables). Subsidiary BLI Capital is excluded from standalone write-offs and shown as memo only.
 - **Never leave stale figures.** The verifier blocks unqualified retired figures and placeholder text. Retired values may appear only in qualified register context (prior/legacy/superseded/draft) when documenting a correction.
-- **Verification gate.** Before releasing or committing, run `py -X utf8 pipeline.py verify` (or `regenerate`, which runs it automatically). It checks: all integrity checks; DOCX and PPTX section structure and speaker notes; deck defects; workbook sheets; Summary key metrics against the live model; driver fingerprint; the 12 headline tokens across DOCX, PPTX and both workbooks; stale-token guard; placeholders; the economy analysis note; this README's debug log; and that the DOCX excludes the developer debug log and all developer/application instructions.
+- **Verification gate.** Before releasing or committing, run `py -X utf8 pipeline.py verify` (or `regenerate`, which runs it automatically). It checks: all integrity checks; DOCX and PPTX section structure and speaker notes; deck defects; workbook sheets; Summary key metrics against the live model; driver fingerprint; the 12 headline tokens across DOCX, PPTX and the workbook; stale-token guard; placeholders; the economy analysis note; this README's debug log; and that the DOCX excludes the developer debug log and all developer/application instructions.
 - **Keep the debugging log live.** Record newly found defects and fixes in `blil_drivers.json` → `prior_draft_register.debug_log`, then regenerate. Do not hand-edit the log table in this README.
 - **Change control.** `blil_drivers.json` is versioned with the Board pack; the BRRC minutes record each driver change, and only the regenerated pack is tabled.
 - **Do not commit generated transient files.** `__pycache__/`, `backups/`, `*.bak-*`, `_render/` and lock files are ignored; temporary dump files are diagnostics only.
@@ -147,8 +146,8 @@ These authoritative inputs are retained in the repository root and underpin the 
 - `PFIMS_30.06.2026_update format.xlsx` — PFIMS-3/PFIMS-2 historical extracts
 - `Case_Status_November_2026_Consolidated.xlsx` — November 2026 case register
 - `Top 10 Defaulter Updates.xlsx` — nine named borrower groups (source title retained)
-- `liability_details.xlsx`, `BLIL_CashFlow.xlsb` — liability detail and cash movement
-- `etoct26.xlsx`, `cl_rpt_30.09.26.xlsx` — supporting classification / recovery extracts
+- `liability_details.xlsx`, `BLIL_CashFlow.xlsx` — liability detail and cash movement
+- `cl_rpt_30.09.26.xlsx` — supporting classification / recovery extracts
 
 ## Logic, architecture and code debugging log
 
@@ -224,7 +223,7 @@ The verifier requires these computed tokens to appear in the DOCX, PPTX and both
 
 - Integrity checks: **16/16 pass**
 - Debug log entries: **12**
-- Verification tokens required in the DOCX, PPTX and both workbooks: 2,050, 1,000, 1,500, 92.3, 1,371.5, 11.6%, 0.908x, (5,038.9), 1,429, 216, 484.9, (392.6)
+- Verification tokens required in the DOCX, PPTX and the workbook: 2,050, 1,000, 1,500, 92.3, 1,371.5, 11.6%, 0.908x, (5,038.9), 1,429, 216, 484.9, (392.6)
 
 ---
 

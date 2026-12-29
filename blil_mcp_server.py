@@ -7,7 +7,7 @@ Tools
 -----
 blil_ping            health check
 blil_list_files      list BLIL data files (name/size/mtime)
-blil_budget_overview sheet names + Summary sheet of the consolidated budget
+blil_budget_overview sheet names + Summary sheet of the budget workbook
 blil_read_sheet      read rows from any .xlsx/.xlsm/.xlsb workbook under D:/blil
 blil_recovery_latest read the newest Monthly_Recovery_* workbook
 
@@ -34,8 +34,8 @@ server = MCPServer(
     version="0.1.0",
     instructions=(
         "BLIL budget & recovery data connector. Read-only tools over the "
-        "workbooks in D:/blil: five-year budget (FY2027-FY2031, consolidated "
-        "and standalone), monthly account-wise recovery, cashflow (.xlsb), "
+        "workbooks in D:/blil: five-year budget (FY2027-FY2031), "
+        "monthly account-wise recovery, cashflow (.xlsx), "
         "loan book and case data. All file paths are resolved inside the "
         "BLIL data root; only existing files can be read."
     ),
@@ -157,11 +157,11 @@ async def blil_list_files(pattern: str = "*") -> dict[str, Any]:
 
 @server.tool()
 async def blil_budget_overview() -> dict[str, Any]:
-    """Overview of the consolidated five-year BLIL budget workbook.
+    """Overview of the five-year BLIL budget workbook.
 
     Returns every sheet name plus the first rows of the 'Summary' sheet.
     """
-    path = _resolve("BLIL_Budget_2027-2031_Consolidated.xlsx")
+    path = _resolve("BLIL_Budget_2027-2031.xlsx")
     data = _read(path, "Summary", 40)
     return data
 
@@ -171,7 +171,7 @@ async def blil_read_sheet(file: str, sheet: str = "", max_rows: int = 60) -> dic
     """Read rows from a workbook in the BLIL data root.
 
     ``file`` is a filename (or subpath) under D:/blil, e.g.
-    'BLIL_Budget_2027-2031_Consolidated.xlsx' or 'BLIL_CashFlow.xlsb'.
+    'BLIL_Budget_2027-2031.xlsx' or 'BLIL_CashFlow.xlsx'.
     ``sheet`` optional (defaults to the first sheet); ``max_rows`` capped
     at 500. Supports .xlsx/.xlsm/.xlsb.
     """

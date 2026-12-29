@@ -39,8 +39,7 @@ def render(m, a):
     A("**Subject:** Bay Leasing & Investment Limited (BLIL), parent/standalone, five-year operating budget "
       "FY2027\u2013FY2031 measured against the Bangladesh macro and banking-market backdrop.  ")
     A("**Sources:** `blil_drivers.json` \u2192 `blil_pipeline/model.py` \u2192 `facts.py` \u2192 the regenerated "
-      "`BLIL_Five_Year_Recovery_Action_Plan.docx`, `Budget.pptx`, `BLIL_Budget_2027-2031.xlsx` and "
-      "`BLIL_Budget_2027-2031_Consolidated.xlsx`; Bangladesh Bank Monthly Economic Trends (October 2026, data to "
+      "`BLIL_Five_Year_Recovery_Action_Plan.docx`, `Budget.pptx` and `BLIL_Budget_2027-2031.xlsx`; Bangladesh Bank Monthly Economic Trends (October 2026, data to "
       "August 2026); ADB Asian Development Outlook (September 2026).  ")
     A("**Units:** BDT million unless stated. FY = July\u2013June.  ")
     A("**Basis:** generated programmatically from the live model; every figure below is the same value used in the "
@@ -255,7 +254,7 @@ def render(m, a):
     A("---")
     A("")
     A("*Generated from blil_drivers.json by `blil_pipeline/analysisdoc.py`; the same computed values are reproduced "
-      "in the Action Plan, the Board deck and both workbooks and are checked by `pipeline.py verify`.*")
+      "in the Action Plan, the Board deck and the workbook and are checked by `pipeline.py verify`.*")
     A("")
     return "\n".join(L)
 

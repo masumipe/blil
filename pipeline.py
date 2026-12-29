@@ -5,7 +5,7 @@ Usage:
   py pipeline.py <command> [options]
 
 Commands:
-  regenerate  rebuild DOCX, PPTX, both workbooks, the analysis note and
+  regenerate  rebuild DOCX, PPTX, the workbook, the analysis note and
               README.MD from blil_drivers.json, then run the verifier
               (--set path=value repeatable, --skip-verify)
   verify      cross-file verification; exits 1 on any failure
@@ -200,7 +200,7 @@ def _backup_outputs():
     """Copy the current Board outputs and drivers into backups/<timestamp>/."""
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     dest = config.BACKUP_DIR / stamp
-    files = [config.PLAN, config.DECK, config.WORKBOOK_MAIN, config.WORKBOOK,
+    files = [config.PLAN, config.DECK, config.WORKBOOK_MAIN,
              config.ANALYSIS, config.README, config.DRIVERS]
     saved = []
     for src in files:
@@ -264,7 +264,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("regenerate",
-                       help="rebuild DOCX, PPTX, both workbooks and analysis note")
+                       help="rebuild DOCX, PPTX, the workbook and analysis note")
     p.add_argument("--set", action="append", default=[], metavar="PATH=VALUE",
                    help="driver override, e.g. disbursement.total=800,1500,1700,2000,2300 "
                         "(persisted to blil_drivers.json)")
