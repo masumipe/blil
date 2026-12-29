@@ -1,0 +1,1 @@
+D:\blil\.venv\Scripts\python.exe D:\blil\hermes_chat\app.py
