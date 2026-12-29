@@ -78,14 +78,14 @@
   },
   "npl": {
     "cash_recovery": [
-      708.745212,
+      784.945212,
       892.490424,
       467.490424,
       467.490424,
       217.490424
     ],
     "waiver": [
-      611.903365,
+      945.74954948,
       250.0,
       200.0,
       200.0,
@@ -803,6 +803,7 @@
     "source": "Portfolio 30.10.2026.xls Suspense column (261 accounts, as at 30-Oct-2026)",
     "rule": "recovery < outstanding - suspense: reverse income to retained earnings, no current-year P&L impact; recovery > outstanding - suspense: (recovery + suspense - outstanding) to income, suspense cleared to extent recognised",
     "sanction_note": "Rahimafrooz rescheduling sanction letters (Feb-2026): 50%% of interest suspense for accounts 2399/2467/102-201-00122 kept in interest-free blocked account; the other 50%% (Tk 54.763870m) removed from suspense. Waiver of blocked interest Tk 172.224617m recognised in FY2027 on rescheduling.",
-    "cb_sanction_note": "C&B Corporation A/c #3004 Board settlement memo (21-Dec-2026): Tk 189.678748m total waiver (unapplied interest 72.28m + penal interest 5.09m + suspense 112.30m) recognised FY2027; settlement installments Tk 400m over Jan-Dec 2027 (FY2027: 75m, FY2028: 325m), no interest charged during settlement period; suspense reduced by Tk 112.303324m waived."
+    "cb_sanction_note": "C&B Corporation A/c #3004 Board settlement memo (21-Dec-2026): Tk 189.678748m total waiver (unapplied interest 72.28m + penal interest 5.09m + suspense 112.30m) recognised FY2027; settlement installments Tk 400m over Jan-Dec 2027 (FY2027: 75m, FY2028: 325m), no interest charged during settlement period; suspense reduced by Tk 112.303324m waived.",
+    "rr_sanction_note": "R.R. Developer Company Ltd / R.R. Properties Board Memorandum (235th Meeting, 23-Dec-2026), Loan A/C Nos. 1818, 2145, 1755 & 1870 (disbursed Tk 117.50m): settlement at Tk 76.20m under FI Act 2023 / FCRPD Circular 04 dated Jul-16-2026; Tk 10m paid by Dec 31, 2026 and balance Tk 66.20m by Jun 30, 2027 (all FY2027); no interest charged within Jun 30, 2027; waiver of Tk 333.84618448m (interest suspense + accrued + penal interest) recognised FY2027, to be reinstated if settlement fails; no explicit suspense split given in memo, so opening suspense not reduced."
   }
 }
