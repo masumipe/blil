@@ -20,12 +20,31 @@
 TO BE DONE
 1. PROVIDE AN APPROPRIATE LOAN AND DEPOSIT DATABASE
 2. DEFINE PRINCIPAL, INTEREST, ACCRUED INTEREST, APPLIED INTEREST, SUSPENSE, PROVISION, INCOME, COST OF FUND, COST OF DEPOSIT
-add system_map.py which shall store the application workflow structure and functions definition and function location so that whenever any agent need to modify the application it shall not have to read the entire codebase. there shall be a process to direct the agent to read the system_map.py whenever start working on any change and after change done it shall modify the system_map.py to reflect the changes for the futute changes. there shall also be a README.md which shall have the detailed tutorial of the application and feature. whenever any feature chages, the agent shall update README.md
-the main purpose of this application:
-1. Monitor Budget Implementation and report the variance along with the suggestion
-2. Monitor Recovery Action Plan Implementation and report and suggest to improve and implement
-3. Schedule Any task by user and generate alert and reminder to carry out those tasks	
-refactor the application to implement the above. after finishing the task git push to remote
+FOR STANDARD AND SMA ACCOUNTS
 
+After finishing the work remove cl_rpt_30.09.26 (Copy).xlsx and push to remote git then  DEFINE THE TERMS FOR ACCOUNT WISE RECOVERY
+FROM Portfolio 30.10.2026.xls
+PRINCIPAL->Principal	
+INTEREST UPTO 30 NOV 2025->Interest				
+TERM->Term	
+INSTALLMENT_SIZE->Rental Size
+INSTALLMENT_TYPE->Pay Fr.
+NO_OF_INSTALLMENT->Rental Count
+INSTALLMENT_DUE->Due Rental
+INSTALLMENT_PAID->Paid Rental
+OVERDUE_AMOUNT->OD Rental
+CURRENT_BALANCE->Current Balance
+INTEREST_RATE->Rate
+FROM cl_rpt_30.09.26.xlsx
+SUSPENSE->UNDER Cumulative Interest Suspense as of 30.09.2026 HEADER   Total SUBHEADER COLUMN 
+CLASSIFICATION ->Classification Status  
+FOR STANDARD AND SMA ACCOUNTS
+2027 TO 2031 ACCOUNT WISE RECOVER SHALL BE REVISED AS FOLLOWS WITH THE TERMS MENTIONED ABOVE
+INTEREST SHALL BE CALCULATED ON THE BASIS OF CURRENT_BALANCE. 
+RECOVERY AND INTEREST SHALL BE POSTED AS PER INSTALLMENT_TYPE (MONTHLY/QUARTERLY)
+CURRENT_BALANCE SHALL BE REDUCED AFTER EVERY RECOVERY.
+CALCULATION OF INTEREST(MONTHLY) =CURRENT_BALANCE*INTEREST_RATE/1200 
+CALCULATION OF INTEREST(QUARTERLY) =CURRENT_BALANCE*INTEREST_RATE/400 
+UPDATE ACCOUNT WISE RECOVERY AS PER THE CALCULATION AND PUSH TO REMOVE
 
 
