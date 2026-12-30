@@ -3,13 +3,16 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DECK = ROOT / "Budget.pptx"
-PLAN = ROOT / "BLIL_Five_Year_Recovery_Action_Plan.docx"
-WORKBOOK_MAIN = ROOT / "BLIL_Budget_2027-2031.xlsx"
+GEN_OUT = ROOT / "Generated_Outputs"
+DECK = GEN_OUT / "Budget.pptx"
+PLAN = GEN_OUT / "BLIL_Five_Year_Recovery_Action_Plan.docx"
+WORKBOOK_MAIN = GEN_OUT / "BLIL_Budget_2027-2031.xlsx"
 DRIVERS = ROOT / "blil_drivers.json"
 BACKUP_DIR = ROOT / "backups"
-ANALYSIS = ROOT / "BUDGET_VS_ECONOMY_ANALYSIS.md"
-README = ROOT / "README.MD"
+ANALYSIS = GEN_OUT / "BUDGET_VS_ECONOMY_ANALYSIS.md"
+README = GEN_OUT / "README.MD"
+# Standalone analysis report output folder (MCP-sourced economy / bank / NBFC report)
+REPORT_DIR = GEN_OUT
 
 # Retired borrower-count wording blocked by the deck defect scan.
 STALE_WORDING = (

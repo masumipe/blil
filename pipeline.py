@@ -191,7 +191,9 @@ def cmd_tasks(args):
 
 def cmd_verify(args):
     from blil_pipeline import verifier
-    res = verifier.verify(verbose=True)
+    import blil_db
+    drv = blil_db.load_drivers_from_db(blil_db.DEFAULT_DB)
+    res = verifier.verify(verbose=True, drivers=drv)
     if not res["ok"]:
         sys.exit(1)
 
@@ -212,17 +214,26 @@ def _backup_outputs():
 
 
 def cmd_regenerate(args):
-    from blil_pipeline import analysisdoc, docxbuild, drivers, facts
+    from blil_pipeline import analysisdoc, docxbuild, facts
     from blil_pipeline import pptxbuild, readmedoc, verifier, xlsxbuild
+    import blil_db
 
     backup_dir, saved = _backup_outputs()
     if saved:
         print(f"backup: {backup_dir} ({len(saved)} files)")
 
-    drv = drivers.load_drivers(config.DRIVERS)
+    # Step 1: import input files (DEPOSIT.xls, etc.) into SQL — inputs come from
+    # Input_Files/ and are updated periodically; calculations are SQL-driven.
+    imp = blil_db.import_input_files(blil_db.DEFAULT_DB)
+    for table, count in imp.items():
+        print(f"imported {table}: {count} rows")
+
+    # Step 2: load drivers from SQL (not from blil_drivers.json). All model
+    # inputs now come from the database.
+    drv = blil_db.load_drivers_from_db(blil_db.DEFAULT_DB)
     if args.set:
-        drv = drivers.apply_overrides(drv, args.set)
-        drivers.save_drivers(drv, config.DRIVERS)
+        from blil_pipeline import drivers as drv_mod
+        drv = drv_mod.apply_overrides(drv, args.set)
         print("drivers updated: " + "; ".join(args.set))
 
     m, a = facts.context(drv)

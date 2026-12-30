@@ -78,18 +78,18 @@
   },
   "npl": {
     "cash_recovery": [
-      1010.445212,
-      892.490424,
-      467.490424,
-      467.490424,
-      403.490424
+      880.8258,
+      466.2351,
+      258.2225,
+      258.2225,
+      186.4941
     ],
     "waiver": [
-      1381.78192655,
-      250.0,
-      200.0,
-      200.0,
-      219.15877170
+      335.4934,
+      3.5938,
+      0.0,
+      0.0,
+      24.8315
     ],
     "write_off": [
       300.0,
@@ -108,15 +108,17 @@
     "write_off_names": [
       "Mahbub Spinning Ltd."
     ],
-    "write_off_memo": "BLI Capital Ltd. is a subsidiary and sits outside the standalone loan book (memo only)."
+    "write_off_memo": "BLI Capital Ltd. is a subsidiary and sits outside the standalone loan book (memo only).",
+    "cash_recovery_source": "computed from account-wise cash flow - see blil_pipeline/npl_cashflow.py (named Top-10 commitments per year + pro-rata other/residual phasing)",
+    "waiver_source": "computed from account-wise cash flow - see blil_pipeline/npl_cashflow.py (Top-10 outstanding minus recovery, recognised at final scheduled recovery year)"
   },
   "funding": {
     "public_deposit_collection": [
-      500.0,
-      750.0,
-      1000.0,
-      1250.0,
-      1450.0
+      578.8,
+      708.0,
+      832.0,
+      942.0,
+      1006.0
     ],
     "public_deposit_encashment": [
       367.0,
@@ -168,11 +170,11 @@
       0.135
     ],
     "cost_of_funds": [
-      0.125,
-      0.12,
-      0.115,
-      0.115,
-      0.115
+      0.1075,
+      0.105,
+      0.1025,
+      0.1,
+      0.0975
     ],
     "scheme_yield": 0.0,
     "treasury_yield": 0.07,
@@ -209,7 +211,7 @@
       "outstanding": 559.3,
       "npl_share": 0.0809,
       "pipeline": 150.0,
-      "status": "Multiple Artha Rin (1596-1601/23) & NI Act (671-691/24); charge hearings Dec-26; warrants Sep-26",
+      "status": "Multiple Artha Rin (1596-1601/23) & NI Act (671-691/24, 1498/24, 1499/24); charge hearings; warrants",
       "action": "Negotiation; client depositing Tk 6m/month; balance waiver under discussion"
     },
     {
@@ -217,7 +219,7 @@
       "outstanding": 481.9,
       "npl_share": 0.0697,
       "pipeline": 480.0,
-      "status": "NI Act 1723/23 witness 25.11.26; Artha Rin 630/2026 written statement 24.11.26; willful defaulter",
+      "status": "NI Act 1723/23 charge hearing; Artha Rin 630/2026 S/R; Session 2711/20 withdraw; NI Act 927/25 W/A",
       "action": "Tk 480m payable in 8 years by EMI after waiver of interest and charges"
     },
     {
@@ -225,7 +227,7 @@
       "outstanding": 292.9,
       "npl_share": 0.0424,
       "pipeline": 155.0,
-      "status": "NI Act 826/24; warrants transferred Sep-26; SR 15.09.26; Artha Rin 19/2026 expert hearing 14.09.26",
+      "status": "NI Act 826/24 witness; NI Act 1869/1870/886/25/2362/25/2513/25 warrants & SR; Artha Rin 19/2026 SR",
       "action": "Tk 155m payable within 12 months - flagged slippage risk"
     },
     {
@@ -233,7 +235,7 @@
       "outstanding": 222.3,
       "npl_share": 0.0322,
       "pipeline": 200.0,
-      "status": "Safai witness 31.01.27; judgment 25.11.26; charge hearings Jan-27; trials Jan-Feb-27; two session court transfers",
+      "status": "Safai witness transfer; NI Act transfers to session court (CR 2253/2254/634/633/CR 1049/1050/24); Artha Rin 1584/2025 W/S",
       "action": "Tk 15m in 2027; Tk 185m in 2028"
     },
     {
@@ -249,7 +251,7 @@
       "outstanding": 184.3,
       "npl_share": 0.0267,
       "pipeline": 0.0,
-      "status": "Stay 16.09.25; judgments 13.09.26 & 30.11.26; Artha Rin 1241 for report 02.08.26",
+      "status": "CR 132/2018 stay; CR 676/2018 judgment; CR 995/2018 W/A; Artha Rin 1241/2024 for report",
       "action": "Write-off candidate; recovery handled by separate write-off unit"
     },
     {
@@ -257,7 +259,7 @@
       "outstanding": 164.7,
       "npl_share": 0.0238,
       "pipeline": 0.0,
-      "status": "Money Loan Court, Penal Code, NI Act (20+ cases); cross-exams 29.10.26 & 01.12.26",
+      "status": "CR 997/2018 & Session 257/2021 cross-exams; Artha Rin 1977/2022 judgment passed; 2nd Artha Rin Execution 1166/2025 SR",
       "action": "Litigation track; execution after judgment"
     },
     {
@@ -265,7 +267,7 @@
       "outstanding": 155.6,
       "npl_share": 0.0225,
       "pipeline": 0.0,
-      "status": "NI Act 1610/24 transferred (W.P & A); warrant 09.09.26; Artha Rin 06/26 ex-parte hearing 12.10.26",
+      "status": "NI Act 1610/24 W.P & A; NI Act CR 1688/2025 warrant; Artha Rin 06/2026 SR",
       "action": "Litigation track; warrant execution monitoring"
     },
     {
@@ -273,7 +275,7 @@
       "outstanding": 326.2,
       "npl_share": 0.0472,
       "pipeline": 370.0,
-      "status": "NI Act 410 warrant 09.09.26; Artha Rin 1585/25 written statement 17.09.26",
+      "status": "NI Act 410 warrant; Artha Rin 1585/25 W/S; NI Act CR 916/26 & 921/26 S/R",
       "action": "Tk 370m by June 2027 via sale of mortgaged asset; waiver of balance under discussion"
     }
   ],
@@ -805,6 +807,6 @@
     "sanction_note": "Rahimafrooz rescheduling sanction letters (Feb-2026): 50%% of interest suspense for accounts 2399/2467/102-201-00122 kept in interest-free blocked account; the other 50%% (Tk 54.763870m) removed from suspense. Waiver of blocked interest Tk 172.224617m recognised in FY2027 on rescheduling.",
     "cb_sanction_note": "C&B Corporation A/c #3004 Board settlement memo (21-Dec-2026): Tk 189.678748m total waiver (unapplied interest 72.28m + penal interest 5.09m + suspense 112.30m) recognised FY2027; settlement installments Tk 400m over Jan-Dec 2027 (FY2027: 75m, FY2028: 325m), no interest charged during settlement period; suspense reduced by Tk 112.303324m waived.",
     "rr_sanction_note": "R.R. Developer Company Ltd / R.R. Properties Board Memorandum (235th Meeting, 23-Dec-2026), Loan A/C Nos. 1818, 2145, 1755 & 1870 (disbursed Tk 117.50m): settlement at Tk 76.20m under FI Act 2023 / FCRPD Circular 04 dated Jul-16-2026; Tk 10m paid by Dec 31, 2026 and balance Tk 66.20m by Jun 30, 2027 (all FY2027); no interest charged within Jun 30, 2027; waiver of Tk 333.84618448m (interest suspense + accrued + penal interest) recognised FY2027, to be reinstated if settlement fails; no explicit suspense split given in memo, so opening suspense not reduced.",
-    "settlement_sanction_note": "Data_Top 20 Exposures_2026.xlsx sheet 31.10.2026 (Settlement Remark): group settlement distributed equally across each group's loan accounts; recovery = proposed receipts (FY2027/FY2031), waiver = outstanding − recovery recognised when each group's balance is actually waived (settlement agreed 31-Oct-2026); opening suspense NOT reduced (no explicit per-account suspense split in remarks; dynamic suspense rule clears suspense as recovery is applied). Green Enterprise: Tk 150.0m by end-2027 (FY2027), outstanding Tk 295.41808081m, waiver Tk 145.41808081m (4 accts, Tk 37.5m each FY2027). Shahin Sultana China: Tk 30.0m in 2027 (3x Tk 10m Apr/Aug/Nov) + Tk 120.0m in 2031 (12x Tk 10m every 2nd month), outstanding Tk 218.10117892m, waiver Tk 68.10117892m (10 accts; waiver recognised FY2031 on final 2031 payment). Padma Group: Tk 35.0m by Mar-2027 (FY2027), outstanding Tk 325.61429626m, waiver Tk 290.61429626m (4 accts, Tk 8.75m each FY2027). Anisur Rahman Group: Tk 10.5m in 2027 (3x Tk 3.5m Apr/Aug/Nov) + Tk 66.0m in 2031 (12 tranches every 2nd month), outstanding Tk 127.55759278m, waiver Tk 51.05759278m (4 accts; waiver recognised FY2031 on final 2031 payment). Drivers added: cash_recovery FY2027 +Tk 225.5m, FY2031 +Tk 186.0m; waiver FY2027 +Tk 436.03237707m (Green+Padma), FY2031 +Tk 119.15877170m (Shahin+Anisur); total waiver Tk 555.19114877m. NOTE: full-balance waiver releases provision 1:1 (model.py:238); FY2027 waiver Tk 436.0m breaches the 0.90x coverage floor (min cover 0.739x in FY2029) — requires recapitalisation or reduced waiver; is a genuine settlement consequence, not a driver error."
+    "settlement_sanction_note": "Data_Top 20 Exposures_2026.xlsx sheet 31.10.2026 (Settlement Remark): group settlement distributed equally across each group's loan accounts; recovery = proposed receipts (FY2027/FY2031), waiver = outstanding \u2212 recovery recognised when each group's balance is actually waived (settlement agreed 31-Oct-2026); opening suspense NOT reduced (no explicit per-account suspense split in remarks; dynamic suspense rule clears suspense as recovery is applied). Green Enterprise: Tk 150.0m by end-2027 (FY2027), outstanding Tk 295.41808081m, waiver Tk 145.41808081m (4 accts, Tk 37.5m each FY2027). Shahin Sultana China: Tk 30.0m in 2027 (3x Tk 10m Apr/Aug/Nov) + Tk 120.0m in 2031 (12x Tk 10m every 2nd month), outstanding Tk 218.10117892m, waiver Tk 68.10117892m (10 accts; waiver recognised FY2031 on final 2031 payment). Padma Group: Tk 35.0m by Mar-2027 (FY2027), outstanding Tk 325.61429626m, waiver Tk 290.61429626m (4 accts, Tk 8.75m each FY2027). Anisur Rahman Group: Tk 10.5m in 2027 (3x Tk 3.5m Apr/Aug/Nov) + Tk 66.0m in 2031 (12 tranches every 2nd month), outstanding Tk 127.55759278m, waiver Tk 51.05759278m (4 accts; waiver recognised FY2031 on final 2031 payment). Drivers added: cash_recovery FY2027 +Tk 225.5m, FY2031 +Tk 186.0m; waiver FY2027 +Tk 436.03237707m (Green+Padma), FY2031 +Tk 119.15877170m (Shahin+Anisur); total waiver Tk 555.19114877m. NOTE: full-balance waiver releases provision 1:1 (model.py:238); FY2027 waiver Tk 436.0m breaches the 0.90x coverage floor (min cover 0.739x in FY2029) \u2014 requires recapitalisation or reduced waiver; is a genuine settlement consequence, not a driver error."
   }
 }

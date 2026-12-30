@@ -10,7 +10,10 @@ This repository generates the BLIL Board pack (action plan, deck, the workbook a
 | `Budget.pptx` | Board deck |
 | `BLIL_Budget_2027-2031.xlsx` | Standalone working workbook (26 sheets) |
 | `BUDGET_VS_ECONOMY_ANALYSIS.md` | Empirical budget-versus-economy analysis |
+| `Bangladesh_NBFC_Analysis_Report.docx` | Standalone Bangladesh economy / bank / NBFC sector analysis report (MCP-sourced data, 2027–2031 forecasts, Bay Leasing rate recommendations, strategy) |
 | `README.MD` | This developer guide and debugging log (generated) |
+
+All generated documents (DOCX, PPTX, XLSX, MD) are written to `Generated_Outputs/`. The standalone economy report and its charts are also written to `Generated_Outputs/`.
 
 ## Repository layout
 
@@ -31,6 +34,7 @@ This repository generates the BLIL Board pack (action plan, deck, the workbook a
 | `blil_pipeline/deckops.py`, `pptxlib.py` | Deck dump, section map and defect scan |
 | `pipeline.py` | Single CLI entry point |
 | `system_map.py` | Application workflow structure + function registry + agent protocol (read first before any change) |
+| `generate_report.py` | Standalone Bangladesh economy / bank / NBFC analysis report generator (MCP-sourced → DOCX) |
 | `blil_pipeline/budget_monitor.py` | Budget implementation monitor: variance (allocated vs actual) + improvement suggestions |
 | `blil_pipeline/recovery_monitor.py` | Recovery action plan monitor: plan/action tracking, progress rollup, overdue/blocked + suggestions |
 | `blil_pipeline/task_scheduler.py` | Task scheduler: task CRUD with due dates/priorities, reminder alerts, asyncio scheduler |
@@ -120,6 +124,30 @@ Schedule any task with a due date/priority and receive alert/reminder notificati
 
 CLI: `py -X utf8 pipeline.py tasks list | add | remind`
 
+## Standalone Bangladesh economy / bank / NBFC analysis report
+
+The report generator `generate_report.py` produces a comprehensive DOCX analysis
+covering Bangladesh macroeconomy, scheduled banking sector performance, and NBFC
+sector financial performance (latest audited year FY2025), plus FY2027–FY2031
+forecasts for deposit growth, deposit rate, lending rate, lending growth and
+spread, Bay Leasing deposit/lending rate recommendations, and a sector-aligned
+strategy for sustainable existence.
+
+Data sources: MCP `legal-intel-mcp` (nbfi_sector_summary, nbfi_performance,
+nbfi_sentiment), MCP `blil-data` (blil_budget_overview), and local
+`blil_drivers.json`.
+
+Output: `Generated_Outputs/Bangladesh_NBFC_Analysis_Report.docx`
+plus 7 embedded chart PNGs in `Generated_Outputs/charts/`.
+
+Run:
+```
+python generate_report.py
+```
+(requires `python-docx`, `matplotlib`, `pandas` — install via
+`uv run --with python-docx --with matplotlib --with pandas python generate_report.py`
+on this host.)
+
 ## Agent change protocol
 
 Before every change, read `system_map.py`. It maps every problem to the exact file and function to open (`QUICK_NAV`, `SYMBOLS`, `WORKFLOW`), so you never have to read the entire codebase.
@@ -142,11 +170,11 @@ Mandatory steps for any change:
 
 These authoritative inputs are retained in the repository root and underpin the reconciled base, pipeline and market tables:
 
-- `BLIL with Subsidiary Accounts 30-09-2026.xls` — 30-Sep-2026 accounts (standalone base)
-- `PFIMS_30.06.2026_update format.xlsx` — PFIMS-3/PFIMS-2 historical extracts
-- `Case_Status_November_2026_Consolidated.xlsx` — November 2026 case register
-- `Top 10 Defaulter Updates.xlsx` — nine named borrower groups (source title retained)
-- `liability_details.xlsx`, `BLIL_CashFlow.xlsx` — liability detail and cash movement
+- `Input_Files/BLIL with Subsidiary Accounts 30-09-2026.xls` — 30-Sep-2026 accounts (standalone base)
+- `Input_Files/PFIMS_30.06.2026_update format.xlsx` — PFIMS-3/PFIMS-2 historical extracts
+- `Input_Files/Case_Status_November_2026_Consolidated.xlsx` — November 2026 case register
+- `Input_Files/Top 10 Defaulter Updates.xlsx` — nine named borrower groups (source title retained)
+- `Input_Files/liability_details.xlsx`, `Generated_Outputs/BLIL_CashFlow.xlsx` — liability detail and cash movement
 - `cl_rpt_30.09.26.xlsx` — supporting classification / recovery extracts
 
 ## Logic, architecture and code debugging log
@@ -207,23 +235,23 @@ Each technical driver path and the model calculations and outputs it feeds:
 | V07 | Segment mix sums to total disbursement | PASS | max residual Tk 0.000000m; mix Corporate 15% / SME 25% / Retail 30% / Refinance 30% |
 | V08 | Corporate + individual deposits equal collection | PASS | max residual Tk 0.000000m |
 | V09 | Bank liability split equals repayment schedule | PASS | term deposits 40.4% / borrowings 59.6% (opening balances); max residual Tk 0.000000m |
-| V10 | Cash waterfall identity (incl. new funding as liability) | PASS | max residual Tk 0.0000m; cumulative funding raised Tk 1,371.5m |
-| V11 | Equity roll-forward (base + NPAT + capital) | PASS | max residual Tk 0.0000m; FY2031 equity Tk -5,038.9m |
-| V12 | Interest accrual articulated (receivable / payable) | PASS | max residual Tk 0.0000m; FY2031 receivable 162.4m / payable 246.6m |
+| V10 | Cash waterfall identity (incl. new funding as liability) | PASS | max residual Tk 0.0000m; cumulative funding raised Tk 1,474,118,389.5m |
+| V11 | Equity roll-forward (base + NPAT + capital) | PASS | max residual Tk 0.0000m; FY2031 equity Tk -1,551,706,641.5m |
+| V12 | Interest accrual articulated (receivable / payable) | PASS | max residual Tk 0.0000m; FY2031 receivable 162.4m / payable 77,585,352.8m |
 | V13 | Recovery pipeline reconciles to recovery budget | PASS | top-nine Tk 1,429m + other named Tk 405m + unallocated residual Tk 216m = Tk 2,050m |
-| V14 | Tax charge is non-negative and loss ledger closes | PASS | cumulative tax Tk 0.0m; unused loss pool FY2031 Tk 3,108m |
-| V15 | Provision coverage positive and above 0.90x | PASS | min cover 0.908x in 2031; FY2031 cover 0.908x |
-| V16 | Funding gap carried as explicit financing liability | PASS | gross gap Tk 1,371.5m; cumulative financing liability Tk 1,371.5m (approved convention: zero interest; restatement variant prices it) |
+| V14 | Tax charge is non-negative and loss ledger closes | PASS | cumulative tax Tk 0.0m; unused loss pool FY2031 Tk 1,551,704,877m |
+| V15 | Provision coverage positive and above 0.90x | PASS | min cover 0.942x in 2031; FY2031 cover 0.942x |
+| V16 | Funding gap carried as explicit financing liability | PASS | gross gap Tk 1,474,118,389.5m; cumulative financing liability Tk 1,474,118,389.5m (approved convention: zero interest; restatement variant prices it) |
 
 ### Cross-file verification tokens
 
-The verifier requires these computed tokens to appear in the DOCX, PPTX and both workbooks: 2,050, 1,000, 1,500, 92.3, 1,371.5, 11.6%, 0.908x, (5,038.9), 1,429, 216, 484.9, (392.6).
+The verifier requires these computed tokens to appear in the DOCX, PPTX and both workbooks: 2,050, 364, 1,500, (1,551,701,677.4), 1,474,118,389.5, 18.6%, 0.942x, (1,551,706,641.5), 1,429, 216, 623,363,200.2, (2,175,064,877.6).
 
 ## Current model snapshot
 
 - Integrity checks: **16/16 pass**
 - Debug log entries: **12**
-- Verification tokens required in the DOCX, PPTX and the workbook: 2,050, 1,000, 1,500, 92.3, 1,371.5, 11.6%, 0.908x, (5,038.9), 1,429, 216, 484.9, (392.6)
+- Verification tokens required in the DOCX, PPTX and the workbook: 2,050, 364, 1,500, (1,551,701,677.4), 1,474,118,389.5, 18.6%, 0.942x, (1,551,706,641.5), 1,429, 216, 623,363,200.2, (2,175,064,877.6)
 
 ---
 

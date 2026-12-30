@@ -70,6 +70,10 @@ QUICK_NAV = {
     "Economy analysis note": [
         "blil_pipeline/analysisdoc.py — budget-versus-economy analysis",
     ],
+    "Bangladesh economy / bank / NBFC analysis report (MCP-sourced)": [
+        "generate_report.py — standalone DOCX report generator (legal-intel-mcp + blil-data + blil_drivers.json)",
+        "D:\\blil\\Generated_Outputs\\Bangladesh_NBFC_Analysis_Report.docx — output in Generated_Outputs/",
+    ],
     "Developer README renderer": [
         "blil_pipeline/readmedoc.py — this README generator",
     ],
@@ -97,6 +101,7 @@ FILES = {
     "blil_pipeline/xlsxbuild.py": "Budget workbook renderer (single standalone workbook).",
     "blil_pipeline/analysisdoc.py": "Budget-versus-economy analysis note (BUDGET_VS_ECONOMY_ANALYSIS.md).",
     "blil_pipeline/readmedoc.py": "Developer README renderer.",
+    "generate_report.py": "Standalone Bangladesh economy / bank / NBFC analysis report generator (MCP-sourced data → DOCX with charts, tables, infographics).",
     "blil_pipeline/verifier.py": "Cross-file verification suite (integrity, tokens, stale placeholders, driver fingerprint).",
     # --- monitoring domain (new) ---
     "blil_pipeline/budget_monitor.py": "Budget implementation monitor: variance (allocated vs actual) + improvement suggestions.",
@@ -115,6 +120,8 @@ ARCHITECTURE = {
     "Analytics": "blil_pipeline/analytics.py — integrity, conflicts, loopholes, leverage, scenarios.",
     "Facts (computed layer)": "blil_pipeline/facts.py — single computed table + narrative layer.",
     "Renderers": "blil_pipeline/docxbuild.py, pptxbuild.py, xlsxbuild.py, analysisdoc.py, readmedoc.py — layout-only consumers of facts.context().",
+    "Economy report generator": "generate_report.py — standalone DOCX report (MCP legal-intel-mcp + blil-data + blil_drivers.json), output to Generated_Outputs/.",
+    "Output routing": "blil_pipeline/config.py — all generated documents (DOCX, PPTX, XLSX, MD, README) route to Generated_Outputs/; standalone economy report and charts also go to Generated_Outputs/.",
     "Verification": "blil_pipeline/verifier.py — cross-file consistency + verifier, deckops.py — deck dump/defects.",
     "Monitoring domain": "blil_pipeline/budget_monitor.py (variance + suggestions), "
                          "blil_pipeline/recovery_monitor.py (plan/action tracking + suggestions), "
@@ -143,6 +150,7 @@ SYMBOLS = {
     "build (workbooks)": "blil_pipeline/xlsxbuild.py.",
     "write (analysis note)": "blil_pipeline/analysisdoc.py.",
     "write (README)": "blil_pipeline/readmedoc.py.",
+    "generate_report (DOCX economy/bank/NBFC report)": "generate_report.py — builds Bangladesh_NBFC_Analysis_Report.docx with 6 charts and 21 tables.",
     # verification
     "verify": "blil_pipeline/verifier.py.",
     "dump_deck / section_map / scan_defects": "blil_pipeline/deckops.py.",
@@ -224,6 +232,8 @@ _EXPECTED_FILES = tuple(k for k in FILES if not k.endswith("/")) + (
 _EXPECTED_DIRS = (
     "blil_pipeline",
     "backups",
+    "Generated_Outputs",
+    "financial/bangladesh-economy",
 )
 _FORBIDDEN_DIRS = {
     "app": "Single entry point is pipeline.py; do not add a parallel app package.",

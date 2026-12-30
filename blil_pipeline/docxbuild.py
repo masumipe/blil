@@ -377,7 +377,7 @@ def kv_block(doc, rows, col_widths=(1.7, 5.3)):
 
 def build(drivers=None, overrides=None, out_path=None):
     m, a = facts.context(drivers, overrides)
-    out_path = Path(out_path) if out_path else config.ROOT / "BLIL_Five_Year_Recovery_Action_Plan.docx"
+    out_path = Path(out_path) if out_path else config.PLAN
     doc = Document()
     _style_doc(doc)
     _add_header_footer(doc, m["drivers"]["meta"]["document_title"])

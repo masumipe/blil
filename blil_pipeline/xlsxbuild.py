@@ -328,7 +328,7 @@ def driver_fingerprint(drivers):
 
 def build(drivers=None, overrides=None, out_dir=None, main_path=None):
     m, a = facts.context(drivers, overrides)
-    out_dir = Path(out_dir) if out_dir else config.ROOT
+    out_dir = Path(out_dir) if out_dir else config.ROOT / "Generated_Outputs"
     main_path = Path(main_path) if main_path else out_dir / "BLIL_Budget_2027-2031.xlsx"
 
     written = []

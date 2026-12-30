@@ -36,8 +36,8 @@ server = MCPServer(
         "BLIL budget & recovery data connector. Read-only tools over the "
         "workbooks in D:/blil: five-year budget (FY2027-FY2031), "
         "monthly account-wise recovery, cashflow (.xlsx), "
-        "loan book and case data. All file paths are resolved inside the "
-        "BLIL data root; only existing files can be read."
+        "loan book and case data. Input files live under Input_Files/ and generated outputs under "
+        "Generated_Outputs/. All file paths are resolved inside the BLIL data root; only existing files can be read."
     ),
 )
 
@@ -161,7 +161,7 @@ async def blil_budget_overview() -> dict[str, Any]:
 
     Returns every sheet name plus the first rows of the 'Summary' sheet.
     """
-    path = _resolve("BLIL_Budget_2027-2031.xlsx")
+    path = _resolve("Generated_Outputs/BLIL_Budget_2027-2031.xlsx")
     data = _read(path, "Summary", 40)
     return data
 
@@ -171,7 +171,7 @@ async def blil_read_sheet(file: str, sheet: str = "", max_rows: int = 60) -> dic
     """Read rows from a workbook in the BLIL data root.
 
     ``file`` is a filename (or subpath) under D:/blil, e.g.
-    'BLIL_Budget_2027-2031.xlsx' or 'BLIL_CashFlow.xlsx'.
+    'BLIL_Budget_2027-2031.xlsx' or 'Generated_Outputs/BLIL_CashFlow.xlsx'.
     ``sheet`` optional (defaults to the first sheet); ``max_rows`` capped
     at 500. Supports .xlsx/.xlsm/.xlsb.
     """
@@ -188,7 +188,7 @@ async def blil_recovery_latest(max_rows: int = 60) -> dict[str, Any]:
     """
     max_rows = max(1, min(int(max_rows), 500))
     candidates = [
-        p for p in BLIL_ROOT.glob("Monthly_Recovery*")
+        p for p in BLIL_ROOT.glob("Input_Files/Monthly_Recovery*")
         if p.is_file() and p.suffix.lower() in (".xlsx", ".xlsm", ".xlsb")
     ]
     if not candidates:

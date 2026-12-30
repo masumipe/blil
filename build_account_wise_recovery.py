@@ -33,8 +33,8 @@ from openpyxl.utils import get_column_letter
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from datetime import date
 
-PORTFOLIO = "D:/blil/Portfolio 30.10.2026.xls"
-CLRPT = "D:/blil/cl_rpt_30.09.26.xlsx"
+PORTFOLIO = "D:/blil/Input_Files/Portfolio 30.10.2026.xls"
+CLRPT = "D:/blil/Input_Files/cl_rpt_30.09.26.xlsx"
 OUTPUT = "D:/blil/Account_Wise_Recovery_Updated.xlsx"
 
 STANDARD_CL = "UC (OB)"      # Unclassified -> Standard

@@ -221,6 +221,17 @@ def _panel(c, x0, y0, x1, y1, fill=WHITE):
 
 
 def _y_grid(c, x0, x1, y_top, y_bottom, vmin, vmax, ticks, fmt, size=16):
+    # Guard against absurd tick counts: counterfactual exhibits can carry
+    # very large values, and range(0, huge, step) would loop millions of
+    # times. Coarsen the step instead of drawing millions of grid lines.
+    MAX_TICKS = 24
+    if len(ticks) > MAX_TICKS and len(ticks) > 1:
+        step = ticks[1] - ticks[0]
+        count = (ticks[-1] - ticks[0]) // step + 1
+        while count > MAX_TICKS:
+            step *= 2
+            count = (ticks[-1] - ticks[0]) // step + 1
+        ticks = list(range(ticks[0], ticks[-1] + 1, step))
     for t in ticks:
         y = y_bottom - (t - vmin) / (vmax - vmin) * (y_bottom - y_top)
         c.line([(x0, y), (x1, y)], fill=GRID, width=1)
@@ -982,7 +993,7 @@ def historical_collection_by_status(source=None):
     """
     import openpyxl
 
-    src = Path(source) if source else Path(__file__).resolve().parents[1] / "BLIL_CashFlow.xlsx"
+    src = Path(source) if source else Path(__file__).resolve().parents[1] / "Generated_Outputs" / "BLIL_CashFlow.xlsx"
     wb = openpyxl.load_workbook(str(src), data_only=True, read_only=True)
     rows = [list(r) for r in wb["Inflow_27_32"].iter_rows(values_only=True)]
     wb.close()

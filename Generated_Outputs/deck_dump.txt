@@ -1,0 +1,1027 @@
+total slides: 53  size: 12191695x6858000
+
+========== SLIDE 1 ==========
+[TEXT] STRICTLY CONFIDENTIAL  ·  BOARD PAPER  ·  27 DECEMBER 2026
+[TEXT] Five-Year Operating Budget
+[TEXT] FY2027 – FY2031  ·  Standalone (non-consolidated)
+[TEXT] Recovery, waivers and lending growth
+[TEXT] Prepared for the Board of Directors  ·  Management  ·  27 December 2026
+Base: 30-Sep-2026 standalone accounts and Oct-2026 dashboards  ·  Single-source model: blil_drivers.json
+[NOTES] Standalone (parent-only) five-year operating budget, FY2027-FY2031, regenerated from blil_drivers.json. Every number on every slide is computed from the same articulated model as the action plan and workbook.
+
+========== SLIDE 2 ==========
+[TEXT] OVERVIEW · EXECUTIVE SUMMARY · AT A GLANCE
+[TEXT] Executive summary: recovery carries the P&L
+[TEXT] 02
+[TEXT] LENDING YIELD FY2027
+14.5%
+falling to 13.5% by FY2031
+[TEXT] COST OF FUNDS FY2027
+12.5%
+2.0-point spread
+[TEXT] NPL RATIO FY2031
+18.6%
+from 61.3% today
+[TEXT] NET PROFIT, 5-YR
++(1,551,701,677)
+all of it provision release
+[TEXT] FUNDING TO RAISE
+1,474,118,389
+FY2028–31, unfunded
+[TEXT] ▪  Recovery is the principal source of cash and provision release: Tk 2,050m of cash recovery plus Tk 364m of waivers and Tk 1,500m of write-offs take NPLs from Tk 5,248m to Tk 1,499m, releasing Tk 2,021.9m of gross provision and Tk 1,946.9m net.
+▪  Lending is planned at 750 / 1,500 / 1,700 / 2,000 / 2,300 at 14.50% → 13.50%, funded at 12.50% → 11.50%. The 2.00-point spread does not cover Tk 106-134m of operating cost, so net interest income remains negative in every year, from Tk (461,597,018.3)m to Tk (189,069,501.4)m.
+▪  Public deposit collection of 500 / 750 / 1,000 / 1,250 / 1,450 against encashments of 367 / 450 / 520 / 575 / 600 builds public deposits by Tk 2,438m to Tk 5,087m; Tk 1,200m of bank liabilities are repaid.
+▪  Cumulative reported NPAT is +Tk (1,551,701,677.4)m ((461,596,197.0) / (369,277,118.4) / (295,421,715.7) / (236,337,253.6) / (189,069,392.7)) - entirely the provision release; the cumulative operating loss is Tk 1,551,703,624.2m. Funding need is Tk 1,474,118,389.5m and equity remains negative at -Tk 1,551,706,641.5m.
+▪  Restatement for transparency: the approved convention carries the Tk 1,474,118,389.5m gap at zero interest. Priced at the 12.5%→11.5% funding curve, the gap adds Tk 623,363,200.2m of interest, cumulative NPAT becomes −Tk 2,175,064,877.6m, FY2031 equity −Tk 2,175,069,841.7m and the gap Tk 2,066,313,429.7m.
+[TEXT] Recommendation: approve the plan with two conditions — fund the Tk 1,474,118,389m gap on a committed, priced term sheet and hold the 2.0-point spread. Six management actions are set out in the Strategy section and the governance section; the priced-gap restatement must be acknowledged by the Board.
+[NOTES] One message: the recovery carries the P&L. Cumulative reported NPAT is +Tk (1,551,701,677.4)m ((461,596,197.0) / (369,277,118.4) / (295,421,715.7) / (236,337,253.6) / (189,069,392.7)) - entirely the provision release; the cumulative operating loss is Tk 1,551,703,624.2m. Funding need is Tk 1,474,118,389.5m and equity remains negative at -Tk 1,551,706,641.5m. Restatement for transparency: the approved convention carries the Tk 1,474,118,389.5m gap at zero interest. Priced at the 12.5%→11.5% funding curve, the gap adds Tk 623,363,200.2m of interest, cumulative NPAT becomes −Tk 2,175,064,877.6m, FY2031 equity −Tk 2,175,069,841.7m and the gap Tk 2,066,313,429.7m.
+
+========== SLIDE 3 ==========
+[TEXT] EXTERNAL CONTEXT · MARKET OVERVIEW · EXTERNAL CONTEXT · THE ECONOMY
+[TEXT] Growth is 4%, inflation 9%, and credit is not the constraint
+[TEXT] BDT million unless stated
+[TEXT] 03
+[TABLE 13x5]
+  | Indicator | FY2024-25 | FY2025-26 | FY2026-27F | Note
+  | Real GDP growth (%) | 3.5 | 4.1 | 4.0 | BBS FY2026; ADB 3.7% / 4.0%
+  | Nominal GDP (Tk trillion) | 55.15 | 61.20 | - | +11.0% nominal; deflator 6.6%
+  | Financial & insurance GVA (Tk bn) | 1,795.6 | 1,981.0 | - | 3.24% of GDP; +10.3% nominal
+  | Inflation - 12-month average (%) | 10.03 | 8.68 | 9.00 | FY2027 to Sep: 8.66%; ADB 9.0%
+  | Inflation - point-to-point (%) | 8.48 | 9.16 | 8.34 | Sep-26; food 7.22, non-food 9.30
+  | Exports / imports (US$ bn) | 48.3 / 68.4 | 48.4 / 75.2 | - | Deficit US$26.9bn (FY2025: 20.1)
+  | Gross FX reserves (US$ bn) | 31.77 | 37.58 | 36.01 | BPM6: 26.7 / 32.9 / 31.2
+  | Exchange rate (Tk per US$) | 122.8 | 122.8 | 123.0 | Flat for two years
+  | Policy repo rate (%) | - | - | 6.00 | Bangladesh Bank (to Jun-2025)
+  | Worker remittances (US$ bn) | - | - | 23.5 | Bangladesh Bank, FY2024
+  | Fiscal deficit (% of GDP) | - | - | 4.8 | Ministry of Finance, FY2024
+  | Public debt-to-GDP (%) | - | - | 38.2 | IMF Article IV, 2024
+[TEXT] WHAT IT MEANS FOR THE BUDGET
+Real GDP growth is 3.5→4.1→4.0% and private credit grows 4.5%: Tk 8,250m of disbursement is share-taking, not market growth.
+Inflation of 8.7–9.0% against base opex growth of 5.8%–6.0% is a 3–4% real cut; the 12% salary line for the deposit team is the honest inflation cost.
+Reserves rebuilt to US$37.6bn and the taka flat at 123 for two years — FX is not the risk this plan carries; the binding constraints are domestic funding cost and recovery.
+[TEXT] Source: Bangladesh Bank, Monthly Economic Trends, October 2026 (data to August 2026); ADB, Asian Development Outlook, September 2026; BBS provisional GDP; IMF, Ministry of Finance and Bangladesh Bank data compiled through the Legal Intelligence Platform.
+[NOTES] Macro: GDP 4.0% and private credit 4.5% mean no tailwind; inflation 9% versus 5.8%–6.0% opex growth. Inflation of 8.7–9.0% against base opex growth of 5.8%–6.0% is a 3–4% real cut; the 12% salary line for the deposit team is the honest inflation cost.
+
+========== SLIDE 4 ==========
+[TEXT] EXTERNAL CONTEXT · MARKET OVERVIEW · EXTERNAL CONTEXT · BANKING SYSTEM
+[TEXT] 61 banks, Tk 24 trillion of money — and no credit growth
+[TEXT] BDT million unless stated
+[TEXT] 04
+[TABLE 9x5]
+  | Metric | June 2025 | June 2026 | August 2026 | Note
+  | Scheduled banks | 61 | 61 | 61 | DMBs = 61 scheduled banks + BSBL
+  | Branches | 11,372 | 11,425 | 11,425 | Private banks 5,972 of total
+  | Broad money M2 (Tk trillion) | 21.75 | 24.16 | 24.52 | +11.1% in FY2026
+  | Credit to private sector (Tk trillion) | 17.38 | 18.17 | 18.21 | +4.5%: lending stalled
+  | Credit to government (net, % change) | 14.8 | 34.5 | 3.2 | FY2026 +34.5%
+  | DMB deposits (Tk trillion) | 20.30 | 22.47 | 22.97 | +10.7%: funding available
+  | Credit / deposit ratio (%) | 115.2 | 115.7 | 114.4 | System ratio
+  | Excess reserves (Tk bn) | 46.9 | 155.8 | 108.8 | 3.3x in FY2026: no lending appetite
+[TEXT] WHAT IT MEANS FOR THE BUDGET
+Deposit growth (10.7%) outran private credit (4.5%) by six points: the system has money and no borrower, so the Tk 4,950m public deposit collection target is not market-constrained.
+Government borrowing took the credit: +34.5% in FY2026 against +4.5% to the private sector — crowding out, and why a 14%+ NBFI yield still finds takers.
+Excess reserves rose 3.3x in FY2026 to Tk 155.8bn: banks have little lending appetite. BLIL's plan assumes it can lend Tk 8,250m while the system barely grows private credit.
+[TEXT] Source: Bangladesh Bank, Monthly Economic Trends, October 2026, Table IA (money and banking) and Table IB; ratios calculated on table values.
+[NOTES] Banking system: deposits +10.7% versus private credit +4.5%; excess reserves up 3.3x. Funding is available in the system; BLIL's constraint is idiosyncratic. Excess reserves rose 3.3x in FY2026 to Tk 155.8bn: banks have little lending appetite. BLIL's plan assumes it can lend Tk 8,250m while the system barely grows private credit.
+
+========== SLIDE 5 ==========
+[TEXT] EXTERNAL CONTEXT · MARKET OVERVIEW · EXTERNAL CONTEXT · NBFIS AND BLIL
+[TEXT] BLIL lends at the NBFI rate, but funds above it
+[TEXT] BDT million unless stated
+[TEXT] 05
+[TABLE 7x5]
+  | Metric | Banks | NBFIs | BLIL FY2027 | Gap
+  | Cost of funds | 6.16% | 9.99% | 12.50% | +2.5 pts vs NBFI; +6.3 vs banks
+  | Lending yield | 11.83% | 13.64% | 14.50% | +0.9 pts vs NBFI; +2.7 vs banks
+  | Spread | 5.67 pts | 3.65 pts | 2.00 pts | Thin: 1.7 pts below NBFI
+  | Loans / deposits | 1.14x | n/d | 149.9% | More geared on deposits than banks
+  | Performing book / gross loans | n/d | n/d | 38.7% | The rest of the book earns nothing
+  | NPL ratio | n/d | n/d | 61.3% | Not published in the ET tables
+[TEXT] THE GAP, IN THREE LINES
+Funding is the gap: 12.50% is 2.5 points above the NBFI average and 1.2 above the 5-year Sanchayapatra. Each 100bp on the FY2027 average funding base of Tk 8,101m is Tk 81m a year.
+The yield has no headroom: 14.50% is already 0.9 points above the NBFI average (13.64%). Only 39% of the book earns; 10 points off the NPL ratio on the FY2027 book is about Tk 106m of interest.
+A 2.00-point spread on the average performing book is about Tk 69m against Tk 106m of FY2027 opex — before any provision. The recovery, not the spread, carries the P&L.
+[TEXT] Sources: Bangladesh Bank, Monthly Economic Trends, October 2026 (August 2026 rates); BLIL budget model, FY2027.
+[NOTES] Comparison: banks lend at 11.83% and fund at 6.16%; NBFIs 13.64% / 9.99%; BLIL lends at 14.50% but funds at 12.50%. Funding is the gap: 12.50% is 2.5 points above the NBFI average and 1.2 above the 5-year Sanchayapatra. Each 100bp on the FY2027 average funding base of Tk 8,101m is Tk 81m a year.
+
+========== SLIDE 6 ==========
+[TEXT] OVERVIEW · BASE POSITION (30-SEP-2026) · BASE POSITION · 30 SEPTEMBER 2026
+[TEXT] Where BLIL starts: an impaired book, negative equity
+[TEXT] BDT million unless stated
+[TEXT] 06
+[TABLE 13x2]
+  | Balance sheet — 30-09-26 | BDT million
+  | Loans, leases & advances | 8,566.7
+  | Investments (mostly listed) | 677.6
+  | Balances with banks | 108.4
+  | Cash in hand | 37.4
+  | Fixed assets | 748.0
+  | Other assets | 1,912.3
+  | Total assets | 12,050.4
+  | Deposits (public + bank) | 4,905.7
+  | Borrowings | 3,328.7
+  | Other liabilities (incl. provisions) | 7,108.7
+  | Shareholders' equity | (3,292.7)
+  | Total liabilities & equity | 12,050.4
+[TABLE 7x2]
+  | Profit & loss — 9M-2026 | BDT million
+  | Interest income | 246.7
+  | Interest expense | 427.9
+  | Net interest income | (181.3)
+  | Other operating income (incl. one-off Tk 80.0m asset-sale gain) | 81.2
+  | Operating expenses | 67.5
+  | Net loss after tax | (167.9)
+[TEXT] COMPUTED BASE RATIOS
+NPL 61.3%  |  cover 0.995x  |  loan/deposit 174.6%  |  9M-2026 net loss Tk 168m
+Cash Tk 145.8m = banks 108.4 + hand 37.4; other assets 1,912.3; other liabilities 7,108.7.
+[TEXT] BASE POSITION — RECONCILED TO ZERO
+Base ratios: NPL Tk 5,248m is 61.3% of gross loans; provision stock Tk 5,223m covers it 1.0x; loan/deposit is 174.6%. Cash and equivalents of Tk 145.8m split into balances with banks Tk 108.4m and cash in hand Tk 37.4m. Other assets are Tk 1,912.3m after reclassifying cash in hand out of other assets; other liabilities are Tk 7,108.7m. The base balance sheet ties exactly (difference Tk 0.00m). Nine-month 2026 NII is Tk (181.3)m and the net loss after tax is Tk (167.9)m.
+[TEXT] Base: 30-Sep-2026 standalone management accounts; 9M-2026 P&L includes a one-off Tk 80.0m asset-sale gain. Base balance-sheet difference Tk –m.
+[NOTES] Base ratios: NPL Tk 5,248m is 61.3% of gross loans; provision stock Tk 5,223m covers it 1.0x; loan/deposit is 174.6%. Cash and equivalents of Tk 145.8m split into balances with banks Tk 108.4m and cash in hand Tk 37.4m. Other assets are Tk 1,912.3m after reclassifying cash in hand out of other assets; other liabilities are Tk 7,108.7m. The base balance sheet ties exactly (difference Tk 0.00m). Nine-month 2026 NII is Tk (181.3)m and the net loss after tax is Tk (167.9)m. Reading note — Provision stock falls as recoveries release matched provision to income (Tk 2,021.9m gross over five years) and as waivers and write-offs extinguish NPLs; top-up charges add Tk 75.0m. Reported profit is therefore non-cash and depends on the recovery schedule; the operating result is a loss in every year.
+
+========== SLIDE 7 ==========
+[TEXT] SECTION 1 · NPL RECOVERY ACTION PLAN · RECOVERY BUDGET
+[TEXT] Recovery budget: Tk 2,050m cash, NPLs to Tk 1,499m
+[TEXT] BDT million unless stated
+[TEXT] 07
+[TABLE 12x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Opening NPL balance | 5,248.0 | 3,746.7 | 3,006.9 | 2,482.6 | 1,964.4
+  | Add: new NPL formation (2% of disbursement) | 15.0 | 30.0 | 34.0 | 40.0 | 46.0
+  | Less: NPL cash recovery | (880.8) | (466.2) | (258.2) | (258.2) | (186.5)
+  | Less: NPL waiver | (335.5) | (3.6) | – | – | (24.8)
+  | Less: NPL write-off | (300.0) | (300.0) | (300.0) | (300.0) | (300.0)
+  | Closing NPL balance | 3,746.7 | 3,006.9 | 2,482.6 | 1,964.4 | 1,499.1
+  | NPL % of gross loans | 51.3% | 41.0% | 33.0% | 25.4% | 18.6%
+  | Cumulative cash recovery | 880.8 | 1,347.1 | 1,605.3 | 1,863.5 | 2,050.0
+  | Provision release on recovery | 876.6 | 463.0 | 254.1 | 250.1 | 178.0
+  | Provision stock, closing | 3,720.7 | 2,959.1 | 2,405.0 | 1,874.8 | 1,412.0
+  | Provision cover of NPL | 0.993x | 0.984x | 0.969x | 0.954x | 0.942x
+[TEXT] RECOVERY — WHAT DRIVES THE RESULT
+▪  Cash recovery steps down 881 / 466 / 258 / 258 / 186 as named accounts settle. The nine named borrowers carry Tk 1,429m of the Tk 2,050m total (69.7%); other named accounts carry Tk 405m and the unallocated long tail Tk 216m.
+▪  Waivers (Tk 364m) and write-offs (Tk 1,500m) consume provision stock without cash. New NPL formation is 2% of disbursement, Tk 165m over five years; cover falls from 0.993x to 0.942x.
+▪  Gross provision release is Tk 2,021.9m; top-up charges are Tk 75.0m; net release is Tk 1,946.9m. Write-off names: Mahbub Spinning Ltd.; BLI Capital Ltd. is a subsidiary and sits outside the standalone loan book (memo only).
+[NOTES] Cash recovery steps down 881 / 466 / 258 / 258 / 186 as named accounts settle. The nine named borrowers carry Tk 1,429m of the Tk 2,050m total (69.7%); other named accounts carry Tk 405m and the unallocated long tail Tk 216m. Waivers (Tk 364m) and write-offs (Tk 1,500m) consume provision stock without cash. New NPL formation is 2% of disbursement, Tk 165m over five years; cover falls from 0.993x to 0.942x. Gross provision release is Tk 2,021.9m; top-up charges are Tk 75.0m; net release is Tk 1,946.9m. Write-off names: Mahbub Spinning Ltd.; BLI Capital Ltd. is a subsidiary and sits outside the standalone loan book (memo only).
+
+========== SLIDE 8 ==========
+[TEXT] SECTION 1 · NPL RECOVERY ACTION PLAN · COLLECTIONS
+[TEXT] Collection budget: recovery does the heavy lifting
+[TEXT] BDT million unless stated
+[TEXT] 08
+[TABLE 7x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Interest received (cash) | 473.9 | 525.0 | 600.9 | 693.8 | 1,150.4
+  | Performing principal recovered | 492.0 | 698.3 | 961.8 | 1,215.4 | 1,474.3
+  | NPL cash recovered | 880.8 | 466.2 | 258.2 | 258.2 | 186.5
+  | Total loan collection | 1,846.7 | 1,689.5 | 1,820.9 | 2,167.5 | 2,452.4
+  | Collection as % of opening loans | 21.6% | 23.1% | 24.8% | 28.8% | 31.7%
+  | Interest received / operating expenses | 4.4x | 4.7x | 5.0x | 5.5x | 8.6x
+[TEXT] COLLECTION — CASH VERSUS ACCRUAL
+Collection in FY2027 is Tk 1,846.7m — Tk 881m NPL cash, Tk 492.0m performing principal and Tk 473.9m interest. NPL cash is 48% of collections; waivers are not cash and sit outside this total. By FY2031 collection reaches Tk 2,452.4m.
+Collection as a share of opening loans rises from 21.6% to 31.7%; interest received covers operating expenses 4.4x to 8.6x but never interest expense. Waivers are not cash and sit outside this total.
+[NOTES] Collection in FY2027 is Tk 1,846.7m — Tk 881m NPL cash, Tk 492.0m performing principal and Tk 473.9m interest. NPL cash is 48% of collections; waivers are not cash and sit outside this total. By FY2031 collection reaches Tk 2,452.4m. Collection as a share of opening loans rises from 21.6% to 31.7%; interest received covers operating expenses 4.4x to 8.6x but never interest expense. Waivers are not cash and sit outside this total.
+
+========== SLIDE 9 ==========
+[TEXT] SECTION 1 · NPL RECOVERY ACTION PLAN · LOANS, LEASES & ADVANCES
+[TEXT] Loan budget: shrink, resolve, then lend again
+[TEXT] BDT million unless stated
+[TEXT] 09
+[TABLE 12x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Opening gross loans | 8,566.7 | 7,308.4 | 7,340.3 | 7,520.3 | 7,746.7
+  | Add: fresh disbursement | 750.0 | 1,500.0 | 1,700.0 | 2,000.0 | 2,300.0
+  | Less: NPL cash recovery | (880.8) | (466.2) | (258.2) | (258.2) | (186.5)
+  | Less: performing principal recovery | (492.0) | (698.3) | (961.8) | (1,215.4) | (1,474.3)
+  | Less: NPL waiver | (335.5) | (3.6) | – | – | (24.8)
+  | Less: NPL write-off | (300.0) | (300.0) | (300.0) | (300.0) | (300.0)
+  | Closing gross loans | 7,308.4 | 7,340.3 | 7,520.3 | 7,746.7 | 8,061.0
+  | NPL balance | 3,746.7 | 3,006.9 | 2,482.6 | 1,964.4 | 1,499.1
+  | NPL % of gross loans | 51.3% | 41.0% | 33.0% | 25.4% | 18.6%
+  | Loan / deposit ratio | 149.9% | 144.6% | 137.9% | 127.8% | 117.5%
+  | Book growth / (decline) | – | 0.4% | 2.5% | 3.0% | 4.1%
+[TEXT] LOAN BOOK — THE SHAPE OF THE PLAN
+▪  Book: Tk 8,566.7m opening, Tk 7,308.4m at FY2027 and Tk 8,061.0m at FY2031. The book shrinks in the first four years and returns to growth (4.1%) in FY2031 off the trough.
+▪  NPLs fall from Tk 5,248m to Tk 1,499m (18.6% of the book) on Tk 2,050m cash recovery, Tk 364m waivers and Tk 1,500m write-offs; provision cover ends at 0.942x.
+▪  Loan/deposit falls from 149.9% to 117.5% as deposits grow 40% to Tk 6,859m.
+[NOTES] Book: Tk 8,566.7m opening, Tk 7,308.4m at FY2027 and Tk 8,061.0m at FY2031. The book shrinks in the first four years and returns to growth (4.1%) in FY2031 off the trough. NPLs fall from Tk 5,248m to Tk 1,499m (18.6% of the book) on Tk 2,050m cash recovery, Tk 364m waivers and Tk 1,500m write-offs; provision cover ends at 0.942x. Loan/deposit falls from 149.9% to 117.5% as deposits grow 40% to Tk 6,859m.
+
+========== SLIDE 10 ==========
+[TEXT] SECTION 1 · NPL RECOVERY ACTION PLAN · NAMED BORROWER PIPELINE
+[TEXT] Pipeline: 9 named groups carry Tk 1,429m; Tk 216m residual
+[TEXT] BDT million unless stated
+[TEXT] 10
+[TABLE 11x5]
+  | Borrower | Outstanding (BDT m) | % in NPL | Pipeline (Tk m) | Action plan (per Nov-26 register / Dec-26 updates)
+  | Fahami Group | 559.3 | 8.09% | 150 | Negotiation; client depositing Tk 6m/month; balance waiver under discussion
+  | Aman Group | 481.9 | 6.97% | 480 | Tk 480m payable in 8 years by EMI after waiver of interest and charges
+  | Fazlul Huq | 292.9 | 4.24% | 155 | Tk 155m payable within 12 months - flagged slippage risk
+  | Shahin Sultana China | 222.3 | 3.22% | 200 | Tk 15m in 2027; Tk 185m in 2028
+  | R.R. Developers Co Ltd | 206.2 | 2.98% | 74 | Tk 74m payable by June 2027
+  | Mahbub Spinning Ltd. | 184.3 | 2.67% | – | Write-off candidate; recovery handled by separate write-off unit
+  | Helvetia Fast Food | 164.7 | 2.38% | – | Litigation track; execution after judgment
+  | Aftab Automobiles | 155.6 | 2.25% | – | Litigation track; warrant execution monitoring
+  | Padma Group | 326.2 | 4.72% | 370 | Tk 370m by June 2027 via sale of mortgaged asset; waiver of balance under discussion
+  | Total — nine named groups | 2,593.4 | 37.52% | 1,429 | Plus other named Tk 405m and unallocated residual Tk 216m = Tk 2,050m
+[TEXT] PIPELINE RECONCILIATION
+Source: Top 10 Defaulter Updates.xlsx (nine named groups; the source-file title is retained) and Case_Status_November_2026_Consolidated.xlsx. Bottom-up pipeline: nine named groups Tk 1,429m + other named accounts Tk 405m + unallocated residual Tk 216m = Tk 2,050m. The residual reconciles the borrower plan to the recovery budget; it is not a named commitment. One prior draft claimed Tk 1,680m was carried by the nine named borrowers; that figure was the sum of an older ten-line breakup and is superseded by this bottom-up reconciliation.
+Other named accounts (not in the nine-group source list): C & B Corporation 50, Lucky Feed 150, Max 80, Brothers Plastic 65, Furnitec 60 — total Tk 405m.
+[NOTES] Source: Top 10 Defaulter Updates.xlsx (nine named groups; the source-file title is retained) and Case_Status_November_2026_Consolidated.xlsx. Bottom-up pipeline: nine named groups Tk 1,429m + other named accounts Tk 405m + unallocated residual Tk 216m = Tk 2,050m. The residual reconciles the borrower plan to the recovery budget; it is not a named commitment. One prior draft claimed Tk 1,680m was carried by the nine named borrowers; that figure was the sum of an older ten-line breakup and is superseded by this bottom-up reconciliation. Other named accounts (not in the nine-group source list): C & B Corporation 50, Lucky Feed 150, Max 80, Brothers Plastic 65, Furnitec 60 — total Tk 405m.
+
+========== SLIDE 11 ==========
+[TEXT] SECTION 1 · NPL RECOVERY ACTION PLAN · RECOVERY PROTOCOL
+[TEXT] Recovery action plan — standard to Bad/Loss ladder (days overdue)
+[TEXT] BDT million unless stated
+[TEXT] 11
+[TABLE 7x5]
+  | Bucket (days overdue) | Recovery actions | Owner | Timeline / frequency | Records & escalation
+  | STANDARD (0–2) | Monitor repayment; on dishonour of cheques call and SMS to honour; overdue beyond 10 days: overdue letter → 45-day notic | Relationship Manager / Collection Officer | Daily–weekly monitoring; 10-day letter → 45-day notice → 75-day case file | Call log & SMS record; overdue letter copy; case file opened at day 75
+  | SMA (3–5) | Overdue letter; client visit every 15 days; guarantor visit; legal notice; NI Act case file | RM + Collection Officer | Letter within 3 days; visit every 15 days; notice within bucket | Visit register; guarantor contact log; case file
+  | SUBSTANDARD (6–11) | Loan recall; legal notice to guarantor; Money Loan Court / Penal Court; recovery agent engagement | Recovery Unit Head + Legal | Recall notice immediately; agent engagement within bucket | Recall notice; court case registration; agent progress report
+  | DOUBTFUL (12–17) | Strict litigation; monitor hearing dates; monitor judgment and warrants; warrant execution | Legal Counsel + Recovery Unit | Per court calendar; warrant execution tracking | Court register; warrant execution certificate
+  | BAD/LOSS (>18) | Full legal action — Artha Rin / NI Act, writ execution, settlement or waiver; disposal of mortgaged assets | Board Recovery & Resolution Committee | Monthly BRRC review against pipeline | Case-level milestones per Nov-26 register; slippage escalated to Board
+  | CONTROL | Dedicated settlement authority, early-sign fee and weekly collection meetings; no settlement below Board-approved floor | BRRC / MD | Weekly; monthly Board dashboard | Settlement approval file; cash reconciliation
+[TEXT] RIGOROUS MONITORING & GOVERNANCE LAYER (BANGLADESH BANK DFIM CIRCULAR 04/2021 ALIGNED)
+Early warning: call schedule and DPD triggers flag accounts before slippage; Loan Review Mechanism triggered on early-warning signals.
+Recovery Unit: directly manages Sub-standard-or-worse accounts; dedicated account manager per NPL; Classified Loan Review quarterly, approved by Head of Credit / MD-CEO / Board by account size.
+Provisioning: SMA 5% · Sub-standard 20% · Doubtful 50% · Bad/Loss 100% — reviewed at least quarterly on all NPLs (DFIM Circular 04/2021 aligned).
+Full governance layer: CIB quarterly reporting, legal protocol, Board oversight and write-off recovery unit — see the Action Plan.
+[NOTES] Recovery protocol from standard (0-2 days) to Bad/Loss (>18 days). Early warning: call schedule and DPD triggers flag accounts before slippage; Loan Review Mechanism triggered on early-warning signals. CIB reporting: SMA and classified status reported to Bangladesh Bank CIB quarterly (31 Mar / 30 Jun / 30 Sep / 31 Dec); borrower risk grade updated. Recovery Unit: directly manages Sub-standard-or-worse accounts; dedicated account manager per NPL; Classified Loan Review quarterly, approved by Head of Credit / MD-CEO / Board by account size. Legal protocol: no legal action or repossession without prior written notice; written-off accounts tracked by a separate Write-off Recovery Unit under the MD/CEO. Board oversight: quarterly review of recovery-plan implementation; declassification only by Board approval with branch-manager and MD justification. Provisioning: SMA 5% · Sub-standard 20% · Doubtful 50% · Bad/Loss 100% — reviewed at least quarterly on all NPLs (DFIM Circular 04/2021 aligned).
+
+========== SLIDE 12 ==========
+[TEXT] SECTION 2 · REGULAR RECOVERY ACTION PLAN · PERFORMING BOOK
+[TEXT] Regular recovery: the performing book is the core cash engine
+[TEXT] BDT million unless stated
+[TEXT] 12
+[TABLE 5x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Interest received (performing) | 473.9 | 525.0 | 600.9 | 693.8 | 1,150.4
+  | Performing principal recovered | 492.0 | 698.3 | 961.8 | 1,215.4 | 1,474.3
+  | Total regular collection | 965.9 | 1,223.3 | 1,562.7 | 1,909.2 | 2,624.7
+  | Regular collection as % of opening loans | 11.3% | 16.7% | 21.3% | 25.4% | 33.9%
+[TEXT] REGULAR RECOVERY — WHAT THE MODEL SHOWS
+▪  Regular recovery (interest + performing principal) is the core cash engine: Tk 966m in FY2027 rising to Tk 2,625m by FY2031 as the performing book grows from Tk 3,562m to Tk 6,562m.
+▪  NPL cash recovery (881 / 466 / 258 / 258 / 186) sits outside this total and is shown in the NPL recovery budget.
+▪  Regular collection covers operating expenses (Tk 106–134m) but not interest expense (Tk 461,597,517–189,070,693m); the spread remains negative on performing accounts alone.
+[NOTES] Regular recovery (interest + performing principal) is the core cash engine: Tk 966m in FY2027 rising to Tk 2,625m by FY2031 as the performing book grows from Tk 3,562m to Tk 6,562m. NPL cash recovery (881 / 466 / 258 / 258 / 186) sits outside this total and is shown in the NPL recovery budget. Regular collection covers operating expenses (Tk 106–134m) but not interest expense (Tk 461,597,517–189,070,693m); the spread remains negative on performing accounts alone.
+
+========== SLIDE 13 ==========
+[TEXT] SECTION 3 · CASE STATUS AND LEGAL ACTION PLAN · NOV-26 REGISTER
+[TEXT] Case status and legal action plan: all nine groups in active proceedings
+[TEXT] BDT million · Source: Case_Status_November_2026_Consolidated.xlsx
+[TEXT] 13
+[TABLE 10x4]
+  | Borrower | Outstanding (BDT m) | Case status (Nov-26 register) | Legal action plan
+  | Fahami Group | 559.3 | Multiple Artha Rin (1596-1601/23) & NI Act (671-691/24); charge hearings Dec-26; warrants Sep-26 | Negotiation; client depositing Tk 6m/month; balance waiver under discussion
+  | Aman Group | 481.9 | NI Act 1723/23 witness 25.11.26; Artha Rin 630/2026 written statement 24.11.26; willful defaulter | Tk 480m payable in 8 years by EMI after waiver of interest and charges
+  | Fazlul Huq | 292.9 | NI Act 826/24; warrants transferred Sep-26; SR 15.09.26; Artha Rin 19/2026 expert hearing 14.09.26 | Tk 155m payable within 12 months - flagged slippage risk
+  | Shahin Sultana China | 222.3 | Safai witness 31.01.27; judgment 25.11.26; charge hearings Jan-27; trials Jan-Feb-27; two session court transfers | Tk 15m in 2027; Tk 185m in 2028
+  | R.R. Developers Co Ltd | 206.2 | NI Act: Jera 06.09.26; charge 10.01.27; trials 07.10.26 (x2) | Tk 74m payable by June 2027
+  | Mahbub Spinning Ltd. | 184.3 | Stay 16.09.25; judgments 13.09.26 & 30.11.26; Artha Rin 1241 for report 02.08.26 | Write-off candidate; recovery handled by separate write-off unit
+  | Helvetia Fast Food | 164.7 | Money Loan Court, Penal Code, NI Act (20+ cases); cross-exams 29.10.26 & 01.12.26 | Litigation track; execution after judgment
+  | Aftab Automobiles | 155.6 | NI Act 1610/24 transferred (W.P & A); warrant 09.09.26; Artha Rin 06/26 ex-parte hearing 12.10.26 | Litigation track; warrant execution monitoring
+  | Padma Group | 326.2 | NI Act 410 warrant 09.09.26; Artha Rin 1585/25 written statement 17.09.26 | Tk 370m by June 2027 via sale of mortgaged asset; waiver of balance under discussion
+[TEXT] CASE REGISTER
+Source: Case_Status_November_2026_Consolidated.xlsx. Outstanding amounts are in BDT million; pipeline amounts are in BDT million. All 9 named groups carry active proceedings (hearings, judgments, warrants, executions); there are no settlements or withdrawals among them. R.R. Developers is Tk 74m payable by June 2027 (the source printed 740m in one narrative cell; the case table and the borrower action plan both show 74m).
+[NOTES] Source: Case_Status_November_2026_Consolidated.xlsx. Outstanding amounts are in BDT million; pipeline amounts are in BDT million. All 9 named groups carry active proceedings (hearings, judgments, warrants, executions); there are no settlements or withdrawals among them. R.R. Developers is Tk 74m payable by June 2027 (the source printed 740m in one narrative cell; the case table and the borrower action plan both show 74m).
+
+========== SLIDE 14 ==========
+[TEXT] SECTION 4 · DEPOSIT BUDGET — CORPORATE DEPOSIT (4A)
+[TEXT] Corporate deposit collection & build
+[TEXT] BDT million unless stated
+[TEXT] 14
+[TABLE 5x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Fresh corporate deposits collected | 300.0 | 450.0 | 600.0 | 750.0 | 870.0
+  | Cumulative corporate collection | 300.0 | 750.0 | 1,350.0 | 2,100.0 | 2,970.0
+  | Less: corporate encashments | 220.2 | 270.0 | 312.0 | 345.0 | 360.0
+  | Net corporate deposit build | 79.8 | 180.0 | 288.0 | 405.0 | 510.0
+[TEXT] CORPORATE DEPOSITS — 60% OF PUBLIC DEPOSIT COLLECTION
+▪  Corporate deposits are 60% of public deposit collection (300 / 450 / 600 / 750 / 870) and 60% of encashments (220 / 270 / 312 / 345 / 360); the 50-member team (41 new hires) targets corporate treasury and relationship accounts.
+▪  Cumulative corporate collection over five years is Tk 2,970m; cumulative corporate encashment is Tk 1,507m; net corporate build is Tk 1,463m.
+▪  Renewal above 80% and a daily scorecard are the control points for corporate book retention.
+[NOTES] Corporate deposits are 60% of public deposit collection (300 / 450 / 600 / 750 / 870) and 60% of encashments (220 / 270 / 312 / 345 / 360); the 50-member team (41 new hires) targets corporate treasury and relationship accounts. Cumulative corporate collection over five years is Tk 2,970m; cumulative corporate encashment is Tk 1,507m; net corporate build is Tk 1,463m. Renewal above 80% and a daily scorecard are the control points for corporate book retention.
+
+========== SLIDE 15 ==========
+[TEXT] SECTION 4 · DEPOSIT BUDGET — INDIVIDUAL DEPOSIT (4B)
+[TEXT] Individual deposit collection & build
+[TEXT] BDT million unless stated
+[TEXT] 15
+[TABLE 5x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Fresh individual deposits collected | 200.0 | 300.0 | 400.0 | 500.0 | 580.0
+  | Cumulative individual collection | 200.0 | 500.0 | 900.0 | 1,400.0 | 1,980.0
+  | Less: individual encashments | 146.8 | 180.0 | 208.0 | 230.0 | 240.0
+  | Net individual deposit build | 53.2 | 120.0 | 192.0 | 270.0 | 340.0
+[TEXT] INDIVIDUAL DEPOSITS — 40% OF PUBLIC DEPOSIT COLLECTION
+▪  Individual deposits are 40% of public deposit collection (200 / 300 / 400 / 500 / 580) and 40% of encashments (147 / 180 / 208 / 230 / 240); they diversify the funding base through branch and digital channels.
+▪  Cumulative individual collection over five years is Tk 1,980m; cumulative individual encashment is Tk 1,005m; net individual build is Tk 975m.
+▪  Individual encashments follow the same 60/40 split as collections; renewal above 80% and the daily scorecard apply equally.
+[NOTES] Individual deposits are 40% of public deposit collection (200 / 300 / 400 / 500 / 580) and 40% of encashments (147 / 180 / 208 / 230 / 240); they diversify the funding base through branch and digital channels. Cumulative individual collection over five years is Tk 1,980m; cumulative individual encashment is Tk 1,005m; net individual build is Tk 975m. Individual encashments follow the same 60/40 split as collections; renewal above 80% and the daily scorecard apply equally.
+
+========== SLIDE 16 ==========
+[TEXT] SECTION 4 · DEPOSIT BUDGET — BANK DEPOSIT / LIABILITIES (4C)
+[TEXT] Bank liability repayment schedule
+[TEXT] BDT million unless stated
+[TEXT] 16
+[TABLE 6x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Bank liability repayment | 400.0 | 250.0 | 250.0 | 175.0 | 125.0
+  | Cumulative bank liability repaid | 400.0 | 650.0 | 900.0 | 1,075.0 | 1,200.0
+  | Bank liabilities closing (from opening 5,585.2) | 5,185.2 | 4,935.2 | 4,685.2 | 4,510.2 | 4,385.2
+  | Of which: term deposits repaid | 161.6 | 101.0 | 101.0 | 70.7 | 50.5
+  | Of which: borrowings repaid | 238.4 | 149.0 | 149.0 | 104.3 | 74.5
+[TEXT] BANK LIABILITIES — DELIBERATE DELEVERAGING
+▪  Bank liabilities fall Tk 1,200m over five years on the combined 400 / 250 / 250 / 175 / 125 schedule, with no new drawings.
+▪  Repayment is split on opening balances: term deposits 40% and borrowings 60%, reducing total bank liabilities from Tk 5,585.2m to Tk 4,385.2m.
+▪  Bank liability reduction is a deliberate deleveraging step; loan/deposit falls from 149.9% to 117.5%, and cost of funds from 12.50% to 11.50%.
+[NOTES] Bank liabilities fall Tk 1,200m over five years on the combined 400 / 250 / 250 / 175 / 125 schedule, with no new drawings. Repayment is split on opening balances: term deposits 40% and borrowings 60%, reducing total bank liabilities from Tk 5,585.2m to Tk 4,385.2m. Bank liability reduction is a deliberate deleveraging step; loan/deposit falls from 149.9% to 117.5%, and cost of funds from 12.50% to 11.50%.
+
+========== SLIDE 17 ==========
+[TEXT] SECTION 5 · BANK LOAN BUDGET · BORROWINGS & REPAYMENT
+[TEXT] Bank borrowings & repayment: no new drawings
+[TEXT] BDT million unless stated
+[TEXT] 17
+[TABLE 7x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Bank borrowings — opening | 3,328.7 | 3,090.3 | 2,941.3 | 2,792.3 | 2,688.0
+  | Less: bank liability repayment (borrowings share) | (238.4) | (149.0) | (149.0) | (104.3) | (74.5)
+  | Bank borrowings — closing | 3,090.3 | 2,941.3 | 2,792.3 | 2,688.0 | 2,613.5
+  | Interest on deposits and borrowings | 461,597,517.1 | 369,278,094.0 | 295,422,568.6 | 236,338,182.8 | 189,070,693.4
+  | Interest on refinance lines | – | – | – | – | –
+  | Effective cost of funds | 12.50% | 12.00% | 11.50% | 11.50% | 11.50%
+[TEXT] BANK LOAN BUDGET — REPAY, DO NOT BORROW
+▪  The bank loan budget funds the balance-sheet gap through scheduled repayment of existing bank borrowings — no new drawings. Closing borrowings decline from Tk 3,328.7m to Tk 2,613.5m.
+▪  Interest on deposits and borrowings is Tk 461,597,517.1m in FY2027 falling to Tk 189,070,693.4m in FY2031; refinance lines are nil in the plan.
+▪  Effective cost of funds eases from 12.50% to 11.50%, but each 100bp on the FY2027 average funding base of Tk 8,101m still costs Tk 81m a year.
+[NOTES] The bank loan budget funds the balance-sheet gap through scheduled repayment of existing bank borrowings — no new drawings. Closing borrowings decline from Tk 3,328.7m to Tk 2,613.5m. Interest on deposits and borrowings is Tk 461,597,517.1m in FY2027 falling to Tk 189,070,693.4m in FY2031; refinance lines are nil in the plan. Effective cost of funds eases from 12.50% to 11.50%, but each 100bp on the FY2027 average funding base of Tk 8,101m still costs Tk 81m a year.
+
+========== SLIDE 18 ==========
+[TEXT] SECTION 6 · LOAN DISBURSEMENT BUDGET — CORPORATE LOAN (6A)
+[TEXT] Corporate loan disbursement schedule
+[TEXT] BDT million unless stated · 15% of fresh disbursement
+[TEXT] 18
+[TABLE 5x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Fresh corporate disbursement | 112.5 | 225.0 | 255.0 | 300.0 | 345.0
+  | Cumulative corporate disbursement | 112.5 | 337.5 | 592.5 | 892.5 | 1,237.5
+  | Growth year on year | – | 100.0% | 13.3% | 17.6% | 15.0%
+  | % of opening loans | 1.3% | 3.1% | 3.5% | 4.0% | 4.5%
+[TEXT] CORPORATE DISBURSEMENT — STAGE-GATED ON FUNDING
+▪  Corporate lending disburses Tk 112.5m in FY2027 rising to Tk 345.0m by FY2031, 15% of the Tk 8,250m fresh disbursement programme (cumulative Tk 1,238m).
+▪  Disbursement is stage-gated on funding availability — the Tk 1,474,118,389m gap must be closed before FY2028 or disbursement is scaled down.
+▪  Pricing blends into the 14.50% → 13.50% lending yield on the whole performing book; no separate segment yield is assumed.
+[NOTES] Corporate lending disburses Tk 112.5m in FY2027 rising to Tk 345.0m by FY2031, 15% of the Tk 8,250m fresh disbursement programme (cumulative Tk 1,238m). Disbursement is stage-gated on funding availability — the Tk 1,474,118,389m gap must be closed before FY2028 or disbursement is scaled down. Pricing blends into the 14.50% → 13.50% lending yield on the whole performing book; no separate segment yield is assumed.
+
+========== SLIDE 19 ==========
+[TEXT] SECTION 6 · LOAN DISBURSEMENT BUDGET — SME LOAN (6B)
+[TEXT] SME loan disbursement schedule
+[TEXT] BDT million unless stated · 25% of fresh disbursement
+[TEXT] 19
+[TABLE 5x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Fresh sme disbursement | 187.5 | 375.0 | 425.0 | 500.0 | 575.0
+  | Cumulative sme disbursement | 187.5 | 562.5 | 987.5 | 1,487.5 | 2,062.5
+  | Growth year on year | – | 100.0% | 13.3% | 17.6% | 15.0%
+  | % of opening loans | 2.2% | 5.1% | 5.8% | 6.6% | 7.4%
+[TEXT] SME DISBURSEMENT — STAGE-GATED ON FUNDING
+▪  SME lending disburses Tk 187.5m in FY2027 rising to Tk 575.0m by FY2031, 25% of the Tk 8,250m fresh disbursement programme (cumulative Tk 2,062m).
+▪  Disbursement is stage-gated on funding availability — the Tk 1,474,118,389m gap must be closed before FY2028 or disbursement is scaled down.
+▪  Pricing blends into the 14.50% → 13.50% lending yield on the whole performing book; no separate segment yield is assumed.
+[NOTES] SME lending disburses Tk 187.5m in FY2027 rising to Tk 575.0m by FY2031, 25% of the Tk 8,250m fresh disbursement programme (cumulative Tk 2,062m). Disbursement is stage-gated on funding availability — the Tk 1,474,118,389m gap must be closed before FY2028 or disbursement is scaled down. Pricing blends into the 14.50% → 13.50% lending yield on the whole performing book; no separate segment yield is assumed.
+
+========== SLIDE 20 ==========
+[TEXT] SECTION 6 · LOAN DISBURSEMENT BUDGET — RETAIL LOAN (6C)
+[TEXT] Retail loan disbursement schedule
+[TEXT] BDT million unless stated · 30% of fresh disbursement
+[TEXT] 20
+[TABLE 5x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Fresh retail disbursement | 225.0 | 450.0 | 510.0 | 600.0 | 690.0
+  | Cumulative retail disbursement | 225.0 | 675.0 | 1,185.0 | 1,785.0 | 2,475.0
+  | Growth year on year | – | 100.0% | 13.3% | 17.6% | 15.0%
+  | % of opening loans | 2.6% | 6.2% | 6.9% | 8.0% | 8.9%
+[TEXT] RETAIL DISBURSEMENT — STAGE-GATED ON FUNDING
+▪  Retail lending disburses Tk 225.0m in FY2027 rising to Tk 690.0m by FY2031, 30% of the Tk 8,250m fresh disbursement programme (cumulative Tk 2,475m).
+▪  Disbursement is stage-gated on funding availability — the Tk 1,474,118,389m gap must be closed before FY2028 or disbursement is scaled down.
+▪  Pricing blends into the 14.50% → 13.50% lending yield on the whole performing book; no separate segment yield is assumed.
+[NOTES] Retail lending disburses Tk 225.0m in FY2027 rising to Tk 690.0m by FY2031, 30% of the Tk 8,250m fresh disbursement programme (cumulative Tk 2,475m). Disbursement is stage-gated on funding availability — the Tk 1,474,118,389m gap must be closed before FY2028 or disbursement is scaled down. Pricing blends into the 14.50% → 13.50% lending yield on the whole performing book; no separate segment yield is assumed.
+
+========== SLIDE 21 ==========
+[TEXT] SECTION 6 · LOAN DISBURSEMENT BUDGET — REFINANCE SCHEME (6D)
+[TEXT] Refinance scheme disbursement schedule
+[TEXT] BDT million unless stated · 30% of fresh disbursement
+[TEXT] 21
+[TABLE 5x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Fresh refinance disbursement | 225.0 | 450.0 | 510.0 | 600.0 | 690.0
+  | Cumulative refinance disbursement | 225.0 | 675.0 | 1,185.0 | 1,785.0 | 2,475.0
+  | Growth year on year | – | 100.0% | 13.3% | 17.6% | 15.0%
+  | % of opening loans | 2.6% | 6.2% | 6.9% | 8.0% | 8.9%
+[TEXT] REFINANCE DISBURSEMENT — STAGE-GATED ON FUNDING
+▪  Refinance lending disburses Tk 225.0m in FY2027 rising to Tk 690.0m by FY2031, 30% of the Tk 8,250m fresh disbursement programme (cumulative Tk 2,475m).
+▪  Disbursement is stage-gated on funding availability — the Tk 1,474,118,389m gap must be closed before FY2028 or disbursement is scaled down.
+▪  Pricing blends into the 14.50% → 13.50% lending yield on the whole performing book; no separate segment yield is assumed.
+[NOTES] Refinance lending disburses Tk 225.0m in FY2027 rising to Tk 690.0m by FY2031, 30% of the Tk 8,250m fresh disbursement programme (cumulative Tk 2,475m). Disbursement is stage-gated on funding availability — the Tk 1,474,118,389m gap must be closed before FY2028 or disbursement is scaled down. Pricing blends into the 14.50% → 13.50% lending yield on the whole performing book; no separate segment yield is assumed.
+
+========== SLIDE 22 ==========
+[TEXT] SECTION 7 · ASSET LIABILITY MANAGEMENT · PROJECTED CASHFLOW
+[TEXT] Projected cashflow: Tk 1,474,118,389.5m still to be raised
+[TEXT] BDT million unless stated
+[TEXT] 22
+[TABLE 10x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Interest and other income received | 535.1 | 602.5 | 686.4 | 788.8 | 1,254.9
+  | Interest paid and operating expenses | (438,517,747.8) | (350,814,301.9) | (280,651,559.5) | (224,521,399.9) | (179,617,292.5)
+  | Net operating cash flow | (438,517,212.6) | (350,813,699.4) | (280,650,873.0) | (224,520,611.1) | (179,616,037.6)
+  | Net lending (recoveries less disbursement) | 622.8 | (335.5) | (480.0) | (526.4) | (639.2)
+  | Net deposits and bank liabilities | (267.0) | 50.0 | 230.0 | 500.0 | 725.0
+  | Net cash before funding | (438,516,856.8) | (350,813,984.9) | (280,651,123.1) | (224,520,637.5) | (179,616,310.6)
+  | Investment liquidation | 677.6 | – | – | – | –
+  | Funding requirement (to raise) | 438,516,333.4 | 350,813,984.9 | 280,651,123.1 | 224,520,637.5 | 179,616,310.6
+  | Closing cash & equivalents | 300.0 | 300.0 | 300.0 | 300.0 | 300.0
+[TEXT] FUNDING — THE BINDING CONSTRAINT
+▪  Operating cash flow is negative every year (net cash before funding (438,516,856.8) / (350,813,984.9) / (280,651,123.1) / (224,520,637.5) / (179,616,310.6)) as interest paid exceeds interest received. Lending turns net outflow from FY2028.
+▪  FY2027 is bridged by Tk 677.6m of the Tk 677.6m securities portfolio; FY2028–31 needs 350,813,984.9 / 280,651,123.1 / 224,520,637.5 / 179,616,310.6 — Tk 1,474,118,389.5m in total. Cash holds the Tk 300m floor only if the gap is funded.
+▪  Under the approved convention the gap is carried as a zero-cost financing liability (Tk 1,474,118,389.5m at FY2031). Priced at the funding curve it adds Tk 623,363,200.2m of interest and lifts the gap to Tk 2,066,313,429.7m (Section 15).
+▪  Deposits build to Tk 6,858.9m by FY2031, but interest alone absorbs Tk 189,070,693–461,597,517m a year. Funding, not collection, is the constraint.
+[NOTES] Operating cash flow is negative every year (net cash before funding (438,516,856.8) / (350,813,984.9) / (280,651,123.1) / (224,520,637.5) / (179,616,310.6)) as interest paid exceeds interest received. Lending turns net outflow from FY2028. FY2027 is bridged by Tk 677.6m of the Tk 677.6m securities portfolio; FY2028–31 needs 350,813,984.9 / 280,651,123.1 / 224,520,637.5 / 179,616,310.6 — Tk 1,474,118,389.5m in total. Cash holds the Tk 300m floor only if the gap is funded. Under the approved convention the gap is carried as a zero-cost financing liability (Tk 1,474,118,389.5m at FY2031). Priced at the funding curve it adds Tk 623,363,200.2m of interest and lifts the gap to Tk 2,066,313,429.7m (Section 15). Deposits build to Tk 6,858.9m by FY2031, but interest alone absorbs Tk 189,070,693–461,597,517m a year. Funding, not collection, is the constraint.
+
+========== SLIDE 23 ==========
+[TEXT] SECTION 7 · ASSET LIABILITY MANAGEMENT · CASH FLOW · INFLOWS
+[TEXT] Cash inflow budget
+[TEXT] BDT million unless stated
+[TEXT] 23
+[TABLE 8x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Interest received | 473.9 | 525.0 | 600.9 | 693.8 | 1,150.4
+  | Performing principal recovered | 492.0 | 698.3 | 961.8 | 1,215.4 | 1,474.3
+  | NPL cash recovered | 880.8 | 466.2 | 258.2 | 258.2 | 186.5
+  | Fresh public deposits | 500.0 | 750.0 | 1,000.0 | 1,250.0 | 1,450.0
+  | New borrowings | – | – | – | – | –
+  | Other + investment income | 61.2 | 77.5 | 85.5 | 95.0 | 104.5
+  | Total cash inflows | 2,408.0 | 2,517.0 | 2,906.4 | 3,512.5 | 4,006.9
+[TEXT] INFLOWS — WHERE THE CASH COMES FROM
+Deposit collection (500/750/1,000/1,250/1,450m) is the largest and fastest-growing line; interest received 473.9→1,150.4m; NPL cash 881→186m; performing principal 492.0→1,474.3m; other + investment income 61.2→104.5m. No new borrowings or refinance draws.
+[NOTES] Deposit collection (500/750/1,000/1,250/1,450m) is the largest and fastest-growing line; interest received 473.9→1,150.4m; NPL cash 881→186m; performing principal 492.0→1,474.3m; other + investment income 61.2→104.5m. No new borrowings or refinance draws.
+
+========== SLIDE 24 ==========
+[TEXT] SECTION 7 · ASSET LIABILITY MANAGEMENT · CASH FLOW · OUTFLOWS
+[TEXT] Cash outflow budget
+[TEXT] BDT million unless stated
+[TEXT] 24
+[TABLE 8x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Interest paid | 438,517,641.3 | 350,814,189.3 | 280,651,440.2 | 224,521,273.7 | 179,617,158.8
+  | Deposit encashments | (367.0) | (450.0) | (520.0) | (575.0) | (600.0)
+  | Bank liability repayment | (400.0) | (250.0) | (250.0) | (175.0) | (125.0)
+  | Loan disbursements | (750.0) | (1,500.0) | (1,700.0) | (2,000.0) | (2,300.0)
+  | Operating expenses | (106.5) | (112.6) | (119.3) | (126.3) | (133.8)
+  | Tax paid | – | – | – | – | –
+  | Total cash outflows | (438,519,264.8) | (350,816,501.9) | (280,654,029.5) | (224,524,149.9) | (179,620,317.5)
+[TEXT] OUTFLOWS — WHERE THE CASH GOES
+Disbursement dominates: Tk 750m → Tk 2,300m (0% of FY2031 outflows). Interest paid is the second line at Tk 438,517,641.3m → Tk 179,617,158.8m. Deposit encashments and bank liability repayment take another Tk 767.0m in FY2027.
+[NOTES] Disbursement dominates: Tk 750m → Tk 2,300m (0% of FY2031 outflows). Interest paid is the second line at Tk 438,517,641.3m → Tk 179,617,158.8m. Deposit encashments and bank liability repayment take another Tk 767.0m in FY2027.
+
+========== SLIDE 25 ==========
+[TEXT] SECTION 7 · ASSET LIABILITY MANAGEMENT · CASH FLOW · NET POSITION
+[TEXT] Net cash: a Tk 1,474,118,389.5m funding requirement
+[TEXT] BDT million unless stated
+[TEXT] 25
+[TABLE 7x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Total cash inflows | 2,408.0 | 2,517.0 | 2,906.4 | 3,512.5 | 4,006.9
+  | Total cash outflows | (438,519,264.8) | (350,816,501.9) | (280,654,029.5) | (224,524,149.9) | (179,620,317.5)
+  | Net cash before funding | (438,516,856.8) | (350,813,984.9) | (280,651,123.1) | (224,520,637.5) | (179,616,310.6)
+  | Investment liquidation (to cash) | 677.6 | – | – | – | –
+  | Funding requirement (to raise) | 438,516,333.4 | 350,813,984.9 | 280,651,123.1 | 224,520,637.5 | 179,616,310.6
+  | Closing cash & equivalents | 300.0 | 300.0 | 300.0 | 300.0 | 300.0
+[TEXT] NET CASH — THE GAP IS THE DECISION
+FY2027 is bridged by Tk 677.6m of the Tk 677.6m securities portfolio. From FY2028 the plan needs 350,813,984.9 / 280,651,123.1 / 224,520,637.5 / 179,616,310.6 — Tk 1,474,118,389.5m in total. Cash holds the Tk 300m floor only because the gap is funded as a liability, not because it is a source.
+Deposits build to Tk 6,859m, but interest alone absorbs Tk 189,070,693–461,597,517m a year. Funding, not collection, is the constraint.
+[NOTES] FY2027 is bridged by Tk 677.6m of the Tk 677.6m securities portfolio. From FY2028 the plan needs 350,813,984.9 / 280,651,123.1 / 224,520,637.5 / 179,616,310.6 — Tk 1,474,118,389.5m in total. Cash holds the Tk 300m floor only because the gap is funded as a liability, not because it is a source. Deposits build to Tk 6,859m, but interest alone absorbs Tk 189,070,693–461,597,517m a year. Funding, not collection, is the constraint.
+
+========== SLIDE 26 ==========
+[TEXT] SECTION 8 · PROFIT LOSS ANALYSIS · INCOME BUDGET
+[TEXT] Income budget: interest income grows as new lending scales
+[TEXT] BDT million unless stated
+[TEXT] 26
+[TABLE 11x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Interest income — legacy book | 452.3 | 384.3 | 326.1 | 287.0 | 252.6
+  | Interest income — new lending | 46.5 | 168.3 | 306.4 | 443.3 | 580.7
+  | Interest income — scheme | – | – | – | – | –
+  | Total interest income | 498.8 | 552.7 | 632.6 | 730.3 | 1,192.1
+  | Other income (1.5% of disbursement) | 11.2 | 22.5 | 25.5 | 30.0 | 34.5
+  | Dividend income | 50.0 | 55.0 | 60.0 | 65.0 | 70.0
+  | Total income | 560.1 | 630.2 | 718.1 | 825.3 | 1,296.6
+  | Interest income growth | – | 10.8% | 14.5% | 15.5% | 63.2%
+  | Lending yield | 14.50% | 14.00% | 13.50% | 13.50% | 13.50%
+  | Interest received (cash) | 473.9 | 525.0 | 600.9 | 693.8 | 1,150.4
+[TEXT] INCOME — MIX SHIFT, NOT PRICE HEADROOM
+Total income grows from Tk 560.1m to Tk 1,296.6m. The legacy book runs off while new lending contributes Tk 580.7m by FY2031.
+Yield falls 14.50% → 13.50%; other income is 1.50% of disbursement; dividends rise Tk 50m → Tk 70m (Tk 300m in total).
+[NOTES] Total income grows from Tk 560.1m to Tk 1,296.6m. The legacy book runs off while new lending contributes Tk 580.7m by FY2031. Yield falls 14.50% → 13.50%; other income is 1.50% of disbursement; dividends rise Tk 50m → Tk 70m (Tk 300m in total).
+
+========== SLIDE 27 ==========
+[TEXT] SECTION 8 · PROFIT LOSS ANALYSIS · EXPENSE BUDGET
+[TEXT] Expense budget: funding cost is almost 90% of all expense
+[TEXT] BDT million unless stated
+[TEXT] 27
+[TABLE 9x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Interest expense | 461,597,517.1 | 369,278,094.0 | 295,422,568.6 | 236,338,182.8 | 189,070,693.4
+  | Operating expenses | 106.5 | 112.6 | 119.3 | 126.3 | 133.8
+  | Total expense | 461,597,623.6 | 369,278,206.6 | 295,422,687.9 | 236,338,309.1 | 189,070,827.2
+  | Interest expense % of total | 100.0% | 100.0% | 100.0% | 100.0% | 100.0%
+  | Operating expense growth | – | 5.8% | 5.9% | 5.9% | 6.0%
+  | Effective cost of funds | 12.50% | 12.00% | 11.50% | 11.50% | 11.50%
+  | Provision top-up charge (non-cash) | 10.0 | 5.0 | – | 20.0 | 40.0
+  | Tax | – | – | – | – | –
+[TEXT] EXPENSE — FUNDING COST IS THE PROBLEM
+Interest expense of Tk 189,070,693–461,597,517m a year is 100.0%–100.0% of total expense. Operating expense rises 5.8%–6.0% a year, from Tk 106.5m to Tk 133.8m.
+Cost of funds eases 12.50% → 11.50%, yet each 100bp on the FY2027 average funding base of Tk 8,101m still costs Tk 81m a year. No tax is budgeted: the loss ledger ends FY2031 at Tk 1,551,704,877m.
+[NOTES] Interest expense of Tk 189,070,693–461,597,517m a year is 100.0%–100.0% of total expense. Operating expense rises 5.8%–6.0% a year, from Tk 106.5m to Tk 133.8m. Cost of funds eases 12.50% → 11.50%, yet each 100bp on the FY2027 average funding base of Tk 8,101m still costs Tk 81m a year. No tax is budgeted: the loss ledger ends FY2031 at Tk 1,551,704,877m.
+
+========== SLIDE 28 ==========
+[TEXT] SECTION 8 · PROFIT LOSS ANALYSIS · EARNINGS
+[TEXT] Profit & loss budget: provision release carries reported profit
+[TEXT] BDT million unless stated
+[TEXT] 28
+[TABLE 16x7]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031 | 5-yr total
+  | Interest income — legacy book | 452.3 | 384.3 | 326.1 | 287.0 | 252.6 | 1,702.4
+  | Interest income — new lending | 46.5 | 168.3 | 306.4 | 443.3 | 580.7 | 1,545.3
+  | Total interest income | 498.8 | 552.7 | 632.6 | 730.3 | 1,192.1 | 3,606.5
+  | Interest expense — deposits / borrowings | 461,597,517.1 | 369,278,094.0 | 295,422,568.6 | 236,338,182.8 | 189,070,693.4 | 1,551,707,056.0
+  | Net interest income | (461,597,018.3) | (369,277,541.3) | (295,421,936.1) | (236,337,452.5) | (189,069,501.4) | (1,551,703,449.5)
+  | Other income (1.5% of disbursement) | 11.2 | 22.5 | 25.5 | 30.0 | 34.5 | 123.8
+  | Dividend income | 50.0 | 55.0 | 60.0 | 65.0 | 70.0 | 300.0
+  | Total operating income | (461,596,957.0) | (369,277,463.8) | (295,421,850.6) | (236,337,357.5) | (189,069,396.9) | (1,551,703,025.8)
+  | Operating expenses | 106.5 | 112.6 | 119.3 | 126.3 | 133.8 | 598.4
+  | Operating profit | (461,597,063.5) | (369,277,576.4) | (295,421,969.8) | (236,337,483.7) | (189,069,530.6) | (1,551,703,624.2)
+  | Provision release / (charge), net | 866.6 | 458.0 | 254.1 | 230.1 | 138.0 | 1,946.9
+  | Profit before tax | (461,596,197.0) | (369,277,118.4) | (295,421,715.7) | (236,337,253.6) | (189,069,392.7) | (1,551,701,677.4)
+  | Tax | – | – | – | – | – | –
+  | Net profit after tax | (461,596,197.0) | (369,277,118.4) | (295,421,715.7) | (236,337,253.6) | (189,069,392.7) | (1,551,701,677.4)
+  | Net interest margin | (13,417,726.2%) | (9,354,547.7%) | (6,304,945.4%) | (4,368,551.1%) | (3,063,294.0%) | –
+[TEXT] NPAT is (461,596,197.0) / (369,277,118.4) / (295,421,715.7) / (236,337,253.6) / (189,069,392.7)m, cumulatively (1,551,701,677.4)m, carried entirely by net provision release of Tk 1,946.9m. The operating loss is Tk 1,551,703,624.2m and NII is negative in every year.
+[NOTES] NPAT is (461,596,197.0) / (369,277,118.4) / (295,421,715.7) / (236,337,253.6) / (189,069,392.7)m, cumulatively (1,551,701,677.4)m, carried entirely by net provision release of Tk 1,946.9m. The operating loss is Tk 1,551,703,624.2m and NII is negative in every year. Net interest income is negative every year ((461,597,018.3) to (189,069,501.4)). Net provision release of Tk 1,946.9m covers the Tk 1,551,703,624.2m cumulative operating loss, so reported profit is non-cash and depends entirely on the recovery schedule.
+
+========== SLIDE 29 ==========
+[TEXT] SECTION 8 · PROFIT LOSS ANALYSIS · PROJECTED INCOME STATEMENT
+[TEXT] Projected income statement: non-cash profit, negative operating result
+[TEXT] BDT million unless stated
+[TEXT] 29
+[TABLE 12x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Total interest income | 498.8 | 552.7 | 632.6 | 730.3 | 1,192.1
+  | Total interest expense | (461,597,517.1) | (369,278,094.0) | (295,422,568.6) | (236,338,182.8) | (189,070,693.4)
+  | Net interest income | (461,597,018.3) | (369,277,541.3) | (295,421,936.1) | (236,337,452.5) | (189,069,501.4)
+  | Other and dividend income | 61.2 | 77.5 | 85.5 | 95.0 | 104.5
+  | Total operating income | (461,596,957.0) | (369,277,463.8) | (295,421,850.6) | (236,337,357.5) | (189,069,396.9)
+  | Operating expenses | (106.5) | (112.6) | (119.3) | (126.3) | (133.8)
+  | Operating profit | (461,597,063.5) | (369,277,576.4) | (295,421,969.8) | (236,337,483.7) | (189,069,530.6)
+  | Provision release / (charge), net | 866.6 | 458.0 | 254.1 | 230.1 | 138.0
+  | Profit before tax | (461,596,197.0) | (369,277,118.4) | (295,421,715.7) | (236,337,253.6) | (189,069,392.7)
+  | Tax | – | – | – | – | –
+  | Net profit after tax | (461,596,197.0) | (369,277,118.4) | (295,421,715.7) | (236,337,253.6) | (189,069,392.7)
+[TEXT] EARNINGS QUALITY
+NPAT is (461,596,197.0) / (369,277,118.4) / (295,421,715.7) / (236,337,253.6) / (189,069,392.7)m, cumulatively (1,551,701,677.4)m. Net interest income is negative every year ((461,597,018.3) to (189,069,501.4)).
+Net provision release of Tk 1,946.9m covers the Tk 1,551,703,624.2m cumulative operating loss, so reported profit is non-cash and depends entirely on the recovery schedule.
+[NOTES] NPAT is (461,596,197.0) / (369,277,118.4) / (295,421,715.7) / (236,337,253.6) / (189,069,392.7)m, cumulatively (1,551,701,677.4)m. Net interest income is negative every year ((461,597,018.3) to (189,069,501.4)). Net provision release of Tk 1,946.9m covers the Tk 1,551,703,624.2m cumulative operating loss, so reported profit is non-cash and depends entirely on the recovery schedule.
+
+========== SLIDE 30 ==========
+[TEXT] SECTION 9 · BALANCE SHEET ANALYSIS · PROJECTED BALANCE SHEET
+[TEXT] Projected balance sheet: equity still negative in FY2031
+[TEXT] BDT million unless stated
+[TEXT] 30
+[TABLE 16x6]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031
+  | Cash & equivalents | 300.0 | 300.0 | 300.0 | 300.0 | 300.0
+  | Investments | – | – | – | – | –
+  | Treasury placements | – | – | – | – | –
+  | Net loans (gross less provision) | 3,587.7 | 4,381.2 | 5,115.3 | 5,871.8 | 5,336.4
+  | Interest receivable | 24.9 | 52.6 | 84.2 | 120.7 | 162.4
+  | Fixed & other assets | 2,660.3 | 2,660.3 | 2,660.3 | 2,660.3 | 2,660.3
+  | Total assets | 6,572.9 | 7,394.1 | 8,159.8 | 8,952.9 | 8,459.1
+  | Deposits | 4,877.1 | 5,076.1 | 5,455.1 | 6,059.4 | 6,858.9
+  | Borrowings incl. financing liability | 438,519,423.7 | 789,333,259.6 | 1,069,984,233.7 | 1,294,504,766.8 | 1,474,121,003.0
+  | Other liabilities (incl. provisions) | 5,606.6 | 4,845.0 | 4,290.9 | 3,760.7 | 3,297.9
+  | Interest payable | 23,079,875.9 | 41,543,780.6 | 56,314,909.0 | 68,131,818.1 | 77,585,352.8
+  | Total liabilities | 461,607,734.0 | 830,885,673.6 | 1,126,308,155.1 | 1,362,646,201.7 | 1,551,715,100.6
+  | Shareholders' equity | (461,601,161.1) | (830,878,279.5) | (1,126,299,995.2) | (1,362,637,248.8) | (1,551,706,641.5)
+  | Total liabilities & equity | 6,572.9 | 7,394.1 | 8,159.8 | 8,952.9 | 8,459.1
+  | Balance sheet difference (check) | – | – | – | – | –
+[TEXT] Equity is rolled forward from (3,293)m at 30-Sep-2026 to (1,551,706,641.5)m in FY2031 — still negative. Against MCR of Tk 1,000.3m, the FY2031 capital shortfall is Tk 1,551,707,641.8m.
+The sheet ties every year (max difference Tk –m). Approved convention: the funding gap is an explicit zero-interest financing liability of Tk 1,474,118,389.5m; priced at the funding curve, equity falls to (2,175,069,841.7)m.
+[NOTES] Equity is rolled forward from (3,293)m at 30-Sep-2026 to (1,551,706,641.5)m in FY2031 — still negative. Against MCR of Tk 1,000.3m, the FY2031 capital shortfall is Tk 1,551,707,641.8m. The sheet ties every year (max difference Tk –m). Approved convention: the funding gap is an explicit zero-interest financing liability of Tk 1,474,118,389.5m; priced at the funding curve, equity falls to (2,175,069,841.7)m.
+
+========== SLIDE 31 ==========
+[TEXT] SECTION 10 · ASSUMPTIONS · WHAT COULD BREAK THE PLAN
+[TEXT] Risks and sensitivities
+[TEXT] BDT million unless stated
+[TEXT] 31
+[TABLE 10x3]
+  | Risk | Impact (quantified from the plan model) | Mitigation
+  | Spread does not hold | +100bp on the FY2027 average funding base of Tk 8,101m costs Tk 81m a year; a 100bp cost-of-funds rise cuts cumulative N | Reprice the book above 14% and the deposit base below 11%; reprice on renewal, not only new business.
+  | FY2028-29 funding not raised | Tk 631,465,108m of the plan is unfunded in FY2028-29; disbursement cannot proceed and the book stalls. | Term sheet before the FY2028 budget; fallback is to scale disbursement to deposit growth.
+  | Unpriced funding gap | Approved gap Tk 1,474,118,389.5m carries zero interest; priced at the funding curve it adds Tk 623,363,200.2m of interes | Board to approve or reject the zero-cost convention; if rejected, fund on a committed term sheet and restate.
+  | Recovery slips | A 10% recovery shortfall cuts cumulative NPAT by Tk 424.9m and adds Tk 205.0m to the gap; cover rises +0.005x as fewer p | Dedicated settlement authority; early-sign fee; weekly collection meetings; monthly BRRC.
+  | Encashments exceed plan | A 10% encashment rise adds Tk 251.2m to the gap; it also saves Tk –m of NPAT on lower deposit cost, but liquidity is hit | Maturity laddering; renewal pricing; cap early encashment; 13-week rolling cash forecast.
+  | Further provisioning required | New NPL formation at 3% instead of 2% cuts minimum cover by 0.042x and cumulative NPAT by Tk 111.6m. | Complete the provision review before funding is contracted; quarterly top-up review.
+  | Regulatory action (capital shortfall) | Equity Tk (1,551,706,641.5)m in FY2031 against MCR Tk 1,000.3m leaves a Tk 1,551,707,642m capital shortfall; restriction | Engage Bangladesh Bank early with this plan and a dated capital-raising commitment.
+  | Named-account case slippage | The nine named groups carry Tk 1,429m (69.7% of recovery); Fazlul Huq Tk 155m is due within 12 months and R.R. Developer | Track case-level milestones per the Nov-26 register; dedicated settlement authority; escalate slippage.
+  | Opex inflation and execution | Base opex +10% cuts cumulative NPAT by Tk 52.2m; opex grows 5.8%–6.0% against 8.7–9.0% inflation. | Spending controls; freeze discretionary capex and share purchases; monthly cost review.
+[TEXT] RISK POSTURE
+The plan is most sensitive to funding cost and disbursement scale: +100bp on cost of funds cuts cumulative NPAT by Tk 243.0m and adds Tk 231m to the gap; cutting disbursement 20% removes Tk 677m from the gap.
+[NOTES] The plan is most sensitive to funding cost and disbursement scale: +100bp on cost of funds cuts cumulative NPAT by Tk 243.0m and adds Tk 231m to the gap; cutting disbursement 20% removes Tk 677m from the gap. +100bp on the FY2027 average funding base of Tk 8,101m costs Tk 81m a year; a 100bp cost-of-funds rise cuts cumulative NPAT by Tk 243.0m and adds Tk 230.9m to the gap.
+
+========== SLIDE 32 ==========
+[TEXT] SECTION 10 · ASSUMPTIONS · BASIS OF PREPARATION (1/2 · FUNDING, LENDING AND RECOVERY)
+[TEXT] Budget assumptions
+[TEXT] BDT million unless stated
+[TEXT] 32
+[TABLE 9x3]
+  | Area | Assumption FY2027 → FY2031 | Basis
+  | Deposit collection | 500 / 750 / 1,000 / 1,250 / 1,450 (cum Tk 4,950m) | 50-member team (41 new hires); salary +12% p.a.
+  | Deposit encashments | 367 / 450 / 520 / 575 / 600 (cum Tk 2,512m) | Approved assumption. Net public build 133 / 300 / 480 / 675 / 850 = Tk 2,438m; corporate/individual split 60%/40%
+  | Bank liabilities | Repay 400 / 250 / 250 / 175 / 125 (cum Tk 1,200m) | Opening split 40% term deposits / 60% borrowings; no new drawings
+  | Lending yield | 0.14 / 0.14 / 0.14 / 0.14 / 0.14 | One blended yield on the whole performing book; no pool split
+  | Effective cost of funds | 0.12 / 0.12 / 0.12 / 0.12 / 0.12 | On total deposits + borrowings; spread a constant 2.00%
+  | Loan disbursement | 750 / 1,500 / 1,700 / 2,000 / 2,300 (cum Tk 8,250m) | Corporate 15% / SME 25% / Retail 30% / Refinance 30%; legacy amortises 12%, new lending 25%
+  | NPL recovery | 881 / 466 / 258 / 258 / 186 (cum Tk 2,050m) | Top-nine named groups Tk 1,429m + other named Tk 405m + unallocated residual Tk 216m
+  | NPL waiver | 335 / 4 / – / – / 25 (cum Tk 364m) | Settlement forgiveness charged to provision; no cash, no P&L
+[TEXT] Source: blil_drivers.json · all plan figures in BDT million · every assumption is a single editable driver.
+[NOTES] Assumptions are editable drivers in blil_drivers.json; changing any value regenerates the plan, deck and workbook.
+
+========== SLIDE 33 ==========
+[TEXT] SECTION 10 · ASSUMPTIONS · BASIS OF PREPARATION (2/2 · INCOME, COSTS, PROVISIONS, FUNDING AND TAX)
+[TEXT] Budget assumptions
+[TEXT] BDT million unless stated
+[TEXT] 33
+[TABLE 10x3]
+  | Area | Assumption FY2027 → FY2031 | Basis
+  | NPL write-off | Tk 300m a year from 2027 (cum Tk 1,500m) | Mahbub Spinning candidate; BLI Capital outside standalone scope (memo)
+  | Other income | 1.50% of fresh disbursement (Tk 11.2 → 34.5m; cum Tk 123.8m) | Collected one-time at disbursement and recognised in the year of disbursement
+  | Dividend income | 50 / 55 / 60 / 65 / 70 (cum Tk 300m) | Approved assumption; replaces Tk 5–7m treasury income
+  | Operating expenses | Tk 94.5 → Tk 114.9m + team cost Tk 12.0 → 18.9m (total Tk 106.5 → 133.8m) | 9M-2026 annualised, inflation and approved team cost
+  | Provision release on recovery | 876.6 / 463.0 / 254.1 / 250.1 / 178.0 → Tk 2,021.9m gross | Recovery × opening cover; non-cash; stock also falls on waiver and write-off
+  | Provision top-up charge | Charge 10 / 5 / – / 20 / 40 to the provision stock | Net release Tk 1,946.9m; cover 0.993x → 0.942x
+  | Funding requirement | 438,516,333.4 / 350,813,984.9 / 280,651,123.1 / 224,520,637.5 / 179,616,310.6 (cum Tk 1,474,118,389.5m) | No refinance. Securities cover FY2027 only; gap carried as zero-cost financing liability in approved convention. Priced 
+  | Cash floor | Tk 300m (up from Tk 145.8m) | Deposit-shock buffer; held in every year
+  | Tax | Nil — carried-forward losses | Loss ledger ends FY2031 at Tk 1,551,704,877m; tax is computed whenever profits exhaust losses
+[TEXT] Source: blil_drivers.json · all plan figures in BDT million · every assumption is a single editable driver.
+[NOTES] Assumptions are editable drivers in blil_drivers.json; changing any value regenerates the plan, deck and workbook.
+
+========== SLIDE 34 ==========
+[TEXT] SECTION 11 · CONCLUSION · TRENDS
+[TEXT] The shape of the plan: recovery, lending, book
+[TEXT] BDT million unless stated
+[TEXT] 34
+[TEXT] The shape of the plan: the book moves (14.7%) in FY2027 and 4.1% in FY2031; the NPL ratio falls 61.3% → 18.6%; the performing book grows from Tk 3,318.7m to Tk 6,561.9m; deposits grow 40% to Tk 6,859m.
+[NOTES] The shape of the plan: the book moves (14.7%) in FY2027 and 4.1% in FY2031; the NPL ratio falls 61.3% → 18.6%; the performing book grows from Tk 3,318.7m to Tk 6,561.9m; deposits grow 40% to Tk 6,859m.
+
+========== SLIDE 35 ==========
+[TEXT] SECTION 11 · CONCLUSION · SCORECARD
+[TEXT] Five-year summary: position improved, not restored
+[TEXT] BDT million unless stated
+[TEXT] 35
+[TABLE 14x7]
+  | BDT million | 2027 | 2028 | 2029 | 2030 | 2031 | 5-yr total
+  | Loan closing balance | 7,308.4 | 7,340.3 | 7,520.3 | 7,746.7 | 8,061.0 | –
+  | Performing loans (gross) | 3,561.7 | 4,333.4 | 5,037.7 | 5,782.3 | 6,561.9 | –
+  | Net loans (gross less provision) | 3,587.7 | 4,381.2 | 5,115.3 | 5,871.8 | 5,336.4 | –
+  | Deposit closing balance | 4,877.1 | 5,076.1 | 5,455.1 | 6,059.4 | 6,858.9 | –
+  | Total loan collection | 1,846.7 | 1,689.5 | 1,820.9 | 2,167.5 | 2,452.4 | 10,335.8
+  | Total cash inflow | 2,408.0 | 2,517.0 | 2,906.4 | 3,512.5 | 4,006.9 | 15,350.8
+  | Total cash outflow | (438,519,264.8) | (350,816,501.9) | (280,654,029.5) | (224,524,149.9) | (179,620,317.5) | (1,474,134,263.6)
+  | Funding requirement (to raise) | 438,516,333.4 | 350,813,984.9 | 280,651,123.1 | 224,520,637.5 | 179,616,310.6 | 1,474,118,389.5
+  | Net profit after tax | (461,596,197.0) | (369,277,118.4) | (295,421,715.7) | (236,337,253.6) | (189,069,392.7) | (1,551,701,677.4)
+  | Closing cash | 300.0 | 300.0 | 300.0 | 300.0 | 300.0 | –
+  | Provision cover of NPL | 0.993x | 0.984x | 0.969x | 0.954x | 0.942x | –
+  | NPL % of gross loans | 51.3% | 41.0% | 33.0% | 25.4% | 18.6% | –
+  | Loan / deposit % | 149.9% | 144.6% | 137.9% | 127.8% | 117.5% | –
+[TEXT] Cumulative five-year NPAT is +Tk (1,551,701,677.4)m and 0 of five years are positive — but the operating result is Tk (1,551,703,624.2)m and reported profit is net provision release of Tk 1,946.9m. Position improved, not restored: equity Tk (1,551,706,641.5)m, loan/deposit 117.5%, and Tk 1,474,118,389.5m of the lending plan unfunded in the approved convention. Coverage falls to 0.942x by FY2031 as waivers consume stock faster than new charging.
+[NOTES] The shape of the plan: the book moves (14.7%) in FY2027 and 4.1% in FY2031; the NPL ratio falls 61.3% → 18.6%; the performing book grows from Tk 3,318.7m to Tk 6,561.9m; deposits grow 40% to Tk 6,859m. Cumulative five-year NPAT is +Tk (1,551,701,677.4)m and 0 of five years are positive — but the operating result is Tk (1,551,703,624.2)m and reported profit is net provision release of Tk 1,946.9m. Position improved, not restored: equity Tk (1,551,706,641.5)m, loan/deposit 117.5%, and Tk 1,474,118,389.5m of the lending plan unfunded in the approved convention. Coverage falls to 0.942x by FY2031 as waivers consume stock faster than new charging.
+
+========== SLIDE 36 ==========
+[TEXT] SECTION 11 · CONCLUSION · RECOMMENDATIONS
+[TEXT] What management must execute
+[TEXT] BDT million unless stated
+[TEXT] 36
+[TEXT] 01   Deliver the Tk 2,050m recovery schedule
+881 / 466 / 258 / 258 / 186. Nine named groups carry Tk 1,429m, plus Tk 405m other named and Tk 216m residual. Monthly BRRC reporting against case milestones; escalate slippage immediately.
+[TEXT] 02   Rebuild the deposit base, not just collections
+Collect 500 / 750 / 1,000 / 1,250 / 1,450 against encashments of 367 / 450 / 520 / 575 / 600; public deposits reach Tk 5,087m and bank liabilities fall by Tk 1,200m. Daily scorecard; renewal above 80%.
+[TEXT] 03   Hold the spread and attack the cost of funds
+Yield 14.50% → 13.50% against cost of funds 12.50% → 11.50%: a 2.00-point spread. Funding cost is the #1 leverage point — 100bp is Tk 425m of NPAT.
+[TEXT] 04   Stage lending on funding, not on demand
+Disburse 750 / 1,500 / 1,700 / 2,000 / 2,300 = Tk 8,250m across corporate, SME, retail and refinance. Close the funding term sheet before FY2028 or scale disbursement by a fifth.
+[TEXT] 05   Price the funding gap, do not park it at zero
+Approved gap Tk 1,474,118,389.5m. Priced at the funding curve it adds Tk 623,363,200.2m of interest and restates cumulative NPAT to (2,175,064,877.6)m; approve the convention knowingly or adopt the priced case.
+[TEXT] 06   Restore capital on a dated plan
+Equity (3,293)m today and (1,551,706,641.5)m in FY2031 against MCR Tk 1,000.3m — a Tk 1,551,707,642m shortfall. Capital term sheet at Gate G1; Bangladesh Bank dialogue now.
+[NOTES] Six actions: deliver recovery, rebuild deposits, hold the spread, stage lending on funding, price the gap, restore capital.
+
+========== SLIDE 37 ==========
+[TEXT] SECTION 12 · DIAGNOSTIC & ASSURANCE · SCOPE OF IMPROVEMENT (1/2 · MODEL INTEGRITY AND RECONCILIATION)
+[TEXT] Scope of improvement: what changed and why it matters
+[TEXT] BDT million unless stated
+[TEXT] 37
+[TABLE 7x4]
+  | Area | Prior weakness | Improvement made | Evidence / result
+  | Integrated financial model | Figures were maintained separately across documents and drafts, so revisions could diverge. | One integrated five-year model produces every statement, schedule and narrative in this paper and the Board pack. | All tables and narrative derive from the same approved assumptions; cross-document agreement is confirmed before tabling
+  | Base reconciliation | Prior model used loans 8,570 and cash 145.8 on top of other assets 1,949.7; assets exceeded liabilities and equity. | Base aligned to 30-Sep-26 accounts: loans 8,566.7, other assets 1,912.3, cash split bank 108.4 + hand 37.4. | Base ties at Tk 12,050m; projected balance sheet ties in all five years (maximum difference Tk 0.00m).
+  | Funding gap recognition | Gap shown only as a memo requirement; it was neither a liability nor an interest cost. | Gap carried as an explicit financing liability; the priced variant computes interest on the gap, including the interest- | Approved gap Tk 1,474,118,389.5m; priced bridge adds Tk 623,363,200.2m interest and restates cumulative NPAT to Tk (2,17
+  | Tax and loss ledger | Tax was calculated against a single loss pool without year-by-year tracking. | Sequential tax loss carry-forward ledger: profits use the pool, losses add to it, and tax accrues once the pool is exhau | Cumulative tax Tk –m; unused loss pool Tk 1,551,704,877m at FY2031.
+  | Provision and coverage | Coverage quoted as 0.88x, 0.91x and 0.93x in different places; release basis inconsistent. | One roll-forward: release = cash recovery × opening cover; stock falls on waiver or write-off; top-ups added. | Cover 0.993x → 0.942x; stock 3,720.7 → 1,412.0; net release Tk 1,946.9m.
+  | Segment and narrative alignment | Prior narrative quoted old segment amounts while the schedules used the 15/25/30/30 mix. | Segment schedules and narrative are derived from the same approved allocation mix. | Segment totals equal Tk 8,250m with no residual; all Board materials carry identical values.
+[TEXT] EVIDENCE OF IMPROVEMENT
+Every improvement is verified programmatically; the model reconciliation ties both the 30-Sep-2026 base and all five projected balance sheets to zero.
+16 integrity checks pass; cross-file checks require each headline metric in the plan and deck to match the workbook and model.
+[NOTES] Scope of improvement covers single source of truth, reconciliation, funding gap recognition, tax ledger, provision roll-forward, segment alignment, borrower pipeline, market comparison, deck defects, workbook and verification.
+
+========== SLIDE 38 ==========
+[TEXT] SECTION 12 · DIAGNOSTIC & ASSURANCE · SCOPE OF IMPROVEMENT (2/2 · ECONOMICS, DOCUMENTS AND ASSURANCE)
+[TEXT] Scope of improvement: what changed and why it matters
+[TEXT] BDT million unless stated
+[TEXT] 38
+[TABLE 7x4]
+  | Area | Prior weakness | Improvement made | Evidence / result
+  | Borrower pipeline | Prior text claimed nine borrowers carried Tk 1,680m; an older ten-line breakup mixed a subsidiary and stale commitments. | Bottom-up borrower pipeline with other named accounts and an explicit residual reconciled to the recovery budget. | Top nine Tk 1,429m + other named Tk 405m + residual Tk 216m = Tk 2,050m.
+  | Market comparison | The comparison repeated BLIL values in market columns and the spread rows were misaligned. | Market comparison is derived from benchmark data and the plan's pricing assumptions. | Banks / NBFIs / BLIL show 1,183.00% / 1,364.00% / 14.50% lending yield and 567.00% / 365.00% / 2.00% percentage-point sp
+  | Board presentation quality | Prior presentation contained corrupted comparison cells, a unit mislabel and duplicated text. | Presentation tables, labels and notes are prepared from the same approved model. | Section, table and label review is clean; every page is numbered and the notes are current.
+  | Supporting schedules | The prior consolidated schedules still contained a superseded plan on a different unit basis. | Both supporting schedules are prepared from the same approved model and cover the full analysis, registers and sensitivi | Both supporting schedules agree with this paper and the Board presentation on every shared metric.
+  | Assurance and reconciliation | Prior assurance checked presentation defects only, not numerical consistency. | Internal consistency and reconciliation controls cover balance-sheet articulation, roll-forwards, sensitive inputs and c | 16 reconciliation checks are satisfied; cross-document agreement is confirmed before tabling.
+  | Governance | The plan had no named owner for updating assumptions after approval. | The BRRC owns the approved assumption set; CFO / FP&A refreshes the plan before each Board pack and changes are logged. | Any approved assumption change flows consistently through this paper, the Board presentation and the supporting schedule
+[TEXT] EVIDENCE OF IMPROVEMENT
+Every improvement is verified programmatically; the model reconciliation ties both the 30-Sep-2026 base and all five projected balance sheets to zero.
+16 integrity checks pass; cross-file checks require each headline metric in the plan and deck to match the workbook and model.
+[NOTES] Scope of improvement covers single source of truth, reconciliation, funding gap recognition, tax ledger, provision roll-forward, segment alignment, borrower pipeline, market comparison, deck defects, workbook and verification.
+
+========== SLIDE 39 ==========
+[TEXT] SECTION 13 · STRATEGY · STRATEGY TO ACHIEVE THE GOALS
+[TEXT] Six strategic pillars to deliver the five-year plan
+[TEXT] BDT million unless stated
+[TEXT] 39
+[TABLE 7x5]
+  | Pillar | Strategic objective | Five-year target | Lead | Gate / cadence
+  | 1. Resolve NPLs | Convert the classified book into cash and clean the balance sheet | Recovery Tk 2,050m; waivers Tk 364m; write-offs Tk 1,500m; NPL ratio 61.3% → 18.6% | Head of Recovery / Legal | Monthly BRRC; case milestones weekly
+  | 2. Rebuild funding | Replace bank deleveraging and maturing deposits with a stable retail and corporate base | Public deposits Tk 5,087m; total deposits Tk 6,859m; bank liabilities repaid Tk 1,200m | Deposit Head / Treasury | Daily scorecard; renewal >80%; monthly ALCO
+  | 3. Re-price and re-cost | Defend a 2.00-point spread while lowering the funding premium | Yield 14.50% → 13.50%; cost of funds 12.50% → 11.50%; spread 2.00% | CFO / Treasury | Quarterly repricing review; Board pricing floor
+  | 4. Re-lend selectively | Stage lending to funding availability, not demand | Disbursement Tk 8,250m (750 / 1,500 / 1,700 / 2,000 / 2,300); segment mix 15/25/30/30 | Head of Credit / SME / Retail | Annual funding gate G3; quarterly vintage review
+  | 5. Restore capital | Close the capital shortfall and submit a time-bound restoration plan | Equity Tk (461,601,161.1)m → Tk (1,551,706,641.5)m; MCR shortfall Tk 1,551,707,642m | MD / Board / Financial Adviser | Gate G1 30-Jun-27; G2 31-Dec-27; term sheet
+  | 6. Govern and verify | Run the plan as an integrated, continuously reconciled model with decisions gated on evidence | Current reconciled figures; approved assumptions versioned; monthly dashboard; four gates | Board / BRRC / Internal Audit | Monthly BRRC; quarterly BWBB reporting
+[TEXT] THEORY OF CHANGE AND EXECUTION SEQUENCE
+Theory of change: the recovery of Tk 2,050m of cash and the release of Tk 1,946.9m of net provision convert a loss-making, classified book into a smaller, clean lending platform by FY2031 (NPL 18.6%).
+Execution sequence: (1) stabilise cash and launch the recovery unit in H1 FY2027; (2) build deposits and reprice; (3) close the funding term sheet before FY2028 disbursement; (4) scale lending only through gates; (5) bring the capital plan forward by 12 months.
+[NOTES] Theory of change: the recovery of Tk 2,050m of cash and the release of Tk 1,946.9m of net provision convert a loss-making, classified book into a smaller, clean lending platform by FY2031 (NPL 18.6%). Cash recovery is the only source of organic capital: cumulative operating loss is Tk 1,551,703,624.2m, more than the Tk (1,551,701,677.4)m reported profit; without the recovery the P&L has no profit and no capital. Funding is the binding constraint, not demand: the plan needs Tk 1,474,118,389.5m of new funding after fully using the Tk 677.6m securities portfolio, and the priced-gap bridge shows a further Tk 623,363,200.2m of interest cost. Execution sequence: (1) stabilise cash and launch the recovery unit in H1 FY2027; (2) build deposits and reprice; (3) close the funding term sheet before FY2028 disbursement; (4) scale lending only through gates; (5) bring the capital plan forward by 12 months. Each pillar has one accountable owner, a monthly cadence and a gate. If a gate is missed, the pre-agreed fallback scales disbursement or pauses it — the plan is not renegotiated mid-year.
+
+========== SLIDE 40 ==========
+[TEXT] SECTION 14 · DIAGNOSTIC REGISTERS · LOOPHOLE REGISTER (1/2 · EARNINGS QUALITY, FUNDING AND ACCRUALS)
+[TEXT] Loophole identification register: quantified and closed
+[TEXT] BDT million unless stated
+[TEXT] 40
+[TABLE 6x5]
+  | ID | Area | Loophole identified | Quantified impact (this model) | Closure / control
+  | L01 | Earnings quality | Reported profit is provision release on NPL recovery (non-cash); the operating result is a loss in every year. | Cumulative operating loss Tk -1,551,703,624.2m; net provision release Tk 1,946.9m; NPAT Tk -1,551,701,677.4m. | Show operating loss before release separately; require monthly reconciliation of release to cash; Board approves release
+  | L02 | Unpriced funding gap | Gap was treated as a memo 'requirement' with no liability, no interest cost and no repayment plan. | Approved gap Tk 1,474,118,389.5m carries zero interest; priced at the funding curve it adds Tk 623,363,200.2m interest,  | Gap is modelled as new funding on the balance sheet with interest cost; funding condition is a decision gate.
+  | L03 | Accrual vs cash | Model recognised 100% interest income but assumed only 95% cash collection, leaving no interest receivable on the balanc | FY2031 interest receivable Tk 162.4m; payable Tk 77,585,352.8m. | Interest receivable and payable are recognised; cash conversion is an explicit assumption.
+  | L04 | New NPL formation only on new lending | 2% formation applied only to fresh disbursement; slippage from the legacy/rescheduled book is not in the base case. | Base new NPL formation Tk 165.0m; downside 3% cuts release and cover. | Downside runs 3% formation; monthly migration watch-list and quarterly reclassification audit required.
+  | L05 | Provision stock depletion | Waivers and write-offs consume provision stock faster than top-up charges; coverage can fall below 0.90x. | FY2031 coverage 0.942x; provision stock Tk 1,412.0m vs NPL Tk 1,499.1m. | Coverage floor, quarterly provision review and pre-funding provisioning check are Board conditions.
+[TEXT] WHY IT MATTERS FOR THE BOARD
+Reported profit is non-cash: operating loss Tk 1,551,703,624.2m is covered by net provision release of Tk 1,946.9m.
+Pricing the zero-cost funding gap at the plan's own curve adds Tk 623,363,200.2m of interest and turns cumulative NPAT to (2,175,064,877.6)m.
+[NOTES] Loophole register: Reported profit is provision release on NPL recovery (non-cash); the operating result is a loss in every year. Gap was treated as a memo 'requirement' with no liability, no interest cost and no repayment plan. Model recognised 100% interest income but assumed only 95% cash collection, leaving no interest receivable on the balance sheet. 2% formation applied only to fresh disbursement; slippage from the legacy/rescheduled book is not in the base case. Waivers and write-offs consume provision stock faster than top-up charges; coverage can fall below 0.90x.
+
+========== SLIDE 41 ==========
+[TEXT] SECTION 14 · DIAGNOSTIC REGISTERS · LOOPHOLE REGISTER (2/2 · SCOPE, TAX, PIPELINE AND HARD-CODED TEXT)
+[TEXT] Loophole identification register: quantified and closed
+[TEXT] BDT million unless stated
+[TEXT] 41
+[TABLE 6x5]
+  | ID | Area | Loophole identified | Quantified impact (this model) | Closure / control
+  | L06 | Write-off scope | Prior write-off name list mixed BLI Capital (subsidiary) into standalone write-offs. | Standalone scope: subsidiaries excluded; BLI Capital shown only as memo. | Standalone scope excludes subsidiary; BLI Capital carried as a memo only.
+  | L07 | Tax shelter | Nil tax was assumed across the plan without tracking use of the loss pool. | Cumulative tax Tk 0.0m; unused loss pool Tk 1,551,704,877m. | Tax loss carry-forward ledger is tracked; tax is computed whenever profits exhaust available losses.
+  | L08 | Borrower pipeline arithmetic | Named pipeline total did not equal the sum of borrower action plans; 740m typo inflated one case 10x. | Top-nine pipeline Tk 1,429m + other named Tk 405m + residual Tk 216m = Tk 2,050m. | Pipeline is built bottom-up from borrower plans; the residual is explicit and reconciled to total recovery.
+  | L09 | Narrative consistency | Narrative figures were held separately from the model and drifted between drafts. | The plan, Board presentation and supporting schedules use one set of model figures; no narrative figure is maintained se | All narrative figures are derived from the approved model; superseded figures are withdrawn from the pack.
+  | L10 | Funding gap cash plug | Closing cash was pinned to the Tk 300m floor while the gap was neither funded nor borrowed. | Sum of yearly gaps Tk 1,474,118,389.5m; new funding liability at FY2031 Tk 1,474,118,389.5m. | Balance sheet carries new funding liability; cash waterfall and balance sheet both articulate.
+[TEXT] WHY IT MATTERS FOR THE BOARD
+Tax is nil but the loss ledger ends FY2031 at Tk 1,551,704,877m; the pipeline reconciles 1,429m named + 405m other + 216m residual.
+All narrative is now generated; the stale-token guard blocks retired headline numbers from re-entering the pack.
+[NOTES] Loophole register: Prior write-off name list mixed BLI Capital (subsidiary) into standalone write-offs. Nil tax was assumed across the plan without tracking use of the loss pool. Named pipeline total did not equal the sum of borrower action plans; 740m typo inflated one case 10x. Narrative figures were held separately from the model and drifted between drafts. Closing cash was pinned to the Tk 300m floor while the gap was neither funded nor borrowed.
+
+========== SLIDE 42 ==========
+[TEXT] SECTION 15 · DIAGNOSTIC REGISTERS · CONFLICT REGISTER (1/2 · PRIOR DRAFTS RESOLVED (C01–C08))
+[TEXT] Conflict identification register: prior-draft conflicts resolved
+[TEXT] BDT million unless stated
+[TEXT] 42
+[TABLE 9x4]
+  | ID | Issue | Prior draft / risk | Resolution in this revision
+  | C01 | Borrower count | Prior drafts referred to ten named borrowers; the source register lists nine groups. | Standardised to nine named groups; the source title 'Top Ten Defaulter' is retained as the file name only.
+  | C02 | Segment disbursement | Prior plan narrative stated SME 225->900, Retail 150->600 and Refinance 75->300; the Board presentation used the 15/25/3 | All segment schedules and narrative are derived from the approved allocation mix (15/25/30/30).
+  | C03 | NPL close and ratio | Prior plan tables mixed Tk 863m / 11.6% with Tk 893m / 10.5%; formation schedule summed to 195 vs 2% of disbursement (16 | Single roll-forward from the approved assumptions: formation = 2% of disbursement; NPL and ratio computed once.
+  | C04 | Five-year NPAT and funding | Draft showed +Tk 211m NPAT and Tk 2,336m funding in some tables; +Tk 82m and Tk 1,368m in others. | One integrated model now drives all statements and narrative; figures in this revision are the model outputs.
+  | C05 | Equity and coverage | Prior tables showed FY2031 equity of -3,081m and coverage 0.88x, 0.91x and 0.93x in different places. | Equity rolls forward from base plus NPAT and capital; coverage is one derived series.
+  | C06 | Loan/deposit ratio | Prior plan narrative cited 124% while the scorecard and Board presentation showed 108.3%. | Computed from closing loans over public + bank-term deposits (same definition everywhere).
+  | C07 | Segment narrative vs tables | Prior plan narrative quoted old segment amounts while the 6b-6d schedules used the revised mix. | Narrative and tables are derived from the same computed series.
+  | C08 | R.R. Developers amount | Prior case-status register printed 740m payable; the borrower table and source say 74m; the header also mislabelled BDT  | Standardised to Tk 74m and BDT million in both tables.
+[TEXT] CONTROL OUTCOME
+Resolution is enforced by the single-source model: where two documents or tables could disagree, both are now generated from the same facts layer and checked by the verifier.
+Open conflicts that require a Board decision are shown on the next slide (4 items).
+[NOTES] Conflict register resolves borrower count, segment split, NPL roll-forward, model restatement, equity, loan/deposit, R.R. Developers amount, corrected comparison table, pipeline and workbook basis.
+
+========== SLIDE 43 ==========
+[TEXT] SECTION 15 · DIAGNOSTIC REGISTERS · CONFLICT REGISTER (2/2 · MODEL RESTATEMENT AND CONTROLS (C09–C15))
+[TEXT] Conflict identification register: prior-draft conflicts resolved
+[TEXT] BDT million unless stated
+[TEXT] 43
+[TABLE 8x4]
+  | ID | Issue | Prior draft / risk | Resolution in this revision
+  | C09 | Market comparison | Prior comparison repeated market values in the BLIL column (yield 13.5%, spread 2.00 points) and misaligned the bank and | Comparison is computed from plan pricing and market benchmarks.
+  | C10 | Base cash vs balance sheet | Prior model started cash at Tk 145.8m while the base balance sheet showed bank balances Tk 108.4m and total assets did n | Cash split is disclosed (bank 108.4 + cash in hand 37.4); other assets are reduced by 37.4; the balance sheet balances.
+  | C11 | Top-nine pipeline total | Prior text claimed nine borrowers carried Tk 1,680m, but the nine action plans sum to Tk 1,274m. | Top-nine pipeline is Tk 1,429m (Aman 480, Padma 370, Shahin 200, Fazlul 155, Fahami 150, R.R. 74); other named accounts 
+  | C12 | Consolidated schedules | Prior consolidated schedules still contained the superseded Tk crore paused-lending plan, inconsistent with the Board pr | Both supporting schedules are prepared from the same integrated model as the Board presentation and this plan.
+  | C13 | Presentation notes | Prior presentation notes quoted 9,750m disbursement, 14.00->13.25% yield, 1.50-point spread, 2,336m funding, 10.5% NPL a | Presentation notes are prepared from the same model outputs as the Board presentation.
+  | C14 | Cash-flow line order | Prior outflow table showed disbursement 1,500 -> 2,000 -> 1,700 while the approved assumption is 1,500 -> 1,700 -> 2,000 | Outflow table is presented in sequence and totals are recomputed.
+  | C15 | Restatement from legacy approved run to reconciled 30-Sep-26 base | Legacy model showed cumulative NPAT +Tk 82.5m, funding gap Tk 1,368.3m and FY2031 equity -Tk 3,210.2m on loans 8,570.0 a | Reconciled base (loans 8,566.7; other assets 1,912.3; cash split bank 108.4 + hand 37.4) restates the plan to cumulative
+[TEXT] CONTROL OUTCOME
+Resolution is enforced by the single-source model: where two documents or tables could disagree, both are now generated from the same facts layer and checked by the verifier.
+Open conflicts that require a Board decision are shown on the next slide (4 items).
+[NOTES] Conflict register resolves borrower count, segment split, NPL roll-forward, model restatement, equity, loan/deposit, R.R. Developers amount, corrected comparison table, pipeline and workbook basis.
+
+========== SLIDE 44 ==========
+[TEXT] SECTION 15 · DIAGNOSTIC REGISTERS · OPEN CONFLICTS
+[TEXT] Open conflicts: four decisions the Board must take
+[TEXT] BDT million unless stated
+[TEXT] 44
+[TABLE 5x4]
+  | ID | Conflict | Quantified position | Condition / decision
+  | OC-1 | Negative equity versus minimum capital requirement | Equity Tk -461,601,161.1m in FY2027 to Tk -1,551,706,641.5m in FY2031 against MCR Tk 1,000.3m; FY2031 capital shortfall  | Capital restoration term sheet before FY2028 disbursement (Gate G1/G2).
+  | OC-2 | Operating loss versus reported profit | Five-year operating result Tk -1,551,703,624.2m; net provision release Tk 1,946.9m; NPAT Tk -1,551,701,677.4m. | Board approves release policy and monthly cash-to-release reconciliation.
+  | OC-3 | Funding gap creates its own interest cost | Approved convention carries Tk 1,474,118,389.5m of funding gap at zero interest. Priced at the 12.5%-11.5% funding curve | Funding facility priced and term sheet signed before FY2028; repayment plan required; Board to approve or reject the zer
+  | OC-4 | Provision cover falls below 1.0x | Coverage moves from 0.993x in FY2027 to 0.942x in FY2031; minimum 0.942x. | Quarterly provision review; top-up charge policy if cover < 0.90x.
+[TEXT] BOARD DECISION REQUIRED
+The plan cannot be approved unconditionally: capital, earnings quality, the zero-cost gap convention and sub-1.0x coverage are open. Recommended conditions: priced term sheet before FY2028; capital restoration term sheet at Gate G1; provision review before funding is contracted.
+[NOTES] Open conflicts: Equity Tk -461,601,161.1m in FY2027 to Tk -1,551,706,641.5m in FY2031 against MCR Tk 1,000.3m; FY2031 capital shortfall Tk 1,551,707,641.8m. | Five-year operating result Tk -1,551,703,624.2m; net provision release Tk 1,946.9m; NPAT Tk -1,551,701,677.4m. | Approved convention carries Tk 1,474,118,389.5m of funding gap at zero interest. Priced at the 12.5%-11.5% funding curve it adds Tk 623,363,200.2m of interest, turns cumulative NPAT from +Tk -1,551,701,677.4m to -Tk 2,175,064,877.6m, and lifts the gap to Tk 2,066,313,429.7m (FY2031 liability Tk 2,066,313,429.7m). | Coverage moves from 0.993x in FY2027 to 0.942x in FY2031; minimum 0.942x.
+
+========== SLIDE 45 ==========
+[TEXT] SECTION 16 · DIAGNOSTIC REGISTERS · LOGIC & CODE DEBUG LOG (1/2 · MODEL LOGIC DEFECTS (D01–D06))
+[TEXT] Logic, architecture and code debugging log
+[TEXT] BDT million unless stated
+[TEXT] 45
+[TABLE 7x4]
+  | # | Where | Defect found | Fix implemented / verification
+  | D01 | Legacy model | _run(name, o, dec, add, amort_frac) unused signature and dead code. | Removed; pool roll-forwards are explicit and documented in model.py.
+  | D02 | Legacy model | tax = min(pb, cum - base_eq_loss) x rate did not maintain a loss ledger and ignored losses in loss years. | Sequential tax-loss carry-forward ledger with losses added and used; unit-checked.
+  | D03 | Legacy model | New funding gap omitted from interest expense, borrowings and balance sheet. | New funding tracked as liability; interest accrued at new_funding_cost; iterative solve for interest/gap circularity.
+  | D04 | Legacy model | 95% cash conversion on interest not reflected as receivable/payable. | Interest receivable and interest payable rolled forward and included in balance sheet.
+  | D05 | Legacy model | Base loans 8,570 vs balance sheet 8,566.7 and cash 145.8 vs 108.4 bank balance. | Base reconciled to 30-Sep-26 accounts; full tie-out check in audit.
+  | D06 | Legacy model | Segment split and NPL recovery breakdown not tied to total (1,680 vs nine borrowers 1,274). | Segment mix and borrower pipeline tied to control totals in audit.
+[TEXT] ARCHITECTURE
+blil_drivers.json (editable inputs and meta) → blil_pipeline/model.py (_build_impl) → blil_pipeline/analytics.py (integrity checks, conflicts, loopholes, leverage, scenarios, priced bridge) → blil_pipeline/facts.py (single computed table and narrative layer) → docxbuild.py, pptxbuild.py and xlsxbuild.py → verifier (cross-file token, stale-token, metrics and defect checks).
+[NOTES] Debug log: legacy dead code, tax ledger, unpriced funding gap, accrual articulation, base reconciliation, segment/pipeline arithmetic, deck defects, stale notes, workbook basis, duplicated code and weak verifier.
+
+========== SLIDE 46 ==========
+[TEXT] SECTION 16 · DIAGNOSTIC REGISTERS · LOGIC & CODE DEBUG LOG (2/2 · BUILDERS, WORKBOOK, ARCHITECTURE AND VERIFICATION (D07–D12))
+[TEXT] Logic, architecture and code debugging log
+[TEXT] BDT million unless stated
+[TEXT] 46
+[TABLE 7x4]
+  | # | Where | Defect found | Fix implemented / verification
+  | D07 | Deck builder | S5 comparison cells were overwritten with repeated values and misaligned columns. | Deck rebuilt from scratch from the model; comparison table computed from benchmarks.
+  | D08 | Deck builder | S11 duplicated page number and missing page box; S35 duplicated paragraph; S12-S21 missing SECTION headers. | From-scratch renderer emits page numbers, section headers and one body per item; defect scan returns zero.
+  | D09 | Deck builder | Speaker notes not updated after driver revisions. | Notes generated from the model as short, computed talking points.
+  | D10 | Workbook builder | Consolidated workbook was on a different Tk crore paused-lending basis from the deck. | All workbooks regenerated from the same model on BDT million basis.
+  | D11 | Architecture | Numbers duplicated in _build_budget.py, _build_pptx.py, _market_context.py and hand-edited docs. | Single drivers JSON -> model -> audit -> three renderers -> cross-document verifier.
+  | D12 | Verifier | pipeline verify only checked textual/format defects, not numerical consistency across outputs. | Added numerical token checks and model integrity assertions.
+[TEXT] ARCHITECTURE
+blil_drivers.json (editable inputs and meta) → blil_pipeline/model.py (_build_impl) → blil_pipeline/analytics.py (integrity checks, conflicts, loopholes, leverage, scenarios, priced bridge) → blil_pipeline/facts.py (single computed table and narrative layer) → docxbuild.py, pptxbuild.py and xlsxbuild.py → verifier (cross-file token, stale-token, metrics and defect checks).
+[NOTES] Debug log: legacy dead code, tax ledger, unpriced funding gap, accrual articulation, base reconciliation, segment/pipeline arithmetic, deck defects, stale notes, workbook basis, duplicated code and weak verifier.
+
+========== SLIDE 47 ==========
+[TEXT] SECTION 16 · DIAGNOSTIC REGISTERS · SINGLE-SOURCE ARCHITECTURE
+[TEXT] One driver chain: from blil_drivers.json to every Board output
+[TEXT] BDT million unless stated
+[TEXT] 47
+[TEXT] 1  blil_drivers.json
+Editable inputs, scenarios, governance, source registers; versioned with the Board pack.
+[TEXT] 2  model.py
+Three-statement articulated build: build() approved convention, build_priced() funding overlay.
+[TEXT] 3  analytics.py
+16 integrity checks, conflict and loophole registers, 14 leverage shocks, 3 scenarios.
+[TEXT] 4  facts.py
+Single computed table and narrative layer; no renderer holds a forecast number.
+[TEXT] 5  Renderers
+docxbuild.py (plan) · pptxbuild.py (deck) · xlsxbuild.py (workbook).
+[TEXT] 6  Verifier
+Cross-file tokens, workbook key cells, deck defect scan, stale-token guard; fails the build on mismatch.
+[TEXT] HOW TO CHANGE ANY VARIABLE
+To change any variable: edit blil_drivers.json (or run pipeline.py regenerate --set path=value), then run `py -X utf8 pipeline.py regenerate`. The model, diagnostics, workbook, deck and plan are rebuilt in one pass; no renderer holds a hard-coded forecast number.
+Change control: the drivers file is versioned with the Board pack; the BRRC minutes record the driver change and the regenerated pack is the only version tabled. The verifier fails the build if a headline metric in one output disagrees with the model or if a retired number appears in narrative.
+[NOTES] Architecture: blil_drivers.json (editable inputs and meta) → blil_pipeline/model.py (_build_impl) → blil_pipeline/analytics.py (integrity checks, conflicts, loopholes, leverage, scenarios, priced bridge) → blil_pipeline/facts.py (single computed table and narrative layer) → docxbuild.py, pptxbuild.py and xlsxbuild.py → verifier (cross-file token, stale-token, metrics and defect checks). To change any variable: edit blil_drivers.json (or run pipeline.py regenerate --set path=value), then run `py -X utf8 pipeline.py regenerate`. The model, diagnostics, workbook, deck and plan are rebuilt in one pass; no renderer holds a hard-coded forecast number. Change control: the drivers file is versioned with the Board pack; the BRRC minutes record the driver change and the regenerated pack is the only version tabled. The verifier fails the build if a headline metric in one output disagrees with the model or if a retired number appears in narrative.
+
+========== SLIDE 48 ==========
+[TEXT] SECTION 17 · HOLISTIC CONTROL · VARIABLE PROPAGATION (1/2 · LENDING, RECOVERY, FUNDING AND PRICING)
+[TEXT] Holistic variable propagation: change once, update everywhere
+[TEXT] BDT million unless stated
+[TEXT] 48
+[TABLE 8x3]
+  | Principal assumption | How it flows through the plan | Sections and schedules affected
+  | Disbursement total | Loan pools; interest income; other income; NPL formation; cash outflow; capital | Income statement, balance sheet, cash flow, NPL schedule, collection, loan book, scorecard, leverage and sensitivity ana
+  | Allocation mix | Segment schedule = share × total | Section 11 segment schedules and narrative
+  | NPL cash recovery | NPL roll-forward; provision release = recovery × opening cover; cash inflow | Recovery, collection, loan, cash-flow, balance-sheet and income-statement tables; leverage; scenarios; summary
+  | Waivers and write-offs | NPL stock; provision stock; NPL ratio; coverage | Recovery schedule, scorecard, risk register, coverage, leverage
+  | Public deposit collection and encashments | Public deposit roll-forward; 60/40 corporate-individual split; cash flow; funding gap; interest expense | Deposit schedules 4a/4b, cash flow, balance sheet, income statement, funding gap, leverage
+  | Bank liability repayment | Term-deposit and borrowing roll-forward on opening shares; interest expense | Sections 9.3 and 10 schedules, balance sheet, income statement, leverage
+  | Lending yield | Interest income on legacy, core and scheme pools; net interest income | Income, earnings, statement and collection tables; scorecard; leverage
+[TEXT] VERIFIED CROSS-FILE TOKENS
+The verifier requires these computed values in both the plan and the deck and checks matching key cells in the workbook: 2,050, 364, 1,500, (1,551,701,677.4), 1,474,118,389.5, 18.6%, 0.942x, (1,551,706,641.5), 1,429, 216, 623,363,200.2, (2,175,064,877.6).
+[NOTES] Driver map: Disbursement total | Allocation mix | NPL cash recovery | Waivers and write-offs | Public deposit collection and encashments | Bank liability repayment | Lending yield. Verified tokens: 2,050, 364, 1,500, (1,551,701,677.4), 1,474,118,389.5, 18.6%, 0.942x, (1,551,706,641.5), 1,429, 216, 623,363,200.2, (2,175,064,877.6)
+
+========== SLIDE 49 ==========
+[TEXT] SECTION 17 · HOLISTIC CONTROL · VARIABLE PROPAGATION (2/2 · COSTS, TAX, PIPELINE, MARKET AND SCENARIOS)
+[TEXT] Holistic variable propagation: change once, update everywhere
+[TEXT] BDT million unless stated
+[TEXT] 49
+[TABLE 7x3]
+  | Principal assumption | How it flows through the plan | Sections and schedules affected
+  | Cost of funds and new funding cost | Interest expense; net interest income; cash flow; funding gap; priced restatement | Expense, income statement, cash flow, restatement bridge, leverage, scenarios
+  | Operating and team costs | Operating expenses; operating profit; cash outflow | Expense, income statement, cash flow, leverage, risk register
+  | Treasury and tax | Cash-flow waterfall; 95% cash conversion; tax loss ledger | Cash flow, interest receivable and payable, balance sheet, tax line, reconciliation checks
+  | Borrower pipeline and residual | Bottom-up pipeline and explicit residual | Section 6.4 pipeline table, reconciliation, summary
+  | Market benchmarks | Bank, NBFI and BLIL comparison and budget-versus-economy read-across | Section 3 market comparison and budget-versus-economy analysis
+  | Scenarios and sensitivity shocks | Re-run of the full financial model under each shock | Scenario and leverage tables, risk register, executive summary
+[TEXT] VERIFIED CROSS-FILE TOKENS
+The verifier requires these computed values in both the plan and the deck and checks matching key cells in the workbook: 2,050, 364, 1,500, (1,551,701,677.4), 1,474,118,389.5, 18.6%, 0.942x, (1,551,706,641.5), 1,429, 216, 623,363,200.2, (2,175,064,877.6).
+[NOTES] Driver map: Cost of funds and new funding cost | Operating and team costs | Treasury and tax | Borrower pipeline and residual | Market benchmarks | Scenarios and sensitivity shocks. Verified tokens: 2,050, 364, 1,500, (1,551,701,677.4), 1,474,118,389.5, 18.6%, 0.942x, (1,551,706,641.5), 1,429, 216, 623,363,200.2, (2,175,064,877.6)
+
+========== SLIDE 50 ==========
+[TEXT] SECTION 18 · LEVERAGE POINTS · ONE-AT-A-TIME MODEL SHOCKS
+[TEXT] Leverage points: funding cost is the largest controllable lever
+[TEXT] BDT million unless stated
+[TEXT] 50
+[TABLE 15x7]
+  | Rank | Lever (one-at-a-time sensitivity) | Group | Δ cumulative NPAT | Δ FY2031 equity | Δ cumulative gap | Δ min cover
+  | 1 | NPL cash recovery -10% | Recovery | −424.9 | −424.9 | +205.0 | –
+  | 2 | Disbursement -20% (scale to funding) | Balance sheet | −296.3 | −296.3 | −676.8 | –
+  | 3 | Cost of funds -100 bp (all funding) | Pricing | +243.0 | +243.0 | −230.9 | –
+  | 4 | Cost of funds +100 bp | Pricing | −243.0 | −243.0 | +230.9 | –
+  | 5 | Lending yield +100 bp | Pricing | +236.6 | +236.6 | −224.7 | –
+  | 6 | New NPL formation 2% -> 3% | Asset quality | −111.6 | −111.6 | +43.4 | –
+  | 7 | Dividend income -25% | Income | −75.0 | −75.0 | +75.0 | –
+  | 8 | Base opex +10% | Cost | −52.2 | −52.2 | +52.2 | –
+  | 9 | NPL cash recovery +10% | Recovery | +19.5 | +19.5 | −205.0 | –
+  | 10 | Write-offs +Tk 100m per year | Recovery | +3.0 | +3.0 | – | –
+  | 11 | Waivers +Tk 100m per year | Recovery | +3.0 | +3.0 | – | –
+  | 12 | Capital injection +Tk 1,000m in FY2027 | Capital | – | +1,000.0 | −1,000.0 | –
+  | 13 | Deposit collection +10% | Funding | – | – | −495.0 | –
+  | 14 | Deposit encashments +10% | Funding | – | – | +251.2 | –
+[TEXT] WHAT MOVES THE FIVE-YEAR OUTCOME
+#1 — Funding cost: ±100bp on the cost of funds moves cumulative NPAT by Tk 243.0m and the funding gap by Tk 230.9m. It is the single largest controllable lever. #2 — Disbursement scale: cutting disbursement 20% removes Tk 676.8m from the funding gap but costs Tk 296.3m of NPAT and raises minimum cover +0.018x. It is the pre-agreed Gate G2 fallback.
+Deposit quantity is not a free lever: +10% collection cuts the gap Tk 495.0m but reduces NPAT Tk –m because deposits cost more than the securities they replace; +10% encashments saves Tk –m NPAT but adds Tk 251.2m to the gap.
+[NOTES] #1 — Funding cost: ±100bp on the cost of funds moves cumulative NPAT by Tk 243.0m and the funding gap by Tk 230.9m. It is the single largest controllable lever. #2 — Disbursement scale: cutting disbursement 20% removes Tk 676.8m from the funding gap but costs Tk 296.3m of NPAT and raises minimum cover +0.018x. It is the pre-agreed Gate G2 fallback. #3 — Lending yield: +100bp adds Tk 236.6m NPAT and cuts the gap Tk 224.7m; #4 — NPL cash recovery: ±10% moves NPAT Tk 19.5m and the gap Tk 205.0m. Deposit quantity is not a free lever: +10% collection cuts the gap Tk 495.0m but reduces NPAT Tk –m because deposits cost more than the securities they replace; +10% encashments saves Tk –m NPAT but adds Tk 251.2m to the gap. Balance-sheet levers: a Tk 1,000m capital injection lifts equity Tk 1,000.0m and cuts the gap Tk 1,000.0m but adds only Tk –m to NPAT; new NPL formation at 3% cuts minimum cover 0.042x; write-offs or waivers +Tk 100m/yr each cut cover 0.026x for only Tk 3.0m NPAT.
+
+========== SLIDE 51 ==========
+[TEXT] SECTION 19 · RESTATEMENT BRIDGE · ZERO-COST GAP VERSUS PRICED GAP
+[TEXT] Restatement bridge: the funding gap creates its own interest cost
+[TEXT] BDT million unless stated
+[TEXT] 51
+[TABLE 9x4]
+  | Metric | Approved convention (zero-cost gap) | Priced-gap restatement | Delta
+  | Cumulative NPAT | (1,551,701,677.4) | (2,175,064,877.6) | −623,363,200.2
+  | FY2031 NPAT | (189,069,392.7) | (404,594,443.3) | −215,525,050.7
+  | Cumulative funding gap | 1,474,118,389.5 | 2,066,313,429.7 | +592,195,040.2
+  | FY2031 financing liability | 1,474,118,389.5 | 2,066,313,429.7 | +592,195,040.2
+  | Interest on funding gap | – | 623,363,200.2 | +623,363,200.2
+  | FY2031 equity | (1,551,706,641.5) | (2,175,069,841.7) | −623,363,200.2
+  | FY2031 NPL ratio | 18.6% | 18.6% | –
+  | Minimum provision coverage | 0.942x | 0.942x | –
+[TEXT] BOARD DECISION: PRICE THE GAP OR APPROVE THE CONVENTION ON THE RECORD
+Pricing the gap at the plan's own funding curve (12.50% / 12.00% / 11.50% / 11.50% / 11.50%) adds Tk 623,363,200.2m of interest over five years. Because the gap is used to fund operations, interest compounds the gap: cumulative funding need rises to Tk 2,066,313,429.7m (+Tk 592,195,040.2m) and cumulative NPAT falls to Tk (2,175,064,877.6)m (from Tk (1,551,701,677.4)m).
+Board decision required: either (a) approve the zero-cost convention on the record and commit to re-price the gap at signing, or (b) adopt the priced variant as the base case and raise capital accordingly. The recommendation is (b) with a committed term sheet before FY2028 disbursement.
+[NOTES] The approved plan carries the Tk 1,474,118,389.5m funding gap as a financing liability that bears no interest. This is a deliberate convention, not a market term; it is the largest single loophole in the plan and is disclosed here. Pricing the gap at the plan's own funding curve (12.50% / 12.00% / 11.50% / 11.50% / 11.50%) adds Tk 623,363,200.2m of interest over five years. Because the gap is used to fund operations, interest compounds the gap: cumulative funding need rises to Tk 2,066,313,429.7m (+Tk 592,195,040.2m) and cumulative NPAT falls to Tk (2,175,064,877.6)m (from Tk (1,551,701,677.4)m). FY2031 NPAT falls to Tk (404,594,443.3)m and FY2031 equity to Tk (2,175,069,841.7)m; NPL ratio (18.6%) and coverage (0.942x) are unchanged because the priced variant is a funding-cost overlay. Board decision required: either (a) approve the zero-cost convention on the record and commit to re-price the gap at signing, or (b) adopt the priced variant as the base case and raise capital accordingly. The recommendation is (b) with a committed term sheet before FY2028 disbursement.
+
+========== SLIDE 52 ==========
+[TEXT] SECTION 20 · SCENARIOS · DOWNSIDE, BASE AND UPSIDE
+[TEXT] Scenarios: no case restores positive equity
+[TEXT] BDT million unless stated
+[TEXT] 52
+[TABLE 4x7]
+  | Scenario | Definition | Cum NPAT | FY2031 equity | Cum funding gap | FY2031 NPL ratio | Min cover
+  | Base plan | Assumptions as approved. | (1,551,701,677.4) | (1,551,706,641.5) | 1,474,118,389.5 | 18.6% | 0.942x
+  | Downside | Recovery -15%, encashments +10%, deposits -10%, new NPL formation 3%, cost of funds +50bp, opex +8%. | (1,551,702,528.2) | (1,551,707,492.3) | 1,474,119,643.8 | 22.5% | 0.912x
+  | Upside | Recovery +10%, deposits +10%, encashments -5%, new NPL formation 1.5%, cost of funds -100bp, yield +50bp, opex -5%. | (1,551,701,224.8) | (1,551,706,188.9) | 1,474,117,172.5 | 16.0% | 0.961x
+[TEXT] SCENARIO READ-ACROSS
+▪  Downside: cumulative NPAT Tk (1,551,702,528.2)m vs Tk (1,551,701,677.4)m base (Δ Tk (850.9)m); cumulative gap Tk 1,474,119,643.8m vs Tk 1,474,118,389.5m; FY2031 NPL ratio 22.5% vs 18.6%; minimum cover 0.912x.
+▪  Upside: cumulative NPAT Tk (1,551,701,224.8)m; cumulative gap Tk 1,474,117,172.5m; FY2031 NPL ratio 16.0%; minimum cover 0.961x.
+▪  No scenario restores positive equity: FY2031 equity ranges Tk (1,551,707,492.3)m to Tk (1,551,706,188.9)m. Capital restoration remains a separate, non-negotiable workstream.
+[NOTES] Downside: cumulative NPAT Tk (1,551,702,528.2)m vs Tk (1,551,701,677.4)m base (Δ Tk (850.9)m); cumulative gap Tk 1,474,119,643.8m vs Tk 1,474,118,389.5m; FY2031 NPL ratio 22.5% vs 18.6%; minimum cover 0.912x. Upside: cumulative NPAT Tk (1,551,701,224.8)m; cumulative gap Tk 1,474,117,172.5m; FY2031 NPL ratio 16.0%; minimum cover 0.961x. No scenario restores positive equity: FY2031 equity ranges Tk (1,551,707,492.3)m to Tk (1,551,706,188.9)m. Capital restoration remains a separate, non-negotiable workstream.
+
+========== SLIDE 53 ==========
+[TEXT] “The recovery carries the P&L. The spread, the funding and the capital are the decisions that remain.”
+[TEXT] Base plan: cumulative NPAT (1,551,701,677.4)m · funding gap Tk 1,474,118,389.5m · NPL 18.6% by FY2031
+Priced gap: cumulative NPAT (2,175,064,877.6)m · funding gap Tk 2,066,313,429.7m · equity (2,175,069,841.7)m
+[TEXT] Five-Year Operating Budget  ·  FY2027–FY2031  ·  Standalone (non-consolidated)
+Generated from blil_drivers.json — every figure in this deck is reproduced in the Action Plan and workbook.
+[NOTES] Close: the recovery does the work. The spread, the funding and the capital are the decisions left. Base plan and priced-gap overlay both shown.

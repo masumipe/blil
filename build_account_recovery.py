@@ -45,16 +45,21 @@ Units: Top10 amounts are in BDT Crore; loan_Ac / CL-Mortgage / Portfolio amounts
 """
 
 import json
+import sqlite3
 import xlrd
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
+import blil_db
+
+from blil_pipeline.npl_cashflow import NAMED_PLAN, compute_npl_from_cashflow, write_computed_into_drivers
+
 ROOT = "D:/blil"
-LOAN_AC = f"{ROOT}/loan_Ac.xls"
-TOP10 = f"{ROOT}/Top 10 Defaulter Updates.xlsx"
-CLRPT = f"{ROOT}/cl_rpt_30.09.26.xlsx"
-PORTFOLIO = f"{ROOT}/Portfolio 30.10.2026.xls"
+LOAN_AC = f"{ROOT}/loan_Ac.xls"  # kept as fallback only; primary source is blil.db
+TOP10 = f"{ROOT}/Input_Files/Top 10 Defaulter Updates.xlsx"
+CLRPT = f"{ROOT}/Input_Files/cl_rpt_30.09.26.xlsx"
+PORTFOLIO = f"{ROOT}/Input_Files/Portfolio 30.10.2026.xls"
 DRIVERS = f"{ROOT}/blil_drivers.json"
 OUT = f"{ROOT}/Account_Wise_Recovery_Updated.xlsx"
 
@@ -72,19 +77,82 @@ def norm_key(v):
     return digs or None
 
 
+def load_loan_ac_from_sql(db_path: str = blil_db.DEFAULT_DB):
+    """
+    Load the live ledger from blil.db (accounts table) instead of the missing
+    loan_Ac.xls.
+
+    The accounts table (ingested from Portfolio 30.10.2026.xls) carries
+    account_number (= Old Account, the join key), account_title, branch and
+    current_balance. Fields that loan_Ac.xls used to carry but the SQL schema
+    does not (Product, Principal, Interest, Charge, CL, Grade) are returned as
+    None; the suspense matcher already falls back from UL Account to Old
+    Account, so losing the UL ID only changes the match basis, not the result.
+
+    Returns (loan_ac, header) where loan_ac is keyed by norm_key(account_number)
+    and each row keeps the same field names the rest of the pipeline expects
+    ("Account Title", "Branch", "Product", "Current Balance", "Principal",
+    "Interest", "Charge", "CL", "Grade", "Account", "Old Account").
+    """
+    con = sqlite3.connect(db_path)
+    con.row_factory = sqlite3.Row
+    try:
+        rows = con.execute(
+            "SELECT account_number, account_title, branch, current_balance "
+            "FROM accounts ORDER BY position"
+        ).fetchall()
+    finally:
+        con.close()
+
+    out: dict = {}
+    for row in rows:
+        key = norm_key(row["account_number"])
+        if not key:
+            continue
+        out[key] = {
+            "Old Account": row["account_number"],
+            "Account": row["account_number"],
+            "Account Title": row["account_title"],
+            "Branch": row["branch"],
+            "Product": None,
+            "Current Balance": row["current_balance"],
+            "Principal": None,
+            "Interest": None,
+            "Charge": None,
+            "CL": None,
+            "Grade": None,
+        }
+    header = list(out[next(iter(out))].keys()) if out else []
+    return out, header
+
+
 def load_loan_ac():
-    wb = xlrd.open_workbook(LOAN_AC)
-    s = wb.sheet_by_name("Sheet1")
-    hdr = [s.cell_value(0, c) for c in range(s.ncols)]
-    out = {}
-    for r in range(1, s.nrows):
-        row = {hdr[c]: s.cell_value(r, c) for c in range(s.ncols) if hdr[c]}
-        old = row.get("Old Account")
-        acct = row.get("Account")
-        key = norm_key(old)
-        if key:
-            out[key] = row
-    return out, hdr
+    """
+    Load the live ledger. blil.db (accounts table) is the authoritative
+    source; loan_Ac.xls is kept only as a fallback if the database is absent.
+    """
+    import os
+
+    if os.path.exists(blil_db.DEFAULT_DB):
+        return load_loan_ac_from_sql(blil_db.DEFAULT_DB)
+    if os.path.exists(LOAN_AC):
+        import xlrd  # deferred: only needed for the xls fallback
+
+        wb = xlrd.open_workbook(LOAN_AC)
+        s = wb.sheet_by_name("Sheet1")
+        hdr = [s.cell_value(0, c) for c in range(s.ncols)]
+        out = {}
+        for r in range(1, s.nrows):
+            row = {hdr[c]: s.cell_value(r, c) for c in range(s.ncols) if hdr[c]}
+            old = row.get("Old Account")
+            key = norm_key(old)
+            if key:
+                out[key] = row
+        return out, hdr
+    raise FileNotFoundError(
+        "Neither blil.db (accounts table) nor loan_Ac.xls is available; "
+        "cannot build the account-wise recovery ledger."
+    )
 
 
 def load_top10():
@@ -160,6 +228,7 @@ def load_portfolio_suspense():
     Returns two dicts keyed by norm(Account) and norm(Old Account) -> abs(Suspense) Taka.
     Suspense is stored as negative in the source; magnitudes are returned.
     """
+    import xlrd  # deferred: only needed for the Portfolio xls read
     wb = xlrd.open_workbook(PORTFOLIO)
     s = wb.sheet_by_name("Sheet1")
     hdr = [s.cell_value(0, c) for c in range(s.ncols)]
@@ -347,17 +416,9 @@ def build_prediction(drv):
     residual = 216.0                                      # unallocated pipeline residual
     flex_pool = other_total + residual                    # 621
 
-    plan = {
-        "Fahami Group":        {2027: 0,   2028: 50,  2029: 50,  2030: 50,  2031: 0},
-        "Aman Group":          {2027: 0,   2028: 90,  2029: 130, 2030: 130, 2031: 130},
-        "Fazlul Huq":          {2027: 155, 2028: 0,   2029: 0,   2030: 0,   2031: 0},
-        "Shahin Sultana China":{2027: 15,  2028: 185, 2029: 0,   2030: 0,   2031: 0},
-        "R.R. Developers Co Ltd":{2027: 74, 2028: 0,   2029: 0,   2030: 0,   2031: 0},
-        "Padma Group":         {2027: 370, 2028: 0,   2029: 0,   2030: 0,   2031: 0},
-        "Mahbub Spinning Ltd.":{2027: 0,   2028: 0,   2029: 0,   2030: 0,   2031: 0},
-        "Helvetia Fast Food":  {2027: 0,   2028: 0,   2029: 0,   2030: 0,   2031: 0},
-        "Aftab Automobiles":   {2027: 0,   2028: 0,   2029: 0,   2030: 0,   2031: 0},
-    }
+    # Committed recovery per named borrower per year (borrower action plans -
+    # account-level cash commitments, shared with blil_pipeline.npl_cashflow).
+    plan = NAMED_PLAN
     named_order = list(plan.keys())
     named_rows = []
     for name in named_order:
@@ -376,7 +437,8 @@ def build_prediction(drv):
 
     flex_by_year = {y: 0.0 for y in YEARS}
     remaining = flex_pool
-    for y in [2028, 2029, 2030, 2031]:
+    for y in YEARS:  # FY2027 room is now non-negative (control is bottom-up),
+        # so the unallocated pool is distributed from FY2027
         take = min(max(room[y], 0), remaining)
         flex_by_year[y] = take
         remaining -= take
@@ -690,12 +752,12 @@ def write_reconciliation_sheet(ws, pred, drv):
         ("Reconciliation to blil_drivers.json (single source of truth)", "", ""),
         ("", "", ""),
         ("Measure", "Value (BDT m)", "Source"),
-        ("NPL cash recovery FY2027", pred["control"][2027], "drivers.json npl.cash_recovery"),
-        ("NPL cash recovery FY2028", pred["control"][2028], "drivers.json npl.cash_recovery"),
-        ("NPL cash recovery FY2029", pred["control"][2029], "drivers.json npl.cash_recovery"),
-        ("NPL cash recovery FY2030", pred["control"][2030], "drivers.json npl.cash_recovery"),
-        ("NPL cash recovery FY2031", pred["control"][2031], "drivers.json npl.cash_recovery"),
-        ("Five-year NPL cash recovery total", sum(pred["control"].values()), "drivers.json npl.cash_recovery"),
+        ("NPL cash recovery FY2027", pred["control"][2027], "computed from account-wise cash flow (npl_cashflow.py)"),
+        ("NPL cash recovery FY2028", pred["control"][2028], "computed from account-wise cash flow (npl_cashflow.py)"),
+        ("NPL cash recovery FY2029", pred["control"][2029], "computed from account-wise cash flow (npl_cashflow.py)"),
+        ("NPL cash recovery FY2030", pred["control"][2030], "computed from account-wise cash flow (npl_cashflow.py)"),
+        ("NPL cash recovery FY2031", pred["control"][2031], "computed from account-wise cash flow (npl_cashflow.py)"),
+        ("Five-year NPL cash recovery total", sum(pred["control"].values()), "computed from account-wise cash flow (npl_cashflow.py)"),
         ("", "", ""),
         ("Named-borrower pipeline total", sum(b["pipeline"] for b in drv["borrowers"]), "drivers.json borrowers"),
         ("Other named accounts total", pred["other_total"], "drivers.json other_pipeline"),
@@ -703,10 +765,12 @@ def write_reconciliation_sheet(ws, pred, drv):
         ("Total recovery (named + other + residual)",
          pred["grand_total"], "Sum of above"),
         ("", "", ""),
-        ("Note: FY2027 action-plan commitments (Padma 370 + R.R. 74 + Fazlul 155 + Shahin 15) total "
-         "614 BDT m vs the 600 BDT m control — the +14 BDT m is Shahin's explicitly-stated FY2027 "
-         "commitment; the balancing -14 BDT m is carried in FY2031. All other years tie exactly to control "
-         "totals. BRRC phases recovery monthly and confirms the phasing.", "", ""),
+        ("Note: NPL cash recovery and NPL waiver are computed from account-wise cash flow - "
+         "committed recovery per named Top-10 borrower per year (borrower action plans) plus "
+         "other-named pipeline and residual distributed pro rata to the named phasing; waiver is "
+         "per Top-10 account (outstanding minus recovery, Tk crore Dec-25 x 10 = BDT m), "
+         "recognised in the account's final scheduled recovery year. Yearly totals tie exactly "
+         "to the computed control; BRRC phases recovery monthly and confirms the phasing.", "", ""),
     ]
     ws.append(rows[0])
     ws.append(rows[1])
@@ -729,13 +793,24 @@ def write_reconciliation_sheet(ws, pred, drv):
 
 
 def main():
+    drv = load_drivers()
+
+    # --- NPL recovery / waiver from account-wise cash flow (replaces the
+    # hard-coded assumption arrays formerly in blil_drivers.json) ----------
+    # Runs before the ledger loads so blil_drivers.json is regenerated even
+    # if a ledger input file is temporarily unavailable.
+    drv, comp = write_computed_into_drivers(drv)
+    print("NPL cash recovery from account-wise cash flow:",
+          {y: comp["cash_recovery"][i] for i, y in enumerate(YEARS)},
+          "total", comp["total_cash_recovery"])
+    print("NPL waiver from account-wise cash flow:",
+          {y: comp["waiver"][i] for i, y in enumerate(YEARS)},
+          "total", comp["total_waiver"])
+
     loan_ac, loan_hdr = load_loan_ac()
     top10 = load_top10()
     cl = load_cl_mortgage()
     susp_by_acct, susp_by_old, port_hdr = load_portfolio_suspense()
-    drv = load_drivers()
-
-    print(f"loan_Ac accounts: {len(loan_ac)}")
     print(f"Top10 account rows: {len(top10)}")
     print(f"CL-Mortgage rows: {len(cl)}")
     print(f"Portfolio suspense-by-Account: {len(susp_by_acct)}, by-Old-Account: {len(susp_by_old)}")

@@ -92,6 +92,14 @@ def _build_impl(drivers=None, overrides=None, price_funding=True):
     other_inc_pct = float(pr["other_income_pct_of_disbursement"])
     dividend_income = [float(x) for x in _arr(pr["dividend_income"], n)]
     opex_base = [float(x) for x in _arr(cost["base_opex"], n)]
+
+    # ------------------------------------ TDR interest expense from SQL deposits
+    # Uses actual TDR data (Principal_Amt × Rate) with maturity, renewal and
+    # encashment trends projected for 2027-2031. Falls back to the legacy
+    # flat-rate approach if no deposits data is available.
+    _deposits_drv = drivers.get("deposits", {})
+    tdr_interest_by_year = [float(x) for x in
+                            _arr(_deposits_drv.get("interest_expense", [0.0] * n), n)]
     team_cost_m = float(cost["team_cost_monthly_m"])
     team_cost_growth = float(cost["team_cost_growth"])
     legacy_amort = float(dis["legacy_amortisation"])
@@ -350,9 +358,13 @@ def _build_impl(drivers=None, overrides=None, price_funding=True):
         R["liq_open"].append(liq_prev)
         t_inc = tbook_prev * treasury_yield
         inv = dividend_income[i] + t_inc
-        avg_existing = ((d["dep_open"][i] + bor_open[i]) +
-                        (d["dep_close"][i] + bor_close[i])) / 2
-        int_existing = avg_existing * cost_funds[i] + d["ref_avg"][i] * ref_cost
+        # Deposit interest from TDR model (SQL: Principal × Rate with maturity,
+        # renewal and encashment trends for 2027-2031)
+        tdr_interest = tdr_interest_by_year[i]
+        # Bank term deposits + bank borrowings still use cost_of_funds
+        avg_bank = ((bt_open[i] + bt_close[i]) + (bor_open[i] + bor_close[i])) / 2
+        bank_interest = avg_bank * cost_funds[i]
+        int_existing = tdr_interest + bank_interest + d["ref_avg"][i] * ref_cost
         # solve fixed point for new funding (interest <-> gap)
         nf_close_guess = newfund_prev
         for _ in range(80):
@@ -410,7 +422,7 @@ def _build_impl(drivers=None, overrides=None, price_funding=True):
         R["new_funding_raised"].append(raised)
         R["unfunded_gap"].append(unfunded)
         R["new_funding_close"].append(nf_new)
-        R["int_dep_bor"].append(avg_existing * cost_funds[i])
+        R["int_dep_bor"].append(tdr_interest + bank_interest)
         R["int_ref"].append(d["ref_avg"][i] * ref_cost)
         R["int_new"].append(int_new)
         R["int_expense"].append(int_exp)

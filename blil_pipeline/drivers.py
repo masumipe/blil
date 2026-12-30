@@ -36,8 +36,8 @@ DEFAULT_DRIVERS = {
         "horizon": "FY2027-FY2031 (July-June fiscal year)",
         "sources": (
             "Budget model and dashboards (30-Sep-2026 accounts; Oct-2026 loan and deposit dashboards); "
-            "liability_details.xlsx; BLIL_CashFlow.xlsx; Top 10 Defaulter Updates.xlsx; "
-            "Case_Status_November_2026_Consolidated.xlsx; Bangladesh Bank Monthly Economic Trends "
+            "Input_Files/liability_details.xlsx; Generated_Outputs/BLIL_CashFlow.xlsx; Input_Files/Top 10 Defaulter Updates.xlsx; "
+            "Input_Files/Case_Status_November_2026_Consolidated.xlsx; Bangladesh Bank Monthly Economic Trends "
             "(October 2026, data to August 2026); ADB Asian Development Outlook (September 2026)."
         ),
     },
@@ -87,8 +87,6 @@ DEFAULT_DRIVERS = {
         "new_npl_formation_pct": 0.02,
     },
     "npl": {
-        "cash_recovery": [600.0, 500.0, 400.0, 400.0, 150.0],
-        "waiver": [250.0, 250.0, 200.0, 200.0, 100.0],
         "write_off": [300.0, 300.0, 300.0, 300.0, 300.0],
         "provision_top_up_charge": [10.0, 5.0, 0.0, 20.0, 40.0],
         "write_off_names": ["Mahbub Spinning Ltd."],
@@ -106,6 +104,8 @@ DEFAULT_DRIVERS = {
         "capital_injection": [0.0, 0.0, 0.0, 0.0, 0.0],
         "refinance_share": 0.80,
         "refinance_cost": 0.050,
+        "renewal_rate": 0.80,
+        "encashment_rate": 0.10,
     },
     "pricing": {
         "lending_yield": [0.145, 0.140, 0.135, 0.135, 0.135],
@@ -315,14 +315,28 @@ def _deep_merge(base, override):
 
 
 def load_drivers(path=DRIVERS_PATH, create=True):
-    """Load the driver JSON; create it from defaults if absent."""
+    """Load the driver JSON; create it from defaults if absent.
+
+    ``npl.cash_recovery`` and ``npl.waiver`` are no longer hard-coded
+    assumptions: if they are absent from the JSON (defaults or file), they are
+    computed from account-wise cash flow (blil_pipeline.npl_cashflow) so the
+    model, the SQL layer and the renderers always work from computed values.
+    """
     p = Path(path)
     if not p.exists():
         if create:
             p.write_text(json.dumps(DEFAULT_DRIVERS, indent=2, ensure_ascii=False), encoding="utf-8")
         return copy.deepcopy(DEFAULT_DRIVERS)
     data = json.loads(p.read_text(encoding="utf-8"))
-    return _deep_merge(DEFAULT_DRIVERS, data)
+    drv = _deep_merge(DEFAULT_DRIVERS, data)
+    npl = drv.setdefault("npl", {})
+    if "cash_recovery" not in npl or "waiver" not in npl:
+        from blil_pipeline.npl_cashflow import compute_npl_from_cashflow
+
+        comp = compute_npl_from_cashflow(drv)
+        npl["cash_recovery"] = comp["cash_recovery"]
+        npl["waiver"] = comp["waiver"]
+    return drv
 
 
 def save_drivers(drivers, path=DRIVERS_PATH):
