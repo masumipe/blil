@@ -21,11 +21,10 @@ from __future__ import annotations
 import asyncio
 import copy
 from datetime import date, datetime, time
-from typing import Any
 
 
 # ---------------------------------------------------------------------------
-# Task CRUD (pure functions)
+# Task helpers (pure functions)
 # ---------------------------------------------------------------------------
 
 def create_task(tasks: list[dict], title: str, description: str = "",
@@ -50,51 +49,9 @@ def create_task(tasks: list[dict], title: str, description: str = "",
     return task
 
 
-def update_task(tasks: list[dict], task_id: int, **fields) -> dict | None:
-    """Update arbitrary fields on a task; return it or None."""
-    allowed = {"title", "description", "due_date", "due_time", "priority",
-               "reminders_minutes_before", "status"}
-    for t in tasks:
-        if t["id"] == task_id:
-            for k, v in fields.items():
-                if k in allowed:
-                    t[k] = v
-            t["updated_at"] = date.today().isoformat()
-            return copy.deepcopy(t)
-    return None
-
-
-def delete_task(tasks: list[dict], task_id: int) -> bool:
-    """Remove a task by id. Returns True if removed."""
-    for i, t in enumerate(tasks):
-        if t["id"] == task_id:
-            tasks.pop(i)
-            return True
-    return False
-
-
-def get_task(tasks: list[dict], task_id: int) -> dict | None:
-    """Return a copy of a task by id, or None."""
-    for t in tasks:
-        if t["id"] == task_id:
-            return copy.deepcopy(t)
-    return None
-
-
-def list_tasks(tasks: list[dict]) -> list[dict]:
-    """Return copies of all tasks."""
-    return copy.deepcopy(tasks)
-
-
 def pending_tasks(tasks: list[dict]) -> list[dict]:
     """Return tasks that are not completed or cancelled."""
     return [copy.deepcopy(t) for t in tasks if t["status"] not in ("completed", "cancelled")]
-
-
-def tasks_due_today(tasks: list[dict]) -> list[dict]:
-    """Return tasks whose due_date is today."""
-    today = date.today().isoformat()
-    return [copy.deepcopy(t) for t in tasks if t.get("due_date") == today]
 
 
 # ---------------------------------------------------------------------------

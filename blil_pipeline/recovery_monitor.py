@@ -10,12 +10,11 @@ items, and emits improvement suggestions at plan + portfolio level.
 from __future__ import annotations
 
 import copy
-from datetime import date, datetime
-from typing import Any
+from datetime import date
 
 
 # ---------------------------------------------------------------------------
-# Recovery plan CRUD
+# Recovery plan helpers
 # ---------------------------------------------------------------------------
 
 def create_recovery_plan(plans: list[dict], name: str, description: str = "",
@@ -35,51 +34,9 @@ def create_recovery_plan(plans: list[dict], name: str, description: str = "",
     return plan
 
 
-def update_recovery_plan(plans: list[dict], plan_id: int, **fields) -> dict | None:
-    """Update arbitrary fields on a plan; return it or None."""
-    allowed = {"name", "description", "target_date", "status"}
-    for p in plans:
-        if p["id"] == plan_id:
-            for k, v in fields.items():
-                if k in allowed:
-                    p[k] = v
-            p["updated_at"] = date.today().isoformat()
-            return copy.deepcopy(p)
-    return None
-
-
-def delete_recovery_plan(plans: list[dict], plan_id: int,
-                         actions: list[dict] | None = None) -> bool:
-    """Remove a plan by id. If ``actions`` is passed, cascade-delete its actions.
-    Returns True if removed."""
-    for i, p in enumerate(plans):
-        if p["id"] == plan_id:
-            plans.pop(i)
-            if actions is not None:
-                actions[:] = [a for a in actions if a.get("plan_id") != plan_id]
-            return True
-    return False
-
-
-def get_recovery_plan(plans: list[dict], plan_id: int) -> dict | None:
-    """Return a copy of a plan by id, or None."""
-    for p in plans:
-        if p["id"] == plan_id:
-            return copy.deepcopy(p)
-    return None
-
-
-def list_recovery_plans(plans: list[dict]) -> list[dict]:
-    """Return copies of all plans."""
-    return copy.deepcopy(plans)
-
-
 # ---------------------------------------------------------------------------
-# Recovery action CRUD
+# Recovery action helpers
 # ---------------------------------------------------------------------------
-
-_actions_store: list[dict] = []  # module-level action registry
-
 
 def create_recovery_action(actions: list[dict], plan_id: int, description: str,
                            owner: str = "", due_date: str | None = None,
@@ -99,48 +56,6 @@ def create_recovery_action(actions: list[dict], plan_id: int, description: str,
     }
     actions.append(copy.deepcopy(action))
     return action
-
-
-def update_recovery_action(actions: list[dict], action_id: int, **fields) -> dict | None:
-    """Update arbitrary fields on an action; return it or None."""
-    allowed = {"description", "owner", "due_date", "progress", "status"}
-    for a in actions:
-        if a["id"] == action_id:
-            if "progress" in fields:
-                fields["progress"] = float(max(0.0, min(100.0, fields["progress"])))
-            for k, v in fields.items():
-                if k in allowed:
-                    a[k] = v
-            a["updated_at"] = date.today().isoformat()
-            return copy.deepcopy(a)
-    return None
-
-
-def delete_recovery_action(actions: list[dict], action_id: int) -> bool:
-    """Remove an action by id. Returns True if removed."""
-    for i, a in enumerate(actions):
-        if a["id"] == action_id:
-            actions.pop(i)
-            return True
-    return False
-
-
-def get_recovery_action(actions: list[dict], action_id: int) -> dict | None:
-    """Return a copy of an action by id, or None."""
-    for a in actions:
-        if a["id"] == action_id:
-            return copy.deepcopy(a)
-    return None
-
-
-def list_recovery_actions(actions: list[dict]) -> list[dict]:
-    """Return copies of all actions."""
-    return copy.deepcopy(actions)
-
-
-def actions_for_plan(actions: list[dict], plan_id: int) -> list[dict]:
-    """Return all actions belonging to a plan."""
-    return [copy.deepcopy(a) for a in actions if a.get("plan_id") == plan_id]
 
 
 # ---------------------------------------------------------------------------

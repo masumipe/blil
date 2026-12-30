@@ -7,19 +7,18 @@ Tracks allocated vs actual spend, computes variance, and emits improvement
 suggestions at both per-budget and portfolio level.
 
 JSON persistence layer is minimal: callers are expected to pass in/out
-dicts.  A lightweight in-memory store is provided for CLI testing; the
-renderers (docxbuild/pptxbuild) will consume these functions directly.
+dicts.  The renderers (docxbuild/pptxbuild) will consume these functions
+directly.
 """
 
 from __future__ import annotations
 
 import copy
-from datetime import date, datetime
-from typing import Any
+from datetime import date
 
 
 # ---------------------------------------------------------------------------
-# Budget CRUD
+# Budget helpers
 # ---------------------------------------------------------------------------
 
 def create_budget(budgets: list[dict], name: str, period: str, category: str,
@@ -49,41 +48,6 @@ def set_actual(budgets: list[dict], budget_id: int, actual: float) -> dict | Non
             b["updated_at"] = date.today().isoformat()
             return copy.deepcopy(b)
     return None
-
-
-def update_budget(budgets: list[dict], budget_id: int, **fields) -> dict | None:
-    """Update arbitrary fields on a budget; return it or None."""
-    allowed = {"name", "period", "category", "allocated", "actual", "status"}
-    for b in budgets:
-        if b["id"] == budget_id:
-            for k, v in fields.items():
-                if k in allowed:
-                    b[k] = v
-            b["updated_at"] = date.today().isoformat()
-            return copy.deepcopy(b)
-    return None
-
-
-def delete_budget(budgets: list[dict], budget_id: int) -> bool:
-    """Remove a budget by id. Returns True if removed."""
-    for i, b in enumerate(budgets):
-        if b["id"] == budget_id:
-            budgets.pop(i)
-            return True
-    return False
-
-
-def get_budget(budgets: list[dict], budget_id: int) -> dict | None:
-    """Return a copy of a budget by id, or None."""
-    for b in budgets:
-        if b["id"] == budget_id:
-            return copy.deepcopy(b)
-    return None
-
-
-def list_budgets(budgets: list[dict]) -> list[dict]:
-    """Return copies of all budgets."""
-    return copy.deepcopy(budgets)
 
 
 # ---------------------------------------------------------------------------
@@ -141,7 +105,7 @@ def portfolio_summary(budgets: list[dict]) -> dict:
     over = sum(1 for d in details if d["status"] == "over_budget")
     under = sum(1 for d in details if d["status"] == "under_budget")
     on_track = len(details) - over - under
-    overall = _portfolio_status(total_var_pct)
+    overall = _budget_status(total_var_pct)
     return {
         "budget_count": len(details),
         "total_allocated": round(total_allocated, 2),
@@ -199,56 +163,3 @@ def _budget_status(var_pct: float) -> str:
     if var_pct < -10.0:
         return "under_budget"
     return "on_track"
-
-
-def _portfolio_status(var_pct: float) -> str:
-    if var_pct > 10.0:
-        return "over_budget"
-    if var_pct < -10.0:
-        return "under_budget"
-    return "on_track"
-
-
-# ---------------------------------------------------------------------------
-# Lightweight in-memory store for standalone / CLI testing
-# ---------------------------------------------------------------------------
-
-class BudgetStore:
-    """Thread-unsafe in-memory list-backed store. Useful for CLI/tests."""
-
-    def __init__(self) -> None:
-        self._budgets: list[dict] = []
-
-    # CRUD
-    def create(self, name: str, period: str, category: str, allocated: float,
-               actual: float = 0.0) -> dict:
-        return create_budget(self._budgets, name, period, category, allocated, actual)
-
-    def set_actual(self, budget_id: int, actual: float) -> dict | None:
-        return set_actual(self._budgets, budget_id, actual)
-
-    def update(self, budget_id: int, **fields) -> dict | None:
-        return update_budget(self._budgets, budget_id, **fields)
-
-    def delete(self, budget_id: int) -> bool:
-        return delete_budget(self._budgets, budget_id)
-
-    def get(self, budget_id: int) -> dict | None:
-        return get_budget(self._budgets, budget_id)
-
-    def list(self) -> list[dict]:
-        return list_budgets(self._budgets)
-
-    # Variance / portfolio
-    def variance(self, budget_id: int) -> dict | None:
-        b = self.get(budget_id)
-        return budget_variance(b) if b else None
-
-    def all_variance(self) -> list[dict]:
-        return all_budgets_with_variance(self._budgets)
-
-    def summary(self) -> dict:
-        return portfolio_summary(self._budgets)
-
-    def suggestion(self) -> str:
-        return portfolio_suggestion(self._budgets)
