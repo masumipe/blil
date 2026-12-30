@@ -54,6 +54,37 @@ BLIL_ROOT = Path(__file__).resolve().parent
 DEFAULT_DB = BLIL_ROOT / "blil.db"
 DRIVERS_PATH = BLIL_ROOT / "blil_drivers.json"
 
+# Typed deposit table with a natural key and lookup indexes. Deposit amounts in
+# DEPOSIT.xls are stored in BDT Taka; reporting converts them to BDT million.
+DEPOSIT_COLUMNS = (
+    "Branch", "Account_No", "Customer", "Group", "Special_Instruction",
+    "Customer_Name", "RM_Name", "Customer_type", "NBDC_Code", "PROD_NM",
+    "Gender", "Open_Date", "Renewal_Date", "Account_Status", "ETIN",
+    "Maturity_Date", "Period", "Rate", "Instrument_No", "Current_Balance",
+    "Interest_Amount", "Principal_Amt", "Payable", "Provisioned_Int",
+    "Int_to_Month", "Term_Due", "National_ID", "Dps_Premium", "Maturity_Amt",
+    "Premium_Paid", "Term_Paid", "Lien_Amount",
+)
+DEPOSIT_NUMERIC_COLUMNS = frozenset({
+    "Period", "Rate", "Current_Balance", "Interest_Amount", "Principal_Amt",
+    "Payable", "Provisioned_Int", "Int_to_Month", "Term_Due", "Dps_Premium",
+    "Maturity_Amt", "Premium_Paid", "Term_Paid", "Lien_Amount",
+})
+DEPOSIT_DATE_COLUMNS = frozenset({"Open_Date", "Renewal_Date", "Maturity_Date"})
+DEPOSIT_TABLE_SQL = (
+    "CREATE TABLE IF NOT EXISTS deposits (\n    "
+    + ",\n    ".join(
+        f'"{name}" {"REAL" if name in DEPOSIT_NUMERIC_COLUMNS else "TEXT"}'
+        + (" NOT NULL" if name in ("Branch", "Account_No") else "")
+        for name in DEPOSIT_COLUMNS
+    )
+    + ',\n    PRIMARY KEY ("Branch", "Account_No")\n)'
+)
+DEPOSIT_INDEX_SQL = (
+    'CREATE INDEX IF NOT EXISTS idx_deposits_prod_nm ON deposits ("PROD_NM" COLLATE NOCASE)',
+    'CREATE INDEX IF NOT EXISTS idx_deposits_maturity ON deposits ("Maturity_Date")',
+)
+
 SCHEMA = """
 PRAGMA foreign_keys = ON;
 
@@ -290,6 +321,10 @@ CREATE TABLE IF NOT EXISTS accounts (
     current_balance REAL,
     UNIQUE(customer_id, account_number)
 );
+""" + DEPOSIT_TABLE_SQL + """;
+""" + ";\n".join(DEPOSIT_INDEX_SQL) + """;
+CREATE INDEX IF NOT EXISTS idx_customers_group_id ON customers(group_id);
+CREATE INDEX IF NOT EXISTS idx_accounts_customer_id ON accounts(customer_id);
 """
 
 # --------------------------------------------------------------------------- schema
@@ -488,6 +523,7 @@ def load_from_drivers(drivers: dict, db_path: str | Path = DEFAULT_DB) -> Path:
     init_db(db_path)
     con = sqlite3.connect(db_path)
     try:
+        con.execute("PRAGMA foreign_keys = ON")
         cur = con.cursor()
         cur.execute("BEGIN")
         for table in ("prior_draft_debug_log", "prior_draft_loopholes", "prior_draft_conflicts",
@@ -637,10 +673,11 @@ def _xl_date(v: Any) -> str:
 
 
 def import_deposits_xls(path: str | Path = None, db_path: str | Path = DEFAULT_DB) -> int:
-    """Import ``Input_Files/DEPOSIT.xls`` into the ``deposits`` SQL table.
+    """Import ``Input_Files/DEPOSIT.xls`` into the typed ``deposits`` table.
 
-    Reads every account row from the .xls workbook and upserts it into
-    ``deposits`` keyed by ``Account_No``.  Returns the row count.
+    Reads every account row from the .xls workbook into ``deposits`` keyed by
+    the natural key ``(Branch, Account_No)``.  Numeric and date fields are
+    stored with their proper SQLite types.  Returns the row count.
     """
     import xlrd
 
@@ -659,26 +696,44 @@ def import_deposits_xls(path: str | Path = None, db_path: str | Path = DEFAULT_D
         return "".join(ch for ch in s if ch.isalnum() or ch == "_")
 
     cols = [safe_col(h) for h in headers]
-    col_sql = ", ".join(f'"{c}" TEXT' for c in cols)
+    if tuple(cols) != DEPOSIT_COLUMNS:
+        raise ValueError(f"unexpected DEPOSIT.xls columns: {cols!r}")
 
     con = sqlite3.connect(db_path)
     try:
+        con.execute("PRAGMA foreign_keys = ON")
         cur = con.cursor()
-        cur.execute(f"DROP TABLE IF EXISTS deposits")
-        cur.execute(f"CREATE TABLE deposits ({col_sql})")
+        cur.execute("DROP TABLE IF EXISTS deposits")
+        cur.execute(DEPOSIT_TABLE_SQL)
+        for stmt in DEPOSIT_INDEX_SQL:
+            cur.execute(stmt)
 
         rows = []
         for r in range(1, sh.nrows):
             vals = []
-            for c in range(sh.ncols):
+            for c, col in enumerate(cols):
                 v = sh.cell_value(r, c)
-                if c in (11, 12, 15) and isinstance(v, (int, float)):
-                    v = _xl_date(v)
+                if col in DEPOSIT_DATE_COLUMNS:
+                    if isinstance(v, (int, float)):
+                        v = _xl_date(v)
+                    else:
+                        v = str(v).strip() or None
+                elif col in DEPOSIT_NUMERIC_COLUMNS:
+                    if v is None or v == "":
+                        v = None
+                    else:
+                        try:
+                            v = float(v)
+                        except (TypeError, ValueError):
+                            v = None
+                elif v == "":
+                    v = None
                 vals.append(v)
             rows.append(tuple(vals))
 
-        placeholders = ", ".join(["?"] * sh.ncols)
-        cur.executemany(f"INSERT INTO deposits VALUES ({placeholders})", rows)
+        placeholders = ", ".join(["?"] * len(cols))
+        col_sql = ", ".join(f'"{c}"' for c in cols)
+        cur.executemany(f"INSERT INTO deposits ({col_sql}) VALUES ({placeholders})", rows)
         con.commit()
         count = cur.execute("SELECT COUNT(*) FROM deposits").fetchone()[0]
     finally:
@@ -808,6 +863,7 @@ def import_exposure_hierarchy(
 
     con = sqlite3.connect(db_path)
     try:
+        con.execute("PRAGMA foreign_keys = ON")
         cur = con.cursor()
         cur.execute("BEGIN")
         cur.execute("DELETE FROM accounts")
@@ -916,18 +972,21 @@ def _deposits_summary(con) -> dict[str, Any]:
         return {}
 
     # --- existing TDR portfolio (all matured; used as opening base) ---
-    total_principal = 0.0
+    # DEPOSIT.xls principal amounts are in BDT Taka; convert to BDT million to
+    # match the model's reporting units before projecting interest expense.
+    principal_taka = 0.0
     weighted_rate_sum = 0.0
     for principal, rate, _mat in rows:
         try:
             p = abs(float(principal or 0))
             r = float(rate or 0)
             if p > 0 and r > 0:
-                total_principal += p
+                principal_taka += p
                 weighted_rate_sum += p * r
         except (ValueError, TypeError):
             continue
-    weighted_avg_rate = weighted_rate_sum / total_principal if total_principal else 0.0
+    total_principal = principal_taka / 1_000_000.0
+    weighted_avg_rate = weighted_rate_sum / principal_taka if principal_taka else 0.0
 
     # --- renewal / encashment parameters ---
     try:
@@ -998,16 +1057,52 @@ def _deposits_summary(con) -> dict[str, Any]:
     }
 
 
+_DRIVER_TABLES = (
+    "meta", "years", "base_balance_sheet", "base_nine_month_pl", "base_notes",
+    "disbursement", "disbursement_params", "disbursement_mix", "npl",
+    "npl_write_off_names", "funding", "funding_params", "pricing",
+    "pricing_params", "costs", "cost_params", "treasury_and_tax",
+    "interest_suspense", "interest_suspense_notes", "borrowers",
+    "other_pipeline", "market_macro", "market_banks", "market_rates",
+    "market_benchmarks", "market_meta", "governance_actions",
+    "governance_gates", "governance_resolutions", "scenarios",
+    "prior_draft_conflicts", "prior_draft_loopholes", "prior_draft_debug_log",
+)
+
+
+def _driver_data_ready(db_path: Path) -> bool:
+    if not db_path.exists():
+        return False
+    con = sqlite3.connect(db_path)
+    try:
+        names = {r[0] for r in con.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'")}
+        if not set(_DRIVER_TABLES) <= names:
+            return False
+        return all(
+            con.execute(f'SELECT 1 FROM "{table}" LIMIT 1').fetchone() is not None
+            for table in _DRIVER_TABLES
+        )
+    finally:
+        con.close()
+
+
 def load_drivers_from_db(db_path: str | Path = DEFAULT_DB) -> dict[str, Any]:
     """Read the drivers dictionary back from the SQL database.
 
     The returned dict mirrors the shape of ``blil_drivers.json`` (same keys
     and list layout used by ``blil_pipeline.model``), so it can be dropped
     in wherever ``drivers.load_drivers()`` is used.  All values come from SQL
-    tables, which are populated either from ``blil_drivers.json`` (``load``)
-    or from the input files under ``Input_Files/`` (``import``).
+    tables, which are populated from the input files under ``Input_Files/``
+    (``import``) and, if required driver tables are missing, migrated from
+    ``blil_drivers.json`` (``load``) before every generated document is built
+    from the database.
     """
     db_path = Path(db_path)
+    if not _driver_data_ready(db_path):
+        from blil_pipeline import drivers as drv_mod
+        drv_dict = drv_mod.load_drivers(DRIVERS_PATH, create=False)
+        load_from_drivers(drv_dict, db_path)
     con = sqlite3.connect(db_path)
     try:
         meta = _kv(con, "meta")
