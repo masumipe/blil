@@ -46,7 +46,6 @@ accounts                   accounts under a customer; account_number is the Old 
 from __future__ import annotations
 
 import argparse
-import json
 import sqlite3
 from pathlib import Path
 from typing import Any
@@ -54,8 +53,6 @@ from typing import Any
 BLIL_ROOT = Path(__file__).resolve().parent
 DEFAULT_DB = BLIL_ROOT / "blil.db"
 DRIVERS_PATH = BLIL_ROOT / "blil_drivers.json"
-
-YEARS = [2027, 2028, 2029, 2030, 2031]
 
 SCHEMA = """
 PRAGMA foreign_keys = ON;
@@ -599,13 +596,6 @@ def load_from_drivers(drivers: dict, db_path: str | Path = DEFAULT_DB) -> Path:
     return db_path
 
 
-def load_drivers_file(db_path: str | Path = DEFAULT_DB) -> Path:
-    """Convenience: load ``blil_drivers.json`` into the database."""
-    from blil_pipeline import drivers as drv  # local import to avoid hard coupling
-    drv_dict = drv.load_drivers(DRIVERS_PATH, create=False)
-    return load_from_drivers(drv_dict, db_path)
-
-
 # --------------------------------------------------------------------------- read back from SQL
 
 def _kv(con, table: str) -> dict:
@@ -620,195 +610,6 @@ def _farr(con, table: str, col: str, n: int) -> list[float]:
 def _mix_dict(con) -> dict:
     return {seg: float(share) for seg, share in
             con.execute("SELECT segment, share FROM disbursement_mix").fetchall()}
-
-
-def load_drivers_from_db(db_path: str | Path = DEFAULT_DB) -> dict[str, Any]:
-    """Read the drivers dictionary back from the SQL database.
-
-    The returned dict mirrors the shape of ``blil_drivers.json`` (same keys
-    and list layout used by ``blil_pipeline.model``), so it can be dropped
-    in wherever ``drivers.load_drivers()`` is used.
-    """
-    db_path = Path(db_path)
-    con = sqlite3.connect(db_path)
-    try:
-        meta = _kv(con, "meta")
-        years = [r[0] for r in con.execute("SELECT year FROM years ORDER BY position")]
-
-        base = {
-            item: float(value) for item, value in
-            con.execute("SELECT item, value FROM base_balance_sheet").fetchall()
-        }
-        pl = {
-            item: float(value) for item, value in
-            con.execute("SELECT item, value FROM base_nine_month_pl").fetchall()
-        }
-        notes = {item: value for item, value in
-                 con.execute("SELECT item, value FROM base_notes").fetchall()}
-        if "reconciliation_note" in notes:
-            base["reconciliation_note"] = notes["reconciliation_note"]
-        base["nine_month_pl"] = pl
-
-        n = len(years)
-        disb_total = _farr(con, "disbursement", "total", n)
-        scheme_disb = _farr(con, "disbursement", "scheme", n)
-        disb_params = _kv(con, "disbursement_params")
-        mix = _mix_dict(con)
-        disb = {
-            "total": disb_total,
-            "mix": mix,
-            "scheme_disbursement": scheme_disb,
-            "legacy_amortisation": disb_params["legacy_amortisation"],
-            "core_amortisation": disb_params["core_amortisation"],
-            "scheme_amortisation": disb_params["scheme_amortisation"],
-            "new_npl_formation_pct": disb_params["new_npl_formation_pct"],
-        }
-
-        npl_rec = _farr(con, "npl", "cash_recovery", n)
-        waiver = _farr(con, "npl", "waiver", n)
-        writeoff = _farr(con, "npl", "write_off", n)
-        charge = _farr(con, "npl", "provision_top_up_charge", n)
-        write_off_names = [r[0] for r in
-                           con.execute("SELECT name FROM npl_write_off_names ORDER BY name")]
-        npl = {
-            "cash_recovery": npl_rec, "waiver": waiver, "write_off": writeoff,
-            "provision_top_up_charge": charge, "write_off_names": write_off_names,
-            "write_off_memo": "BLI Capital Ltd. is a subsidiary and sits outside the standalone "
-                              "loan book (memo only).",
-        }
-
-        fund = {
-            "public_deposit_collection": _farr(con, "funding", "public_deposit_collection", n),
-            "public_deposit_encashment": _farr(con, "funding", "public_deposit_encashment", n),
-            "corporate_share": float(_kv(con, "funding_params")["corporate_share"]),
-            "individual_share": float(_kv(con, "funding_params")["individual_share"]),
-            "bank_liability_repayment": _farr(con, "funding", "bank_liability_repayment", n),
-            "new_bank_borrowings": _farr(con, "funding", "new_bank_borrowings", n),
-            "funding_facility_share": float(_kv(con, "funding_params")["funding_facility_share"]),
-            "new_funding_cost": _farr(con, "funding", "new_funding_cost", n),
-            "capital_injection": _farr(con, "funding", "capital_injection", n),
-            "refinance_share": float(_kv(con, "funding_params")["refinance_share"]),
-            "refinance_cost": float(_kv(con, "funding_params")["refinance_cost"]),
-        }
-
-        pr = {
-            "lending_yield": _farr(con, "pricing", "lending_yield", n),
-            "cost_of_funds": _farr(con, "pricing", "cost_of_funds", n),
-            "scheme_yield": float(_kv(con, "pricing_params")["scheme_yield"]),
-            "treasury_yield": float(_kv(con, "pricing_params")["treasury_yield"]),
-            "other_income_pct_of_disbursement": float(
-                _kv(con, "pricing_params")["other_income_pct_of_disbursement"]),
-            "dividend_income": _farr(con, "pricing", "dividend_income", n),
-        }
-
-        cost = {
-            "base_opex": _farr(con, "costs", "base_opex", n),
-            "team_size": float(_kv(con, "cost_params")["team_size"]),
-            "team_existing": float(_kv(con, "cost_params")["team_existing"]),
-            "team_cost_monthly_m": float(_kv(con, "cost_params")["team_cost_monthly_m"]),
-            "team_cost_growth": float(_kv(con, "cost_params")["team_cost_growth"]),
-        }
-        tt = _kv(con, "treasury_and_tax")
-        treasury_and_tax = {
-            "cash_conversion": float(tt["cash_conversion"]),
-            "cash_floor": float(tt["cash_floor"]),
-            "tax_rate": float(tt["tax_rate"]),
-        }
-        susp_val = _kv(con, "interest_suspense")
-        susp_note = _kv(con, "interest_suspense_notes")
-        interest_suspense = {"opening_suspense": float(susp_val.get("opening_suspense", 0.0))}
-        interest_suspense.update(susp_note)
-
-        borrowers = [
-            {"name": name, "outstanding": outst, "npl_share": share, "pipeline": pipe,
-             "status": status, "action": action}
-            for name, outst, share, pipe, status, action in con.execute(
-                "SELECT name, outstanding, npl_share, pipeline, status, action "
-                "FROM borrowers ORDER BY position")
-        ]
-        other_pipeline = [
-            {"name": name, "amount": amount}
-            for name, amount in con.execute(
-                "SELECT name, amount FROM other_pipeline ORDER BY position")
-        ]
-
-        def market_rows(table):
-            return [list(r) for r in con.execute(
-                f"SELECT indicator, value_1, value_2, value_3, source FROM {table}")]
-        market = {
-            "sources": _kv(con, "market_meta").get("sources", ""),
-            "macro": market_rows("market_macro"),
-            "banks": market_rows("market_banks"),
-            "rates": market_rows("market_rates"),
-            "benchmarks": _kv(con, "market_benchmarks"),
-        }
-
-        actions = [[r[0], r[1], r[2], r[3]] for r in
-                   con.execute("SELECT step_id, action, owner, due_date FROM governance_actions "
-                               "ORDER BY step_id")]
-        gates = [[r[0], r[1], r[2], r[3]] for r in
-                 con.execute("SELECT gate_id, gate_date, condition, fallback FROM governance_gates "
-                             "ORDER BY gate_id")]
-        resolutions = [r[0] for r in
-                       con.execute("SELECT resolution FROM governance_resolutions ORDER BY position")]
-        governance = {"actions": actions, "gates": gates, "resolutions": resolutions}
-
-        scenarios = {
-            name: {"label": label, "description": desc}
-            for name, label, desc in con.execute(
-                "SELECT scenario, label, description FROM scenarios")
-        }
-
-        conflicts = [list(r) for r in
-                     con.execute("SELECT field, issue, resolution FROM prior_draft_conflicts "
-                                 "ORDER BY position")]
-        loopholes = [list(r) for r in
-                     con.execute("SELECT area, issue, remediation FROM prior_draft_loopholes "
-                                 "ORDER BY position")]
-        debug = [list(r) for r in
-                 con.execute("SELECT module, issue, fix FROM prior_draft_debug_log ORDER BY position")]
-        prior_draft_register = {
-            "conflicts": conflicts, "loopholes": loopholes, "debug_log": debug,
-        }
-
-        sources_text = meta.get("sources", "")
-        sources = sources_text if sources_text else ""
-
-        return {
-            "meta": {
-                "entity": meta.get("entity", ""),
-                "short_name": meta.get("short_name", ""),
-                "document_title": meta.get("document_title", ""),
-                "deck_title": meta.get("deck_title", ""),
-                "subtitle": meta.get("subtitle", ""),
-                "base_date": meta.get("base_date", ""),
-                "prepared_for": meta.get("prepared_for", ""),
-                "prepared_by": meta.get("prepared_by", ""),
-                "date": meta.get("date", ""),
-                "status": meta.get("status", ""),
-                "unit": meta.get("unit", ""),
-                "currency": meta.get("currency", ""),
-                "horizon": meta.get("horizon", ""),
-                "sources": sources,
-            },
-            "years": years,
-            "base": base,
-            "disbursement": disb,
-            "npl": npl,
-            "funding": fund,
-            "pricing": pr,
-            "costs": cost,
-            "treasury_and_tax": treasury_and_tax,
-            "interest_suspense": interest_suspense,
-            "borrowers": borrowers,
-            "other_pipeline": other_pipeline,
-            "market": market,
-            "governance": governance,
-            "scenarios": scenarios,
-            "prior_draft_register": prior_draft_register,
-        }
-    finally:
-        con.close()
 
 
 # --------------------------------------------------------------------------- import from input files
@@ -1073,87 +874,6 @@ def import_exposure_hierarchy(
     }
 
 
-def load_groups(db_path: str | Path = DEFAULT_DB) -> list[dict]:
-    con = sqlite3.connect(db_path)
-    try:
-        return [
-            {"position": p, "group_name": name, "source": src, "as_of": a}
-            for p, name, src, a in con.execute(
-                "SELECT position, group_name, source, as_of FROM groups ORDER BY position"
-            )
-        ]
-    finally:
-        con.close()
-
-
-def load_customers(
-    db_path: str | Path = DEFAULT_DB, group_name: str | None = None
-) -> list[dict]:
-    con = sqlite3.connect(db_path)
-    try:
-        if group_name is None:
-            rows = con.execute(
-                "SELECT position, group_id, group_name, customer_name, agreement_no, "
-                "loan_type, sanctioned_amount, amount_outstanding "
-                "FROM customers ORDER BY position"
-            )
-        else:
-            rows = con.execute(
-                "SELECT position, group_id, group_name, customer_name, agreement_no, "
-                "loan_type, sanctioned_amount, amount_outstanding "
-                "FROM customers WHERE group_name = ? ORDER BY position",
-                (group_name,),
-            )
-        return [
-            {
-                "position": p,
-                "group_id": gid,
-                "group_name": gn,
-                "customer_name": cn,
-                "agreement_no": an,
-                "loan_type": lt,
-                "sanctioned_amount": sa,
-                "amount_outstanding": ao,
-            }
-            for p, gid, gn, cn, an, lt, sa, ao in rows
-        ]
-    finally:
-        con.close()
-
-
-def load_accounts(
-    db_path: str | Path = DEFAULT_DB, customer_id: int | None = None
-) -> list[dict]:
-    con = sqlite3.connect(db_path)
-    try:
-        if customer_id is None:
-            rows = con.execute(
-                "SELECT position, customer_id, group_name, customer_name, "
-                "account_number, account_title, branch, current_balance "
-                "FROM accounts ORDER BY position"
-            )
-        else:
-            rows = con.execute(
-                "SELECT position, customer_id, group_name, customer_name, "
-                "account_number, account_title, branch, current_balance "
-                "FROM accounts WHERE customer_id = ? ORDER BY position",
-                (customer_id,),
-            )
-        return [
-            {
-                "position": p,
-                "customer_id": cid,
-                "group_name": gn,
-                "customer_name": cn,
-                "account_number": acct,
-                "account_title": title,
-                "branch": br,
-                "current_balance": cb,
-            }
-            for p, cid, gn, cn, acct, title, br, cb in rows
-        ]
-    finally:
-        con.close()
 
 
 def import_input_files(db_path: str | Path = DEFAULT_DB) -> dict[str, int]:
