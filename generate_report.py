@@ -174,8 +174,8 @@ def chart_nbfi_profit():
     names = [r[0] for r in NBFI_RANKING]
     vals = [r[1] for r in NBFI_RANKING]
     colors = [C_GREEN if v > 0 else C_RED for v in vals]
-    fig, ax = plt.subplots(figsize=(9, 4.5))
-    bars = ax.barh(range(len(names)), vals, color=colors, alpha=0.85, edgecolor="none")
+    _, ax = plt.subplots(figsize=(9, 4.5))
+    ax.barh(range(len(names)), vals, color=colors, alpha=0.85, edgecolor="none")
     ax.set_yticks(range(len(names)))
     ax.set_yticklabels(names, fontsize=8.5)
     ax.set_xlabel("Net Profit / (Loss) FY2025 (BDT million)", fontsize=9)
@@ -198,8 +198,8 @@ def chart_sector_composition():
         SECTOR_SUMMARY.get("total_fixed_assets", {}).get("sum", 7267.77),
         SECTOR_SUMMARY.get("total_investments", {}).get("sum", 137752.56),
     ]
-    fig, ax = plt.subplots(figsize=(6.5, 4.2))
-    wedges, texts, autotexts = ax.pie(vals, labels=labels, autopct="%1.1f%%",
+    _, ax = plt.subplots(figsize=(6.5, 4.2))
+    _, _, autotexts = ax.pie(vals, labels=labels, autopct="%1.1f%%",
         colors=["#1F3A5F", "#0E7C7B", "#C9A227", "#64748B", "#8E44AD"],
         startangle=90, textprops={"fontsize": 9})
     for autotext in autotexts:
@@ -214,7 +214,7 @@ def chart_blil_npl():
     npl_fy31 = 18.6
     years = ["Today\n(Sep-26)", "FY2027", "FY2028", "FY2029", "FY2030", "FY2031"]
     vals = [npl_today, 45.0, 32.0, 24.0, 21.0, npl_fy31]
-    fig, ax = plt.subplots(figsize=(7, 4))
+    _, ax = plt.subplots(figsize=(7, 4))
     ax.plot(years, vals, marker="o", color=C_RED, linewidth=2.5, markersize=7)
     ax.fill_between(years, vals, alpha=0.2, color=C_RED)
     ax.set_ylabel("NPL Ratio (%)", fontsize=9)
@@ -234,7 +234,7 @@ def chart_blil_spread():
     spread = [l - c for l, c in zip(lending_yield, cost_of_funds)]
     x = list(range(5))
     labels = ["FY2027", "FY2028", "FY2029", "FY2030", "FY2031"]
-    fig, ax = plt.subplots(figsize=(7, 4))
+    _, ax = plt.subplots(figsize=(7, 4))
     ax.plot(x, [v * 100 for v in lending_yield], marker="o", label="Lending Yield", color=C_TEAL, linewidth=2)
     ax.plot(x, [v * 100 for v in cost_of_funds], marker="s", label="Cost of Funds", color=C_GOLD, linewidth=2)
     ax.fill_between(x, [v * 100 for v in cost_of_funds], [v * 100 for v in lending_yield], alpha=0.2, color=C_GREEN, label="Spread")
@@ -251,10 +251,9 @@ def chart_blil_spread():
 
 # ── Chart 5: Sector Sentiment Gauge ──────────────────────────────────────
 def chart_sentiment():
-    fig, ax = plt.subplots(figsize=(6.5, 3.2))
+    _, ax = plt.subplots(figsize=(6.5, 3.2))
     score = SENTIMENT["sector_score"]
     colors_scale = ["#b91c1c", "#dc2626", "#ea580c", "#64748b", "#84cc16", "#16a34a", "#15803d"]
-    labels_scale = ["Very Neg", "Negative", "Slightly Neg", "Neutral", "Slightly Pos", "Positive", "Very Pos"]
     norm = (score + 1) / 2
     idx = int(np.clip(norm * 6, 0, 6))
     ax.barh([0], [1], color=colors_scale[idx], height=0.5)
@@ -276,7 +275,7 @@ def chart_market_rates():
     categories = ["Bank\nDeposit Rate", "NBFI\nDeposit Rate", "Bank\nLending Rate", "NBFI\nLending Rate", "5-yr\nSanchayapatra"]
     values = [6.16, 9.99, 11.83, 13.64, 11.28]
     colors = [C_TEAL, C_GOLD, C_NAVY, C_RED, "#8E44AD"]
-    fig, ax = plt.subplots(figsize=(7, 4))
+    _, ax = plt.subplots(figsize=(7, 4))
     bars = ax.bar(categories, values, color=colors, alpha=0.85, edgecolor="none")
     ax.set_ylabel("Rate (%)", fontsize=9)
     ax.set_title("Bangladesh Market Interest Rate Benchmarks — Sep-2026", fontsize=11, fontweight="bold", color=C_NAVY)
@@ -303,7 +302,7 @@ def chart_nbfi_highlights():
         equity.append(d["equity"] if d["equity"] else 0)
     x = list(range(len(names)))
     width = 0.2
-    fig, ax = plt.subplots(figsize=(9, 4.5))
+    _, ax = plt.subplots(figsize=(9, 4.5))
     ax.bar([i - width * 1.5 for i in x], assets, width, label="Total Assets", color=C_NAVY, alpha=0.85)
     ax.bar([i - width * 0.5 for i in x], advances, width, label="Advances", color=C_TEAL, alpha=0.85)
     ax.bar([i + width * 0.5 for i in x], deposits, width, label="Deposits", color=C_GOLD, alpha=0.85)
@@ -419,7 +418,7 @@ def add_image(path, width=6.0, caption=None, caption_color=GREY):
     last_para = doc.paragraphs[-1]
     last_para.alignment = WD_ALIGN_PARAGRAPH.CENTER
     if caption:
-        cap = add_para(caption, italic=True, size=9, color=caption_color, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=10)
+        add_para(caption, italic=True, size=9, color=caption_color, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=10)
 
 # ══════════════════════════════════════════════════════════════════════════
 # TITLE PAGE

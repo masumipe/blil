@@ -211,7 +211,6 @@ def _write_table(ws, row, table, title=None, note=None, widths=None,
                 ws.cell(row=row, column=ci).border = BOX
         # estimate height for wrapped long text
         max_lines = 1
-        avail = NCOLS
         for ci in range(ncol):
             raw = r[ci] if ci < len(r) else ""
             if isinstance(raw, str) and _NUM_RE.match(raw.strip()):
@@ -258,7 +257,6 @@ def _path_table_with_chart(ws, row, m):
         ("Shareholders' equity", m["equity_close"], "#,##0.0;(#,##0.0)"),
         ("Provision cover (x)", m["coverage"], "0.000"),
     ]
-    title_row = row
     row = _section(ws, row, "Five-year path (numeric)")
     head_row = row
     for ci, h in enumerate(headers, 1):
@@ -342,9 +340,7 @@ def build(drivers=None, overrides=None, out_dir=None, main_path=None):
 
 
 def _build_one(wb, m, a):
-    n = m
     cf = m["_cf"]
-    n_years = len(m["years"])
 
     # ============================================================ Read Me
     ws, row = _new_sheet(

@@ -103,7 +103,7 @@ def _pptx_units(path):
                 units.append((f"slide {idx} shape", t))
                 stext.append(t)
             if getattr(sh, "has_table", False) and sh.has_table:
-                for ri, row in enumerate(sh.table.rows):
+                for row in sh.table.rows:
                     txt = " | ".join(c.text.strip() for c in row.cells if c.text.strip())
                     if txt:
                         units.append((f"slide {idx} table row", txt))
@@ -292,7 +292,7 @@ def verify(verbose=True, drivers=None, overrides=None):
     metrics = facts.key_metrics(m)
     km_fail = []
     cells = _key_cells(xl_main["wb"])
-    for key, label, val, _fmt, unit in metrics:
+    for key, _, val, _fmt, unit in metrics:
         got = cells.get(key)
         if not isinstance(got, (int, float)):
             km_fail.append(f"{key} missing/non-numeric ({got!r})")

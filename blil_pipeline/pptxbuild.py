@@ -188,7 +188,7 @@ def callout(slide, x, y, w, h, heading, bullets, fs=8.8, heading_color=GOLD_DARK
     paras = []
     if heading:
         paras.append(P(heading, size=size + 0.2, bold=True, color=heading_color, after=2))
-    for i, b in enumerate(bullets):
+    for b in bullets:
         paras.append(P(b, size=size, color=DARK, after=2, line=1.0))
     textbox(slide, x + 0.17, y + 0.055, inner_w, h - 0.10, paras)
     return size
@@ -224,7 +224,7 @@ def source(slide, text, y=6.78):
 
 
 def build(drivers=None, overrides=None, out_path=None):
-    m, a = facts.context(drivers, overrides)
+    m, _ = facts.context(drivers, overrides)
     n = m
     cf = m["_cf"]
     prs = Presentation()
@@ -284,7 +284,7 @@ def build(drivers=None, overrides=None, out_path=None):
     mt = _table(m, facts.market_tables(m)[0])
     s, idx = content_slide(prs, "External Context \u00b7 Market Overview \u00b7 EXTERNAL CONTEXT \u00b7 THE ECONOMY",
                            "Growth is 4%, inflation 9%, and credit is not the constraint")
-    shape, th = table(s, 0.95, 1.86, 11.43, mt["headers"], mt["rows"],
+    _, th = table(s, 0.95, 1.86, 11.43, mt["headers"], mt["rows"],
                       col_fracs=[2.3, 1.05, 1.05, 1.05, 4.9], max_h=3.30, base_fs=7.4, min_fs=6.2)
     bullets = [
         f"Real GDP growth is {_cell(mt, 'Real GDP growth', 1, '3.5')}\u2192{_cell(mt, 'Real GDP growth', 2, '4.1')}\u2192"
@@ -305,8 +305,8 @@ def build(drivers=None, overrides=None, out_path=None):
     bt = _table(m, facts.market_tables(m)[1])
     s, idx = content_slide(prs, "External Context \u00b7 Market Overview \u00b7 EXTERNAL CONTEXT \u00b7 BANKING SYSTEM",
                            "61 banks, Tk 24 trillion of money \u2014 and no credit growth")
-    shape, th = table(s, 0.95, 1.86, 11.43, bt["headers"], bt["rows"],
-                      col_fracs=[2.55, 1.05, 1.05, 1.05, 4.45], max_h=2.95, base_fs=7.6, min_fs=6.4)
+    _, th = table(s, 0.95, 1.86, 11.43, bt["headers"], bt["rows"],
+                  col_fracs=[2.55, 1.05, 1.05, 1.05, 4.45], max_h=2.95, base_fs=7.6, min_fs=6.4)
     bullets = [
         "Deposit growth (10.7%) outran private credit (4.5%) by six points: the system has money and no borrower, so "
         f"the Tk {fm0(n['cum_collect'])}m public deposit collection target is not market-constrained.",
@@ -343,7 +343,7 @@ def build(drivers=None, overrides=None, out_path=None):
         ["NPL ratio", "n/d", "n/d", fp(n["base"]["npl"] / n["base"]["loans"], 1),
          "Not published in the ET tables"],
     ]
-    shape, th = table(s, 0.95, 1.88, 11.43, ["Metric", "Banks", "NBFIs", "BLIL FY2027", "Gap"], comp_rows,
+    _, th = table(s, 0.95, 1.88, 11.43, ["Metric", "Banks", "NBFIs", "BLIL FY2027", "Gap"], comp_rows,
                       col_fracs=[2.1, 1.15, 1.15, 1.45, 5.55], max_h=3.15, base_fs=8.6, min_fs=7.0,
                       bold_rows=(2,))
     comp_bullets = [

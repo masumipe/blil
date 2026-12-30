@@ -934,10 +934,6 @@ def _deposits_summary(con) -> dict[str, Any]:
         renewal_rate = float(_kv(con, "funding_params").get("renewal_rate", 0.80))
     except (KeyError, TypeError, ValueError):
         renewal_rate = 0.80
-    try:
-        encashment_rate = float(_kv(con, "funding_params").get("encashment_rate", 0.10))
-    except (KeyError, TypeError, ValueError):
-        encashment_rate = 0.10
 
     # --- per-year projection ---
     years = [2027, 2028, 2029, 2030, 2031]
@@ -973,7 +969,6 @@ def _deposits_summary(con) -> dict[str, Any]:
 
         # Maturing portion: renewal_rate stays, encashment_rate leaves
         renewed = opening_balance * renewal_rate
-        encashed_from_maturing = opening_balance * encashment_rate
 
         # Closing balance = renewed + new collections - direct encashments
         closing_balance = renewed + new_coll - encash

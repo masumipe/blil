@@ -352,7 +352,6 @@ def _build_impl(drivers=None, overrides=None, price_funding=True):
     loss_cf = base["tax_loss_carryforward"]
     int_recv = 0.0
     int_pay = 0.0
-    cum_capital = 0.0
 
     for i in range(n):
         R["liq_open"].append(liq_prev)
@@ -448,7 +447,6 @@ def _build_impl(drivers=None, overrides=None, price_funding=True):
         cash_prev, liq_prev, tbook_prev = cash_c, liq_c, tbook_c
         newfund_prev = nf_new
         loss_cf = tax_loss_cf_new
-        cum_capital += capital_injection[i]
 
     d.update(R)
 

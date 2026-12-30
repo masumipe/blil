@@ -379,7 +379,7 @@ def build(drivers=None, overrides=None, out_path=None):
     _add_header_footer(doc, m["drivers"]["meta"]["document_title"])
 
     # ------------------------------------------------------------- cover
-    tp = doc.add_paragraph(m["drivers"]["meta"]["document_title"], style="Title")
+    doc.add_paragraph(m["drivers"]["meta"]["document_title"], style="Title")
     para(doc, "FY2027 \u2013 FY2031  \u00b7  Standalone (non-consolidated)  \u00b7  Recovery, Waivers and Lending Growth",
          size=12, color=NAVY, bold=True, after=8)
     kv_block(doc, facts.meta_rows(m))

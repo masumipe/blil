@@ -271,7 +271,6 @@ def base_reading_note(m):
 # ---------------------------------------------------------- root causes / market
 def root_cause_table(m):
     n = m
-    r = {x["key"]: x for x in n["_leverage"]}
     return _table(["Cause", "Evidence", "What the plan does"], [
         ["Credit concentrated in a few accounts that stopped paying",
          f"{fp(n['base']['npl'] / n['base']['loans'], 1)} NPL at 30-Sep-26; nine named borrowers carry "
@@ -787,7 +786,6 @@ def cashflow_net_table(m):
 
 def cashflow_condensed_table(m):
     n = m
-    op_cash = [n["total_op_inc"][i] + n["provision"][i] for i in range(n["n"])]
     # Net operating cash flow direct: interest + other income received - interest paid - opex
     op_direct = [n["int_receipts"][i] + n["other_inc"][i] + n["inv_income"][i]
                  - n["int_paid"][i] - n["opex"][i] for i in range(n["n"])]
@@ -1057,7 +1055,6 @@ def risk_table(m):
 # --------------------------------------------------------------- assumptions
 def assumptions_table(m):
     n = m
-    d = n["drivers"]
     rows = [
         ["Deposit collection", f"{_seq(n['dep_collect'], 0)} (cum Tk {fm0(n['cum_collect'])}m)",
          "50-member team (41 new hires); salary +12% p.a."],
