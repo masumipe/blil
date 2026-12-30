@@ -53,7 +53,8 @@ def render(m, a):
     A("")
     A("| Path | Role |")
     A("|---|---|")
-    A("| `blil_drivers.json` | Single source of truth: editable drivers, assumptions, registers and meta |")
+    A("| `blil_drivers.json` | Editable driver defaults/spec (assumptions, registers, meta); migration seed if `blil.db` data is missing |")
+    A("| `blil_db.py` | SQLite layer: imports `Input_Files/` and reads database drivers back for generation |")
     A("| `blil_pipeline/drivers.py` | Driver defaults, load/save, override parsing and deep merge |")
     A("| `blil_pipeline/model.py` | Articulated five-year model: baseline and priced-gap variant |")
     A("| `blil_pipeline/analytics.py` | Integrity checks, conflict/loophole registers, leverage, scenarios |")
@@ -70,15 +71,15 @@ def render(m, a):
     A("| `system_map.py` | Application workflow structure + function registry + agent protocol (read first before any change) |")
     A("| `blil_pipeline/budget_monitor.py` | Budget implementation monitor: variance (allocated vs actual) + improvement suggestions |")
     A("| `blil_pipeline/recovery_monitor.py` | Recovery action plan monitor: plan/action tracking, progress rollup, overdue/blocked + suggestions |")
-    A("| `blil_pipeline/task_scheduler.py` | Task scheduler: task CRUD with due dates/priorities, reminder alerts, asyncio scheduler |")
+    A("| `blil_pipeline/task_scheduler.py` | Task scheduler: task creation/tracking with due dates/priorities, reminder alerts, asyncio scheduler |")
     A("")
     A("## Workflow")
     A("")
     A("```powershell")
-    A("# Rebuild every output from blil_drivers.json, then verify")
+    A("# Import Input_Files into blil.db and rebuild every output from the database, then verify")
     A("py -X utf8 pipeline.py regenerate")
     A("")
-    A("# Change a driver and persist it to blil_drivers.json")
+    A("# Change a driver for this run with an override")
     A("py -X utf8 pipeline.py regenerate --set treasury_and_tax.cash_floor=350")
     A("")
     A("# Example: change the five-year disbursement schedule")
@@ -105,13 +106,19 @@ def render(m, a):
     A("")
     A("`regenerate` copies the current outputs and `blil_drivers.json` into "
       "`backups/<timestamp>/` before overwriting. The backup folder, caches and lock files "
-      "are ignored by git.")
+      "are ignored by git. For a new database, run `py blil_db.py init`; if required "
+      "database data is missing, seed it from `blil_drivers.json` with `py blil_db.py load`, "
+      "then regenerate.")
     A("")
     A("## Developer instructions")
     A("")
-    A("- **Single source of truth.** Change inputs in `blil_drivers.json` (or with "
-      "`regenerate --set path=value`); never edit generated outputs or hand-type forecast "
-      "figures into a renderer.")
+    A("- **Database-backed generation.** The import step loads data from `Input_Files/` into "
+      "the `blil.db` SQLite database, and every report and document is generated from that "
+      "database (`blil_db.load_drivers_from_db`). If required database data is missing, "
+      "migrate it from `blil_drivers.json` first (`py blil_db.py load`); generation always "
+      "reads the database, never the JSON file directly. Use `regenerate --set path=value` "
+      "for a one-run override; never edit generated outputs or hand-type forecast figures "
+      "into a renderer.")
     A("- **No hard-coded forecast numbers.** Renderers import every table, narrative and "
       "headline figure from `facts.context()`. Static prose is allowed only for labels, "
       "definitions and instructions.")
@@ -136,8 +143,8 @@ def render(m, a):
       "placeholders; the economy analysis note; this README's debug log; and that the DOCX "
       "excludes the developer debug log and all developer/application instructions.")
     A("- **Keep the debugging log live.** Record newly found defects and fixes in "
-      "`blil_drivers.json` \u2192 `prior_draft_register.debug_log`, then regenerate. Do not "
-      "hand-edit the log table in this README.")
+      "`blil_drivers.json` \u2192 `prior_draft_register.debug_log`, load into `blil.db`, then "
+      "regenerate. Do not hand-edit the log table in this README.")
     A("- **Change control.** `blil_drivers.json` is versioned with the Board pack; the BRRC "
       "minutes record each driver change, and only the regenerated pack is tabled.")
     A("- **Do not commit generated transient files.** `__pycache__/`, `backups/`, `*.bak-*`, "
@@ -210,13 +217,13 @@ def render(m, a):
     A("4. Run `py -X utf8 pipeline.py verify` (or `regenerate`) to establish a green baseline.")
     A("5. Keep functions pure (no NiceGUI, no network) where possible — easy to unit test.")
     A("6. Add per-step try/except with traceback logging.")
-    A("7. Update `blil_drivers.json` if you change any driver; never hand-edit generated outputs.")
+    A("7. Update `blil_drivers.json` (and load it into `blil.db`) if you change any driver; never hand-edit generated outputs.")
     A("8. After the change, run `py -X utf8 pipeline.py verify` — must pass.")
     A("9. Run `py -X utf8 system_map.py` — `verify()` must return True.")
     A("10. UPDATE `system_map.py`: add new files to `FILES`/`ARCHITECTURE`, new functions "
       "to `SYMBOLS`, new workflow entries to `WORKFLOW`/`QUICK_NAV`, new dirs to "
       "`_EXPECTED_DIRS`.")
-    A("11. UPDATE `README.MD`: document any feature change in the tutorial + feature sections (then regenerate via `readmedoc.py`).")
+    A("11. UPDATE `Generated_Outputs/README.MD`: document any feature change in the tutorial + feature sections (then regenerate via `readmedoc.py`).")
     A("12. Commit and push.")
     A("")
     A("### Source data files")
@@ -266,7 +273,7 @@ def render(m, a):
     A("")
     A("---")
     A("")
-    A("*Generated from `blil_drivers.json` by `blil_pipeline/readmedoc.py`; do not hand-edit.*")
+    A("*Generated from the `blil.db` SQLite model context by `blil_pipeline/readmedoc.py`; do not hand-edit.*")
     A("")
     return "\n".join(L)
 

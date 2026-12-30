@@ -5,8 +5,9 @@ Usage:
   py pipeline.py <command> [options]
 
 Commands:
-  regenerate  rebuild DOCX, PPTX, the workbook, the analysis note and
-              README.MD from blil_drivers.json, then run the verifier
+  regenerate  import Input_Files into SQLite (blil.db), rebuild DOCX,
+              PPTX, the workbook, the analysis note and README.MD from
+              the SQLite drivers, then run the verifier
               (--set path=value repeatable, --skip-verify)
   verify      cross-file verification; exits 1 on any failure
   dump        full text/table dump of the deck        (--out, --slides A-B)

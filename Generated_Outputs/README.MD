@@ -16,7 +16,8 @@ This repository generates the BLIL Board pack (action plan, deck, the workbook a
 
 | Path | Role |
 |---|---|
-| `blil_drivers.json` | Single source of truth: editable drivers, assumptions, registers and meta |
+| `blil_drivers.json` | Editable driver defaults/spec (assumptions, registers, meta); migration seed if `blil.db` data is missing |
+| `blil_db.py` | SQLite layer: imports `Input_Files/` and reads database drivers back for generation |
 | `blil_pipeline/drivers.py` | Driver defaults, load/save, override parsing and deep merge |
 | `blil_pipeline/model.py` | Articulated five-year model: baseline and priced-gap variant |
 | `blil_pipeline/analytics.py` | Integrity checks, conflict/loophole registers, leverage, scenarios |
@@ -33,15 +34,15 @@ This repository generates the BLIL Board pack (action plan, deck, the workbook a
 | `system_map.py` | Application workflow structure + function registry + agent protocol (read first before any change) |
 | `blil_pipeline/budget_monitor.py` | Budget implementation monitor: variance (allocated vs actual) + improvement suggestions |
 | `blil_pipeline/recovery_monitor.py` | Recovery action plan monitor: plan/action tracking, progress rollup, overdue/blocked + suggestions |
-| `blil_pipeline/task_scheduler.py` | Task scheduler: task CRUD with due dates/priorities, reminder alerts, asyncio scheduler |
+| `blil_pipeline/task_scheduler.py` | Task scheduler: task creation/tracking with due dates/priorities, reminder alerts, asyncio scheduler |
 
 ## Workflow
 
 ```powershell
-# Rebuild every output from blil_drivers.json, then verify
+# Import Input_Files into blil.db and rebuild every output from the database, then verify
 py -X utf8 pipeline.py regenerate
 
-# Change a driver and persist it to blil_drivers.json
+# Change a driver for this run with an override
 py -X utf8 pipeline.py regenerate --set treasury_and_tax.cash_floor=350
 
 # Example: change the five-year disbursement schedule
@@ -66,18 +67,18 @@ py -X utf8 pipeline.py tasks add "Review Q3 budget" "Check variance report" "202
 py -X utf8 pipeline.py tasks list
 ```
 
-`regenerate` copies the current outputs and `blil_drivers.json` into `backups/<timestamp>/` before overwriting. The backup folder, caches and lock files are ignored by git.
+`regenerate` copies the current outputs and `blil_drivers.json` into `backups/<timestamp>/` before overwriting. The backup folder, caches and lock files are ignored by git. For a new database, run `py blil_db.py init`; if required database data is missing, seed it from `blil_drivers.json` with `py blil_db.py load`, then regenerate.
 
 ## Developer instructions
 
-- **Single source of truth.** Change inputs in `blil_drivers.json` (or with `regenerate --set path=value`); never edit generated outputs or hand-type forecast figures into a renderer.
+- **Database-backed generation.** The import step loads data from `Input_Files/` into the `blil.db` SQLite database, and every report and document is generated from that database (`blil_db.load_drivers_from_db`). If required database data is missing, migrate it from `blil_drivers.json` first (`py blil_db.py load`); generation always reads the database, never the JSON file directly. Use `regenerate --set path=value` for a one-run override; never edit generated outputs or hand-type forecast figures into a renderer.
 - **No hard-coded forecast numbers.** Renderers import every table, narrative and headline figure from `facts.context()`. Static prose is allowed only for labels, definitions and instructions.
 - **Add new content in the facts layer.** Put shared tables, narratives and computed sentences in `blil_pipeline/facts.py`; keep builders (`docxbuild`, `pptxbuild`, `xlsxbuild`, `analysisdoc`, `readmedoc`) as layout-only consumers.
 - **Model and analytics changes.** Put calculations in `model.py`, and integrity checks, conflict/loophole logic, leverage shocks and scenarios in `analytics.py`. Every integrity check must pass before the pack is released.
 - **Scope and units.** Standalone parent/standalone scope, FY2027–FY2031, BDT million unless a table explicitly states otherwise (PFIMS/case tables keep their historical units and are never rescaled or mixed with forecast tables). Subsidiary BLI Capital is excluded from standalone write-offs and shown as memo only.
 - **Never leave stale figures.** The verifier blocks unqualified retired figures and placeholder text. Retired values may appear only in qualified register context (prior/legacy/superseded/draft) when documenting a correction.
 - **Verification gate.** Before releasing or committing, run `py -X utf8 pipeline.py verify` (or `regenerate`, which runs it automatically). It checks: all integrity checks; DOCX and PPTX section structure and speaker notes; deck defects; workbook sheets; Summary key metrics against the live model; driver fingerprint; the 12 headline tokens across DOCX, PPTX and the workbook; stale-token guard; placeholders; the economy analysis note; this README's debug log; and that the DOCX excludes the developer debug log and all developer/application instructions.
-- **Keep the debugging log live.** Record newly found defects and fixes in `blil_drivers.json` → `prior_draft_register.debug_log`, then regenerate. Do not hand-edit the log table in this README.
+- **Keep the debugging log live.** Record newly found defects and fixes in `blil_drivers.json` → `prior_draft_register.debug_log`, load into `blil.db`, then regenerate. Do not hand-edit the log table in this README.
 - **Change control.** `blil_drivers.json` is versioned with the Board pack; the BRRC minutes record each driver change, and only the regenerated pack is tabled.
 - **Do not commit generated transient files.** `__pycache__/`, `backups/`, `*.bak-*`, `_render/` and lock files are ignored; temporary dump files are diagnostics only.
 
@@ -131,11 +132,11 @@ Mandatory steps for any change:
 4. Run `py -X utf8 pipeline.py verify` (or `regenerate`) to establish a green baseline.
 5. Keep functions pure (no NiceGUI, no network) where possible — easy to unit test.
 6. Add per-step try/except with traceback logging.
-7. Update `blil_drivers.json` if you change any driver; never hand-edit generated outputs.
+7. Update `blil_drivers.json` (and load it into `blil.db`) if you change any driver; never hand-edit generated outputs.
 8. After the change, run `py -X utf8 pipeline.py verify` — must pass.
 9. Run `py -X utf8 system_map.py` — `verify()` must return True.
 10. UPDATE `system_map.py`: add new files to `FILES`/`ARCHITECTURE`, new functions to `SYMBOLS`, new workflow entries to `WORKFLOW`/`QUICK_NAV`, new dirs to `_EXPECTED_DIRS`.
-11. UPDATE `README.MD`: document any feature change in the tutorial + feature sections (then regenerate via `readmedoc.py`).
+11. UPDATE `Generated_Outputs/README.MD`: document any feature change in the tutorial + feature sections (then regenerate via `readmedoc.py`).
 12. Commit and push.
 
 ### Source data files
@@ -227,4 +228,4 @@ The verifier requires these computed tokens to appear in the DOCX, PPTX and both
 
 ---
 
-*Generated from `blil_drivers.json` by `blil_pipeline/readmedoc.py`; do not hand-edit.*
+*Generated from the `blil.db` SQLite model context by `blil_pipeline/readmedoc.py`; do not hand-edit.*
