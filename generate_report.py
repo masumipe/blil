@@ -1,14 +1,12 @@
 """
 Generate Bangladesh Economy / Bank / NBFC Analysis Report (DOCX)
 Data sources: legal-intel-mcp (nbfi_sector_summary, nbfi_performance, nbfi_sentiment),
-              blil-data (blil_budget_overview), local blil_drivers.json
+              blil-data (blil_budget_overview); snapshot values are embedded below.
 """
-import json
 import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import matplotlib.ticker as mtick
 import numpy as np
 from docx import Document
 from docx.shared import Inches, Pt, RGBColor
@@ -20,33 +18,18 @@ from docx.oxml import OxmlElement
 # ── Color palette (docx) ──────────────────────────────────────────────────
 NAVY   = RGBColor(0x1F, 0x3A, 0x5F)
 TEAL   = RGBColor(0x0E, 0x7C, 0x7B)
-GOLD   = RGBColor(0xC9, 0xA2, 0x27)
 GREY   = RGBColor(0x55, 0x55, 0x55)
-LIGHT  = RGBColor(0xF2, 0xF4, 0xF7)
 RED    = RGBColor(0xB9, 0x1C, 0x1C)
-GREEN  = RGBColor(0x16, 0xA3, 0x4A)
 
 # ── Color palette (matplotlib hex strings for charts) ─────────────────────
 C_NAVY   = "#1F3A5F"
 C_TEAL   = "#0E7C7B"
 C_GOLD   = "#C9A227"
-C_GREY   = "#555555"
-C_LIGHT  = "#F2F4F7"
 C_RED    = "#B91C1C"
 C_GREEN  = "#16A34A"
 
 OUTDIR = r"D:\blil\Generated_Outputs"
 os.makedirs(OUTDIR, exist_ok=True)
-
-# ── Load BLIL drivers ─────────────────────────────────────────────────────
-with open(r"D:\blil\blil_drivers.json", "r", encoding="utf-8") as f:
-    BLIL = json.load(f)
-
-BASE = BLIL["base"]
-MARKET = BLIL["market"]
-PRICING = BLIL["pricing"]
-FUNDING = BLIL["funding"]
-YEARS = BLIL["years"]
 
 # ── Data from MCP servers ─────────────────────────────────────────────────
 SECTOR_SUMMARY = {
@@ -163,18 +146,6 @@ SENTIMENT = {
     "sector_label": "Neutral",
     "bay_leasing_score": 0.0,
     "bay_leasing_articles": 19,
-}
-
-BLIL_BUDGET = {
-    "cumulative_npat": -1551701677.364359,
-    "cum_gap": 1474118389.470192,
-    "equity_fy31": -1551706641.487636,
-    "npl_ratio_fy31": 18.59669516176238,
-    "coverage_fy31": 0.9419239311593386,
-    "cum_recovery": 2050,
-    "cum_disb": 8250,
-    "cum_collect": 4950,
-    "priced_cum_npat": -2175064877.607852,
 }
 
 # ── Chart styling ─────────────────────────────────────────────────────────

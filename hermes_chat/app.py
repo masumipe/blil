@@ -77,10 +77,6 @@ def _current_user(request: Request) -> str | None:
     return rec["user"]
 
 
-def _require_user(request: Request) -> str | None:
-    return _current_user(request)
-
-
 # --------------------------------------------------------------------------- #
 # Pages
 # --------------------------------------------------------------------------- #

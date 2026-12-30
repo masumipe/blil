@@ -26,12 +26,10 @@ Output: sheets added to Account_Wise_Recovery_Updated.xlsx
   Recovery_Schedule_2027_2031 - period-level interest/recovery/balance
 """
 
-import sys
 import xlrd
 from openpyxl import load_workbook
 from openpyxl.utils import get_column_letter
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
-from datetime import date
 
 PORTFOLIO = "D:/blil/Input_Files/Portfolio 30.10.2026.xls"
 CLRPT = "D:/blil/Input_Files/cl_rpt_30.09.26.xlsx"
@@ -202,7 +200,7 @@ def schedule(account, clrpt_index):
     total_interest = 0.0
     total_recovery = 0.0
     recovered = False
-    for i, p in enumerate(periods):
+    for p in periods:
         if recovered or bal <= TINY:
             rows.append(
                 {

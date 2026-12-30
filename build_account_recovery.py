@@ -53,7 +53,7 @@ from openpyxl.utils import get_column_letter
 
 import blil_db
 
-from blil_pipeline.npl_cashflow import NAMED_PLAN, compute_npl_from_cashflow, write_computed_into_drivers
+from blil_pipeline.npl_cashflow import NAMED_PLAN, write_computed_into_drivers
 
 ROOT = "D:/blil"
 LOAN_AC = f"{ROOT}/loan_Ac.xls"  # kept as fallback only; primary source is blil.db
@@ -502,10 +502,6 @@ def style_header(ws, row, ncols, fill="1F3864", font_color="FFFFFF"):
         cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
 
 
-def _fmt_taka(v):
-    return None if v is None else float(v)
-
-
 def write_joined_sheet(ws, joined):
     headers = [
         "Group", "Borrower (Top 10)", "Old Account", "Account (Full UL ID)",
@@ -807,10 +803,10 @@ def main():
           {y: comp["waiver"][i] for i, y in enumerate(YEARS)},
           "total", comp["total_waiver"])
 
-    loan_ac, loan_hdr = load_loan_ac()
+    loan_ac, _ = load_loan_ac()
     top10 = load_top10()
     cl = load_cl_mortgage()
-    susp_by_acct, susp_by_old, port_hdr = load_portfolio_suspense()
+    susp_by_acct, susp_by_old, _ = load_portfolio_suspense()
     print(f"Top10 account rows: {len(top10)}")
     print(f"CL-Mortgage rows: {len(cl)}")
     print(f"Portfolio suspense-by-Account: {len(susp_by_acct)}, by-Old-Account: {len(susp_by_old)}")
