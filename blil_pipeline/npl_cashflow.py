@@ -49,12 +49,12 @@ RESIDUAL = 216.0  # unallocated pipeline residual (drivers.json convention)
 # Mirrors build_account_recovery.py's named-borrower plan; kept here so the
 # plan and its derivation live in one place.
 NAMED_PLAN = {
-    "Fahami Group":        {2027: 0.0,   2028: 50.0,  2029: 50.0,  2030: 50.0,  2031: 0.0},
+    "Fahami Group":        {2027: 180.0, 2028: 0.0,   2029: 0.0,   2030: 0.0,   2031: 0.0},
     "Aman Group":          {2027: 0.0,   2028: 90.0,  2029: 130.0, 2030: 130.0, 2031: 130.0},
     "Fazlul Huq":          {2027: 155.0, 2028: 0.0,   2029: 0.0,   2030: 0.0,   2031: 0.0},
     "Shahin Sultana China":{2027: 15.0,  2028: 185.0, 2029: 0.0,   2030: 0.0,   2031: 0.0},
     "R.R. Developers Co Ltd":{2027: 74.0, 2028: 0.0,   2029: 0.0,   2030: 0.0,   2031: 0.0},
-    "Padma Group":         {2027: 370.0, 2028: 0.0,   2029: 0.0,   2030: 0.0,   2031: 0.0},
+    "Padma Group":         {2027: 323.8, 2028: 0.0,   2029: 0.0,   2030: 0.0,   2031: 0.0},
     "Mahbub Spinning Ltd.":{2027: 0.0,   2028: 0.0,   2029: 0.0,   2030: 0.0,   2031: 0.0},
     "Helvetia Fast Food":  {2027: 0.0,   2028: 0.0,   2029: 0.0,   2030: 0.0,   2031: 0.0},
     "Aftab Automobiles":   {2027: 0.0,   2028: 0.0,   2029: 0.0,   2030: 0.0,   2031: 0.0},
@@ -73,8 +73,11 @@ def load_top10_accounts() -> dict:
 
     Layout: each borrower block starts with a detail row whose column A is the
     group name; the block's "Sub Total" row has column A = "Sub Total",
-    column F (index 5) = outstanding and column H (index 7) = recovery. Detail
-    rows are offset by merged cells, so sub-totals are the reliable layout.
+    column H (index 7) = Outstanding and column I (index 8) = Recovery per
+    the sheet header (row 4). Detail rows are offset by merged cells, so
+    sub-totals are the reliable layout. Padma's sub-total row records
+    Outstanding at column F (index 5) instead (column H = 0 there), so the
+    reader falls back to index 5 when index 7 is 0/None.
     """
     wb = openpyxl.load_workbook(str(TOP10), data_only=True, read_only=True)
     ws = wb["Sheet3"]
@@ -92,12 +95,23 @@ def load_top10_accounts() -> dict:
         elif str(vals[1]).strip() == "Sub Total":
             if current_group is None:
                 continue
-            outstanding = vals[5]
-            recovery = vals[7]
+            # Sheet header (row 4): column H (idx 7) = Outstanding, column I (idx 8) = Recovery.
+            # The old code read idx5 as outstanding and idx7 as recovery — swapping/misreading both
+            # columns, which understated waiver (e.g. Fahami outstanding 55.91 < recovery 55.928
+            # -> waiver = 0 instead of 559.3 BDT m). Padma's sub-total row records outstanding
+            # at idx5 (idx7 = 0), so fall back to idx5 when idx7 is 0/None.
+            outstanding = vals[7]
+            recovery = vals[8]
             try:
                 outstanding = float(outstanding)
             except (TypeError, ValueError):
                 outstanding = None
+            if outstanding in (None, 0):
+                outstanding = vals[5]
+                try:
+                    outstanding = float(outstanding)
+                except (TypeError, ValueError):
+                    outstanding = None
             try:
                 recovery = float(recovery)
             except (TypeError, ValueError):

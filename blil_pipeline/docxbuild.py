@@ -371,6 +371,40 @@ def kv_block(doc, rows, col_widths=(1.7, 5.3)):
     return tbl
 
 
+def _add_toc(doc):
+    """Insert a live Word TOC field (levels 1-3) after the cover block.
+
+    The field is a real ``{ TOC \\o "1-3" \\h \\z \\u }`` Word field. It shows
+    placeholder text until the user opens the document in Word and updates
+    fields (right-click \\> Update Field, or Ctrl+A then F9), at which point it
+    populates from the document's Heading 1-3 entries. This keeps the TOC in
+    sync with the regenerated document instead of being a static snapshot.
+    """
+    h = doc.add_paragraph()
+    h.style = doc.styles["Heading 1"]
+    h.add_run("Table of Contents")
+
+    p = doc.add_paragraph()
+    run = p.add_run()
+    fld_begin = OxmlElement("w:fldChar")
+    fld_begin.set(qn("w:fldCharType"), "begin")
+    instr = OxmlElement("w:instrText")
+    instr.set(qn("xml:space"), "preserve")
+    instr.text = r' TOC \o "1-3" \h \z \u '
+    fld_sep = OxmlElement("w:fldChar")
+    fld_sep.set(qn("w:fldCharType"), "separate")
+    placeholder = OxmlElement("w:t")
+    placeholder.text = 'Right-click and choose "Update Field" to populate this table from headings.'
+    fld_end = OxmlElement("w:fldChar")
+    fld_end.set(qn("w:fldCharType"), "end")
+
+    run._r.append(fld_begin)
+    run._r.append(instr)
+    run._r.append(fld_sep)
+    run._r.append(placeholder)
+    run._r.append(fld_end)
+
+
 def build(drivers=None, overrides=None, out_path=None):
     m, a = facts.context(drivers, overrides)
     out_path = Path(out_path) if out_path else config.PLAN
@@ -389,6 +423,9 @@ def build(drivers=None, overrides=None, out_path=None):
               "flow of assumptions through the financial statements. Prepared for the Board Recovery & "
               "Resolution Committee (BRRC).",
          italic=True, size=9.5, color=MUTED)
+
+    # ------------------------------------------------- table of contents (live field)
+    _add_toc(doc)
 
     # ------------------------------------------------- 1 Executive summary
     h1(doc, "1. Executive Summary \u2014 the recovery carries the P&L", page_break=True)

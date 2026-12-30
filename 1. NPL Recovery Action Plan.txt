@@ -44,7 +44,10 @@ new loan disbursement
 salary
 utility and other
 
+update "D:\blil\Generated_Outputs\BLIL_Five_Year_Recovery_Action_Plan.docx" section 5.3 Five-year KPI targets with the current data
 
-refactor the application removing and deduplicating dead code, stale code, unutilized old code/files, redundant code and simplify the application by merge/calling reference similar code block/functions
 
-Generate pdf report with professional template for updated case status and add the workflow to skills for repetitive generation
+Fahami Group	8.09%
+Fazlul Huq	4.24%
+R.R. Developers Co Ltd	2.98%
+Padma Group		4.72%

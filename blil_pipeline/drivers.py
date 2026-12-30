@@ -129,9 +129,9 @@ DEFAULT_DRIVERS = {
     },
     # --------------------------------------------------------- borrower pipeline
     "borrowers": [
-        {"name": "Fahami Group", "outstanding": 559.3, "npl_share": 0.0809, "pipeline": 150.0,
+        {"name": "Fahami Group", "outstanding": 559.3, "npl_share": 0.0809, "pipeline": 180.0,
          "status": "Multiple Artha Rin (1596-1601/23) & NI Act (671-691/24); charge hearings Dec-26; warrants Sep-26",
-         "action": "Negotiation; client depositing Tk 6m/month; balance waiver under discussion"},
+         "action": "Negotiation; client deposited Tk 600,000 on November-December 2026; balance waiver under discussion; committed to pay Tk 180 million within 2027"},
         {"name": "Aman Group", "outstanding": 481.9, "npl_share": 0.0697, "pipeline": 480.0,
          "status": "NI Act 1723/23 witness 25.11.26; Artha Rin 630/2026 written statement 24.11.26; willful defaulter",
          "action": "Tk 480m payable in 8 years by EMI after waiver of interest and charges"},
@@ -153,9 +153,9 @@ DEFAULT_DRIVERS = {
         {"name": "Aftab Automobiles", "outstanding": 155.6, "npl_share": 0.0225, "pipeline": 0.0,
          "status": "NI Act 1610/24 transferred (W.P & A); warrant 09.09.26; Artha Rin 06/26 ex-parte hearing 12.10.26",
          "action": "Litigation track; warrant execution monitoring"},
-        {"name": "Padma Group", "outstanding": 326.2, "npl_share": 0.0472, "pipeline": 370.0,
+        {"name": "Padma Group", "outstanding": 326.2, "npl_share": 0.0472, "pipeline": 323.8,
          "status": "NI Act 410 warrant 09.09.26; Artha Rin 1585/25 written statement 17.09.26",
-         "action": "Tk 370m by June 2027 via sale of mortgaged asset; waiver of balance under discussion"},
+         "action": "Tk 323.8m (Tk 323,800,000) by June 2027 via sale of mortgaged asset; waiver of balance under discussion"},
     ],
     "other_pipeline": [
         {"name": "C & B Corporation", "amount": 50.0},
@@ -268,7 +268,7 @@ DEFAULT_DRIVERS = {
             ["R.R. Developers amount", "Case status printed 740m payable; borrower table and source say 74m; header also mislabelled BDT cr.", "Standardised to Tk 74m and BDT million on both tables."],
             ["Market comparison table (S5)", "BLIL column repeated market values (yield 13.5%, spread 2.00pts) and banks/NBFIs columns were misaligned.", "Table is computed live from model pricing and market benchmarks."],
             ["Base cash vs balance sheet", "Model started cash at Tk 145.8m while base balance sheet showed bank balances Tk 108.4m and total assets did not tie.", "Cash split disclosed (bank 108.4 + cash in hand 37.4); other assets reduced by 37.4; balance sheet ties."],
-            ["Top-nine pipeline total", "Text claimed nine borrowers carried Tk 1,680m, but the nine action plans sum to Tk 1,274m.", "Top-nine pipeline is Tk 1,429m (Aman 480, Padma 370, Shahin 200, Fazlul 155, Fahami 150, R.R. 74); other named accounts Tk 405m; residual Tk 216m; total 2,050m."],
+            ["Top-nine pipeline total", "Text claimed nine borrowers carried Tk 1,680m, but the nine action plans sum to Tk 1,274m.", "Top-nine pipeline is Tk 1,413m (Aman 480, Padma 323.8, Shahin 200, Fazlul 155, Fahami 180, R.R. 74); other named accounts Tk 405m; residual Tk 232m; total 2,050m."],
             ["Consolidated workbook", "18-sheet consolidated file still held the superseded Tk crore paused-lending plan (different from deck).", "Workbook regenerated from the same single-source model as the deck and this plan."],
             ["Slide notes", "Speaker notes quoted 9,750m disbursement, 14.00->13.25% yield, 1.50-pt spread, 2,336m funding, 10.5% NPL and 0.88x cover.", "Notes regenerated with the same model outputs as the slides."],
             ["Cash-flow line order", "Outflow table showed disbursement 1,500 -> 2,000 -> 1,700 while assumption is 1,500 -> 1,700 -> 2,000.", "Outflow table generated in sequential order; totals recomputed."],
