@@ -51,3 +51,25 @@ Fahami Group	8.09%
 Fazlul Huq	4.24%
 R.R. Developers Co Ltd	2.98%
 Padma Group		4.72%
+
+ensure that the web ui on port 7676/ can run hermes from remote device on tailscale network.
+Generate pdf report with professional template for updated case status and add the workflow to skills for repetitive generation
+Generate pdf report with professional template for Recovery Officer Wise Account Group by Recovery Officer and add the workflow to skills for repetitive generation
+for cash flow analysis followings are to be considered:
+cash inflow sources:
+recovery
+new loan
+new tdr
+fee collection
+
+cash outflow sources:
+bank loan repayment
+tdr encashment
+tdr interest payment
+new loan disbursement
+salary (FROM BLIL with Subsidiary Accounts 30-09-2026.xls IN /home/rashed/from_win/blil/Input_Files/ FOLDER)
+utility and other (FROM BLIL with Subsidiary Accounts 30-09-2026.xls IN /home/rashed/from_win/blil/Input_Files/ FOLDER)
+
+NET CASH FLOW (CASH INFLOW-CASH OUTFLOW) CANT BE NEGATIVE IN ANY MONTH. TO ENSURE POSITIVE THE ADDITIONAL AMOUNT TO BE ADJUSTED BY INCREASING NEW TDR. IN THAT CASE THE TDR INTEREST TO BE INCREASE BY 1%
+UPDATE THE WORKFLOW WITH THESE THEN PUSH TO REMOTE
+>>>>>>> origin/main

@@ -84,7 +84,7 @@ QUICK_NAV = {
 # FILES — every project file → one-line role
 # ═════════════════════════════════════════════════════════════════════════════
 FILES = {
-    "pipeline.py": "Single CLI entry point: regenerate / verify / dump / sections / defects.",
+    "pipeline.py": "Single CLI entry point: regenerate / verify / dump / sections / defects / case-status.",
     "system_map.py": "This file — workflow structure + function registry + agent protocol.",
     "blil_drivers.json": "Editable driver defaults/spec (assumptions, registers, meta); migration seed if blil.db data is missing.",
     "blil_db.py": "SQLite layer: schema, Input_Files import and database driver read-back (blil.db) for all generated reports.",
@@ -121,7 +121,7 @@ FILES = {
 # ARCHITECTURE — layer → owning files
 # ═════════════════════════════════════════════════════════════════════════════
 ARCHITECTURE = {
-    "CLI shell": "pipeline.py — regenerate / verify / dump / sections / defects (+ monitoring commands).",
+    "CLI shell": "pipeline.py — regenerate / verify / dump / sections / defects / case-status (+ monitoring commands).",
     "Config / paths": "blil_pipeline/config.py.",
     "Drivers (database source)": "blil_db.py (SQLite blil.db: Input_Files import + driver read-back) + blil_drivers.json (editable defaults/spec) + blil_pipeline/drivers.py (overrides, deep-merge).",
     "Model": "blil_pipeline/model.py — five-year baseline + priced-gap variant.",
@@ -149,6 +149,7 @@ SYMBOLS = {
     # model
     "build / _build_impl": "blil_pipeline/model.py.",
     "init_db / load_from_drivers / import_input_files / load_drivers_from_db": "blil_db.py.",
+    "import_case_status_xlsb / case_status_rows": "blil_db.py (case_status table; import only accounts present in the source file, other rows untouched).",
     "compute_npl_from_cashflow / write_computed_into_drivers": "blil_pipeline/npl_cashflow.py.",
     # analytics
     "integrity checks / conflict / loophole / leverage / scenarios": "blil_pipeline/analytics.py.",
