@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from . import config, facts
+from . import config, facts, _md_table
 
 
 def _cell(v):
@@ -17,16 +17,8 @@ def _cell(v):
     return s.replace("\r", " ").replace("\n", " ").replace("|", "\\|").strip()
 
 
-def _md_table(headers, rows):
-    lines = ["| " + " | ".join(_cell(h) for h in headers) + " |",
-             "|" + "|".join("---" for _ in headers) + "|"]
-    for r in rows:
-        lines.append("| " + " | ".join(_cell(v) for v in r) + " |")
-    return "\n".join(lines)
-
-
 def _md_fact_table(t):
-    return _md_table(t["headers"], t["rows"])
+    return _md_table(t["headers"], t["rows"], cell=_cell)
 
 
 def render(m, a):

@@ -28,3 +28,13 @@ def write_lines(lines, out=None):
         with open(out, "w", encoding="utf-8") as fh:
             fh.write("\n".join(lines) + "\n")
     return lines
+
+
+def _md_table(headers, rows, cell=None):
+    """Render a markdown pipe table; ``cell`` may override value formatting."""
+    fmt = cell or (lambda v: "" if v is None else str(v))
+    lines = ["| " + " | ".join(fmt(h) for h in headers) + " |",
+             "|" + "|".join("---" for _ in headers) + "|"]
+    for r in rows:
+        lines.append("| " + " | ".join(fmt(v) for v in r) + " |")
+    return "\n".join(lines)

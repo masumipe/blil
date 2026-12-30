@@ -24,7 +24,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 from . import config, facts
-from .model import fm, fm0
+from .model import fm, fm0, _cum
 
 NAVY = "1F3B5C"
 GOLD = "C07A10"
@@ -737,12 +737,6 @@ def _build_one(wb, m, a):
         c.fill = _fill(NAVY)
         c.border = BOX
     row += 1
-    def _cum(vals):
-        out, s = [], 0.0
-        for v in vals:
-            s += v
-            out.append(s)
-        return out
     path = [
         ("Approved-convention NPAT", m["npat"], "#,##0.0;(#,##0.0)"),
         ("Approved-convention cumulative NPAT", _cum(m["npat"]), "#,##0.0;(#,##0.0)"),

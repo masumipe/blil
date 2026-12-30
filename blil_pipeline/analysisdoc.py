@@ -8,16 +8,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from . import config, facts
+from . import config, facts, _md_table
 from .model import fm, fm0, fp, fx
-
-
-def _md_table(headers, rows):
-    lines = ["| " + " | ".join(str(h) for h in headers) + " |",
-             "|" + "|".join("---" for _ in headers) + "|"]
-    for r in rows:
-        lines.append("| " + " | ".join("" if v is None else str(v) for v in r) + " |")
-    return "\n".join(lines)
 
 
 def _md_fact_table(t):

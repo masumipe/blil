@@ -21,6 +21,7 @@ from docx.shared import Inches, Pt, RGBColor
 from . import facts
 from . import config
 from . import infographics
+from .model import _cum
 
 NAVY = RGBColor(0x1F, 0x3B, 0x5C)
 DARK = RGBColor(0x26, 0x26, 0x26)
@@ -590,12 +591,6 @@ def build(drivers=None, overrides=None, out_path=None):
     bullets(doc, facts.restatement_bullets(m))
     h2(doc, "15.1 Priced-variant yearly funding gap and NPAT (BDT million)")
     cf = m["_cf"]
-    def _cum(values):
-        out, s = [], 0.0
-        for v in values:
-            s += v
-            out.append(s)
-        return out
     rows = [
         ["Approved-convention cumulative NPAT"] + [facts.fm(x, 1) for x in _cum(m["npat"])],
         ["Priced-variant cumulative NPAT"] + [facts.fm(x, 1) for x in _cum(cf["priced_npat"])],
