@@ -9,8 +9,6 @@ from __future__ import annotations
 from . import model as mdl
 from .model import fm, fm0, fp, fx, _cum
 
-YEARS = [2027, 2028, 2029, 2030, 2031]
-
 
 def context(drivers=None, overrides=None):
     """Build model + analytics and attach common derived views (private keys)."""
@@ -35,10 +33,6 @@ def _seq(values, dec=1):
     return " / ".join(fm(v, dec) for v in values)
 
 
-def _seq_raw(values, dec=1):
-    return " / ".join(f"{v:,.{dec}f}" for v in values)
-
-
 def _seq_pct(values, dec=1, already_pct=False):
     if already_pct:
         return " / ".join(f"{v:,.{dec}f}%" for v in values)
@@ -50,13 +44,6 @@ def _fdelta(v, dec=1, suffix=""):
         return "–"
     sign = "+" if v > 0 else "−"
     return f"{sign}{abs(v):,.{dec}f}{suffix}"
-
-
-def _fdelta_pts(v, dec=1):
-    if v is None or abs(v) < 0.005:
-        return "–"
-    sign = "+" if v > 0 else "−"
-    return f"{sign}{abs(v):,.{dec}f} pts"
 
 
 def _table(headers, rows):

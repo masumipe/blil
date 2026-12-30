@@ -620,13 +620,6 @@ def fx(v, dec=2):
     return f"{v:,.{dec}f}x"
 
 
-def fseq(values, dec=0, pct=False):
-    sep = " / "
-    if pct:
-        return sep.join(f"{v * 100:,.{dec}f}%" for v in values)
-    return sep.join(f"{v:,.{dec}f}" for v in values)
-
-
 def pt(v, dec=2):
     """Percentage points, e.g. 2.00."""
     return f"{v * 100:,.{dec}f}"

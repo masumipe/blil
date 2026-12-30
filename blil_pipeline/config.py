@@ -11,8 +11,6 @@ DRIVERS = ROOT / "blil_drivers.json"
 BACKUP_DIR = ROOT / "backups"
 ANALYSIS = GEN_OUT / "BUDGET_VS_ECONOMY_ANALYSIS.md"
 README = GEN_OUT / "README.MD"
-# Standalone analysis report output folder (MCP-sourced economy / bank / NBFC report)
-REPORT_DIR = GEN_OUT
 
 # Retired borrower-count wording blocked by the deck defect scan.
 STALE_WORDING = (

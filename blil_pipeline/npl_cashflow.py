@@ -60,11 +60,6 @@ NAMED_PLAN = {
     "Aftab Automobiles":   {2027: 0.0,   2028: 0.0,   2029: 0.0,   2030: 0.0,   2031: 0.0},
 }
 
-# Borrowers with no scheduled recovery in the horizon - their unrecovered
-# balance is not waived here; they sit in the write-off / litigation route.
-NO_SCHEDULED_RECOVERY = {"Mahbub Spinning Ltd.", "Helvetia Fast Food", "Aftab Automobiles"}
-
-
 def _norm(name: str) -> str:
     return name.lower().replace(".", "").replace(" ", "")
 

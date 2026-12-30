@@ -11,10 +11,6 @@ import copy
 from . import model as mdl
 
 
-def _ok(cond, tol=0.051):
-    return bool(cond)
-
-
 # ---------------------------------------------------------------- integrity
 def integrity_checks(m):
     """Arithmetic / articulation checks.  Returns list of dicts."""

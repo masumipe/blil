@@ -38,7 +38,6 @@ HILITE = RGBColor(0xF1, 0xE4, 0xC8)
 DEEP = RGBColor(0x26, 0x2B, 0x2D)
 
 SW, SH = 13.333, 7.5
-PAGE_N = {"n": 0}
 
 
 # ------------------------------------------------------------------ helpers
@@ -222,11 +221,6 @@ def notes(slide, text):
 
 def source(slide, text, y=6.78):
     textbox(slide, 0.95, y, 11.43, 0.26, [P(text, size=6.9, color=MUTED, italic=True)])
-
-
-# --------------------------------------------------------------- tables data
-def _dsa_flow(slide, m, a, idx):
-    pass
 
 
 def build(drivers=None, overrides=None, out_path=None):

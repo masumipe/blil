@@ -25,7 +25,6 @@ from . import infographics
 NAVY = RGBColor(0x1F, 0x3B, 0x5C)
 DARK = RGBColor(0x26, 0x26, 0x26)
 MUTED = RGBColor(0x66, 0x66, 0x66)
-GOLD = RGBColor(0xC0, 0x7A, 0x10)
 HDR_FILL = "1F3B5C"
 ALT_FILL = "EEF3F8"
 TOTAL_FILL = "DCE7F1"
@@ -65,10 +64,6 @@ def _cant_split(row):
     el = OxmlElement("w:cantSplit")
     el.set(qn("w:val"), "true")
     trPr.append(el)
-
-
-def _set_repeat_on_row(row):
-    _repeat_header(row)
 
 
 def _style_doc(doc):
