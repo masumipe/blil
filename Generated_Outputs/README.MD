@@ -208,23 +208,23 @@ Each technical driver path and the model calculations and outputs it feeds:
 | V07 | Segment mix sums to total disbursement | PASS | max residual Tk 0.000000m; mix Corporate 15% / SME 25% / Retail 30% / Refinance 30% |
 | V08 | Corporate + individual deposits equal collection | PASS | max residual Tk 0.000000m |
 | V09 | Bank liability split equals repayment schedule | PASS | term deposits 40.4% / borrowings 59.6% (opening balances); max residual Tk 0.000000m |
-| V10 | Cash waterfall identity (incl. new funding as liability) | PASS | max residual Tk 0.0000m; cumulative funding raised Tk 1,474,118,874.8m |
-| V11 | Equity roll-forward (base + NPAT + capital) | PASS | max residual Tk 0.0000m; FY2031 equity Tk -1,551,706,222.7m |
-| V12 | Interest accrual articulated (receivable / payable) | PASS | max residual Tk 0.0000m; FY2031 receivable 162.4m / payable 77,585,331.9m |
+| V10 | Cash waterfall identity (incl. new funding as liability) | PASS | max residual Tk 0.0000m; cumulative funding raised Tk 1,595.7m |
+| V11 | Equity roll-forward (base + NPAT + capital) | PASS | max residual Tk 0.0000m; FY2031 equity Tk -3,823.7m |
+| V12 | Interest accrual articulated (receivable / payable) | PASS | max residual Tk 0.0000m; FY2031 receivable 162.4m / payable 211.9m |
 | V13 | Recovery pipeline reconciles to recovery budget | PASS | top-nine Tk 1,429m + other named Tk 405m + unallocated residual Tk 216m = Tk 2,050m |
-| V14 | Tax charge is non-negative and loss ledger closes | PASS | cumulative tax Tk 0.0m; unused loss pool FY2031 Tk 1,551,704,459m |
+| V14 | Tax charge is non-negative and loss ledger closes | PASS | cumulative tax Tk 0.0m; unused loss pool FY2031 Tk 2,060m |
 | V15 | Provision coverage positive and above 0.90x | PASS | min cover 0.942x in 2031; FY2031 cover 0.942x |
-| V16 | Funding gap carried as explicit financing liability | PASS | gross gap Tk 1,474,118,874.8m; cumulative financing liability Tk 1,474,118,874.8m (approved convention: zero interest; restatement variant prices it) |
+| V16 | Funding gap carried as explicit financing liability | PASS | gross gap Tk 1,595.7m; cumulative financing liability Tk 1,595.7m (approved convention: zero interest; restatement variant prices it) |
 
 ### Cross-file verification tokens
 
-The verifier requires these computed tokens to appear in the DOCX, PPTX and both workbooks: 2,050, 364, 1,500, (1,551,701,258.5), 1,474,118,874.8, 18.6%, 0.942x, (1,551,706,222.7), 1,429, 216, 623,363,174.0, (2,175,064,432.6).
+The verifier requires these computed tokens to appear in the DOCX, PPTX and both workbooks: 2,050, 364, 1,500, 1,140.5, 1,595.7, 18.6%, 0.942x, (3,823.7), 1,429, 216, 456.1, 684.4.
 
 ## Current model snapshot
 
 - Integrity checks: **16/16 pass**
 - Debug log entries: **12**
-- Verification tokens required in the DOCX, PPTX and the workbook: 2,050, 364, 1,500, (1,551,701,258.5), 1,474,118,874.8, 18.6%, 0.942x, (1,551,706,222.7), 1,429, 216, 623,363,174.0, (2,175,064,432.6)
+- Verification tokens required in the DOCX, PPTX and the workbook: 2,050, 364, 1,500, 1,140.5, 1,595.7, 18.6%, 0.942x, (3,823.7), 1,429, 216, 456.1, 684.4
 
 ---
 
