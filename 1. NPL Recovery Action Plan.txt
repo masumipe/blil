@@ -24,3 +24,27 @@ FOR STANDARD AND SMA ACCOUNTS
 
 read "D:\blil\Input_Files\Data_Top 20 Exposures_2026.xlsx" and modify the databased with Group 
 Modify the database having Group data from read "D:\blil\Input_Files\Data_Top 20 Exposures_2026.xlsx". under Group data which there shall be one or more Customers and each Customer may have one or more accounts. The Account Number should be in Old Account column in "D:\blil\Input_Files\Portfolio 30.10.2026.xls"
+
+
+ 
+in "D:\blil\Generated_Outputs\Bangladesh_NBFC_Analysis_Report.docx" section 4.2 Vertical (Common-Size) Analysis — FY2025 (per NBFC) to be renamed 4.2 Vertical Analysis — 2025/2026 (per NBFC) Revenue % Δ and Net Profit % Δ to be adjusted by multiplying 12/9 for 9 months vs 12 months impact. completely remove 4.3 Horizontal Analysis Framework (FY2024 → FY2025) section
+
+
+cash inflow sources:
+recovery
+new loan
+new tdr
+fee collection
+
+cash outflow sources:
+bank loan repayment
+tdr encashment
+tdr interest payment
+new loan disbursement
+salary
+utility and other
+
+
+refactor the application removing and deduplicating dead code, stale code, unutilized old code/files, redundant code and simplify the application by merge/calling reference similar code block/functions
+
+Generate pdf report with professional template for updated case status and add the workflow to skills for repetitive generation
