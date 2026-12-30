@@ -17,6 +17,7 @@ Commands:
   budget      budget implementation monitor (list / add / actual / suggest)
   recovery    recovery action plan monitor (list / add / action / suggest)
   tasks       task scheduler (list / add / remind)
+  case-status case status database (import / list / show)
 
 All commands print UTF-8; on a cp1252 console prefer
   py -X utf8 pipeline.py ...  or redirect to a file (--out / > file).
@@ -199,6 +200,59 @@ def cmd_verify(args):
         sys.exit(1)
 
 
+def cmd_case_status(args):
+    import blil_db
+
+    action = getattr(args, "action", "list")
+    if action == "import":
+        path = args.path
+        sheet = args.sheet or blil_db.CASE_STATUS_DEFAULT_SHEET
+        res = blil_db.import_case_status_xlsb(path, sheet=sheet)
+        print(f"case status imported from {Path(path).name if path else blil_db.CASE_STATUS_DEFAULT_FILE} "
+              f"(sheet: {sheet})")
+        print(f"  accounts updated: {res['accounts']}")
+        print(f"  case rows stored: {res['cases']}")
+        print("  accounts not in the file were left unchanged")
+        return
+
+    if action == "show":
+        rows = blil_db.case_status_rows(account_number=args.account)
+        if not rows:
+            print(f"no case status rows for account {args.account}")
+            return
+        for r in rows:
+            print(f"[{r['source_file']} / {r['source_sheet']}] account {r['account_number']}")
+            print(f"  client:      {r['client_name'] or '-'}")
+            print(f"  case:        {r['case_no'] or '-'}  (filed {r['filing_year'] or '-'})")
+            print(f"  court:       {r['court_name'] or '-'}")
+            print(f"  amount:      {r['case_amount'] if r['case_amount'] is not None else '-'}")
+            print(f"  law firm:    {r['law_firm'] or '-'}")
+            print(f"  next date:   {r['next_date'] or '-'}")
+            print(f"  status:      {r['status'] or '-'}")
+            print(f"  imported:    {r['imported_at']}")
+        return
+
+    # list
+    import sqlite3
+    con = sqlite3.connect(blil_db.DEFAULT_DB)
+    try:
+        rows = con.execute(
+            "SELECT account_number, COUNT(*), "
+            "       SUM(CASE WHEN status IS NOT NULL AND status <> '' THEN 1 ELSE 0 END), "
+            "       MIN(imported_at) "
+            "FROM case_status GROUP BY account_number ORDER BY account_number"
+        ).fetchall()
+    finally:
+        con.close()
+    if not rows:
+        print("case_status table is empty — run: pipeline.py case-status import")
+        return
+    print(f"{'ACCOUNT':<20} {'CASES':>6} {'WITH STATUS':>12}  IMPORTED")
+    for acct, n, with_status, imported in rows:
+        print(f"{acct:<20} {n:>6} {with_status:>12}  {imported}")
+    print(f"\n{len(rows)} accounts, {sum(r[1] for r in rows)} case rows")
+
+
 def _backup_outputs():
     """Copy the current Board outputs and drivers into backups/<timestamp>/."""
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -345,6 +399,23 @@ def main(argv=None):
     t = tsub.add_parser("remind", help="add a reminder to a task")
     t.add_argument("id"); t.add_argument("minutes")
     t.set_defaults(fn=cmd_tasks)
+
+    # ══════════════════════════════════════════════════════════════════════════
+    # Case status subcommands
+    # ══════════════════════════════════════════════════════════════════════════
+
+    p = sub.add_parser("case-status", help="case status database (import / list / show)")
+    csub = p.add_subparsers(dest="action", required=True)
+    c = csub.add_parser("import", help="import a case-status .xlsb into blil.db")
+    c.add_argument("path", nargs="?", default=None,
+                   help="xlsb path (default: latest December 2026 case status file)")
+    c.add_argument("--sheet", default=None, help="sheet name (default: Mamun Only)")
+    c.set_defaults(fn=cmd_case_status)
+    c = csub.add_parser("list", help="list accounts with case status")
+    c.set_defaults(fn=cmd_case_status)
+    c = csub.add_parser("show", help="show case rows for one account")
+    c.add_argument("account")
+    c.set_defaults(fn=cmd_case_status)
 
     args = ap.parse_args(argv)
     args.fn(args)

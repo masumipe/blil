@@ -321,6 +321,25 @@ CREATE TABLE IF NOT EXISTS accounts (
     current_balance REAL,
     UNIQUE(customer_id, account_number)
 );
+CREATE TABLE IF NOT EXISTS case_status (
+    account_number TEXT NOT NULL,
+    case_no        TEXT NOT NULL DEFAULT '',
+    client_name    TEXT,
+    court_name     TEXT,
+    case_amount    REAL,
+    law_firm       TEXT,
+    next_date      TEXT,
+    status         TEXT,
+    plaintiff      TEXT,
+    filing_year    TEXT,
+    source_file    TEXT NOT NULL,
+    source_sheet   TEXT NOT NULL,
+    imported_at    TEXT NOT NULL,
+    PRIMARY KEY (source_file, account_number, case_no)
+);
+
+CREATE INDEX IF NOT EXISTS idx_case_status_account
+    ON case_status (account_number);
 """ + DEPOSIT_TABLE_SQL + """;
 """ + ";\n".join(DEPOSIT_INDEX_SQL) + """;
 CREATE INDEX IF NOT EXISTS idx_customers_group_id ON customers(group_id);
@@ -739,6 +758,169 @@ def import_deposits_xls(path: str | Path = None, db_path: str | Path = DEFAULT_D
     finally:
         con.close()
     return count
+
+
+CASE_STATUS_DEFAULT_FILE = (
+    "Input_Files/Case Status as December 2026 Details xlsb "
+    "(Latest) 29.12.2026 (1).xlsb"
+)
+CASE_STATUS_DEFAULT_SHEET = "Mamun Only"
+
+
+def _case_account_str(v: Any) -> str:
+    """Normalize an A/C Number cell: float serials become plain int strings."""
+    if v is None:
+        return ""
+    if isinstance(v, bool):
+        return str(v)
+    if isinstance(v, int):
+        return str(v)
+    if isinstance(v, float):
+        return str(int(v)) if v == int(v) else str(v)
+    t = str(v).strip()
+    if not t:
+        return ""
+    try:
+        f = float(t)
+    except ValueError:
+        return t
+    return str(int(f)) if f == int(f) else t
+
+
+def _case_text(v: Any) -> str | None:
+    if v is None:
+        return None
+    t = str(v).strip()
+    return t or None
+
+
+def _case_amount(v: Any) -> float | None:
+    if v is None or v == "":
+        return None
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def import_case_status_xlsb(
+    path: str | Path = None,
+    sheet: str = CASE_STATUS_DEFAULT_SHEET,
+    db_path: str | Path = DEFAULT_DB,
+) -> dict[str, int]:
+    """Import a case-status .xlsb into the ``case_status`` table.
+
+    Scope rule: only the accounts present in the file are updated.  Existing
+    rows for those accounts from this same source file are replaced; rows from
+    any other source file (and accounts absent from this file) are untouched.
+    Returns {"accounts": n, "cases": n}.
+    """
+    import pyxlsb
+    from datetime import datetime
+
+    if path is None:
+        path = BLIL_ROOT / CASE_STATUS_DEFAULT_FILE
+    path = Path(path)
+    db_path = Path(db_path)
+    init_db(db_path)
+
+    with pyxlsb.open_workbook(str(path)) as wb:
+        with wb.get_sheet(sheet) as s:
+            rows = [[cell.v for cell in r] for r in s.rows()]
+
+    # Header row is the one whose first cells are S.N / S.L / Client Name.
+    header_idx = None
+    for i, r in enumerate(rows[:10]):
+        cells = [str(c).strip() if c is not None else "" for c in r]
+        if "Client Name" in cells and "A/C Number" in cells:
+            header_idx = i
+            break
+    if header_idx is None:
+        raise ValueError(f"no case-status header row found in {path}!{sheet}")
+
+    source_file = path.name
+    imported_at = datetime.now().isoformat(timespec="seconds")
+    seen: set[tuple[str, str]] = set()
+    records: list[tuple] = []
+    for r in rows[header_idx + 1:]:
+        if len(r) < 11:
+            continue
+        acct = _case_account_str(r[4])
+        if not acct:
+            continue
+        case_no = _case_text(r[6]) or ""
+        key = (acct, case_no)
+        if key in seen:  # duplicate account+case rows: last one wins
+            records = [rec for rec in records if (rec[0], rec[1]) != key]
+        seen.add(key)
+        amount = _case_amount(r[7])
+        filing_year = r[13] if len(r) > 13 else None
+        if isinstance(filing_year, float) and filing_year == int(filing_year):
+            filing_year = str(int(filing_year))
+        elif filing_year is not None:
+            filing_year = _case_text(filing_year)
+        records.append((
+            acct,
+            case_no,
+            _case_text(r[3]),          # client_name
+            _case_text(r[5]),          # court_name
+            amount,                    # case_amount
+            _case_text(r[8]),          # law_firm
+            _xl_date(r[9]) if isinstance(r[9], (int, float)) else _case_text(r[9]),
+            _case_text(r[10]),         # status
+            _case_text(r[12]) if len(r) > 12 else None,  # plaintiff
+            filing_year,
+            source_file,
+            sheet,
+            imported_at,
+        ))
+
+    con = sqlite3.connect(db_path)
+    try:
+        con.execute("PRAGMA foreign_keys = ON")
+        cur = con.cursor()
+        # Replace only this source file's rows; other sources untouched.
+        cur.execute("DELETE FROM case_status WHERE source_file = ?", (source_file,))
+        placeholders = ", ".join(["?"] * 13)
+        cur.executemany(
+            "INSERT INTO case_status (account_number, case_no, client_name, "
+            "court_name, case_amount, law_firm, next_date, status, plaintiff, "
+            "filing_year, source_file, source_sheet, imported_at) "
+            f"VALUES ({placeholders})",
+            records,
+        )
+        con.commit()
+        accounts = cur.execute(
+            "SELECT COUNT(DISTINCT account_number) FROM case_status "
+            "WHERE source_file = ?", (source_file,)
+        ).fetchone()[0]
+    finally:
+        con.close()
+    return {"accounts": accounts, "cases": len(records)}
+
+
+def case_status_rows(
+    account_number: str | None = None,
+    db_path: str | Path = DEFAULT_DB,
+) -> list[dict]:
+    """Read case-status rows, optionally filtered by account number."""
+    db_path = Path(db_path)
+    con = sqlite3.connect(db_path)
+    con.row_factory = sqlite3.Row
+    try:
+        if account_number:
+            rows = con.execute(
+                "SELECT * FROM case_status WHERE account_number = ? "
+                "ORDER BY source_file, case_no",
+                (_case_account_str(account_number),),
+            ).fetchall()
+        else:
+            rows = con.execute(
+                "SELECT * FROM case_status ORDER BY account_number, source_file, case_no"
+            ).fetchall()
+        return [dict(r) for r in rows]
+    finally:
+        con.close()
 
 
 def _old_account_str(v: Any) -> str:
